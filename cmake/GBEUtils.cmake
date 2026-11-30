@@ -16,6 +16,9 @@ function(gbe_configure_common target)
         "${CMAKE_SOURCE_DIR}/sdk"
         "${CMAKE_SOURCE_DIR}/overlay_experimental"
     )
+    if(MINGW)
+        target_include_directories(${target} PRIVATE "${GBE_MINGW_COMPAT_INCLUDE}")
+    endif()
 
     target_compile_definitions(${target} PRIVATE
         "UTF_CPP_CPLUSPLUS=201703L"
@@ -26,8 +29,12 @@ function(gbe_configure_common target)
         $<$<CONFIG:Debug>:DEBUG>
     )
 
-    if(ARG_WITH_CONTROLLER)
+    if(ARG_WITH_CONTROLLER AND GBE_WITH_GAMEPAD)
         target_compile_definitions(${target} PRIVATE "CONTROLLER_SUPPORT")
+    endif()
+
+    if(NOT GBE_WITH_VOICE)
+        target_compile_definitions(${target} PRIVATE "GSE_DISABLE_VOICE")
     endif()
 
     if(WIN32)
@@ -121,7 +128,7 @@ function(gbe_link_dependencies target)
 endfunction()
 
 function(gbe_link_overlay target)
-    if(NOT GBE_BUILD_EXPERIMENTAL)
+    if(NOT (GBE_WITH_OVERLAY AND GBE_BUILD_EXPERIMENTAL))
         return()
     endif()
     if(GBE_BUILD_DEPS AND TARGET gbe_deps)
@@ -141,7 +148,7 @@ function(gbe_add_linux_system_libs target)
     # only enables the ones that were found at its configure time, so link the
     # corresponding system libraries when they are available here as well.
     # x86 builds use ALSA through dlopen so they do not need 32-bit libraries.
-    if(NOT GBE_ARCH STREQUAL "x86")
+    if(GBE_WITH_VOICE AND NOT GBE_ARCH STREQUAL "x86")
         foreach(_gbe_audio_lib IN ITEMS asound pulse jack sndio)
             find_library(GBE_LIB_${_gbe_audio_lib} NAMES ${_gbe_audio_lib})
             if(GBE_LIB_${_gbe_audio_lib})
@@ -160,31 +167,77 @@ function(gbe_add_linux_system_libs target)
     endif()
 endfunction()
 
+# MinGW's import-library names are normally lowercase on a case-sensitive
+# Linux host, unlike the Visual Studio spellings.
+if(MINGW)
+    set(GBE_WIN_WS2_32 ws2_32)
+    set(GBE_WIN_IPHLPAPI iphlpapi)
+    set(GBE_WIN_WLDAP32 wldap32)
+    set(GBE_WIN_WINMM winmm)
+    set(GBE_WIN_BCRYPT bcrypt)
+    set(GBE_WIN_DBGHELP dbghelp)
+    set(GBE_WIN_NTDLL ntdll)
+    set(GBE_WIN_XINPUT xinput)
+    set(GBE_WIN_GDI32 gdi32)
+    set(GBE_WIN_DWMAPI dwmapi)
+    set(GBE_WIN_OPENGL32 opengl32)
+    set(GBE_WIN_DXGI dxgi)
+    set(GBE_WIN_OLE32 ole32)
+    set(GBE_WIN_UUID uuid)
+    set(GBE_WIN_DSOUND dsound)
+    set(GBE_WIN_SETUPAPI setupapi)
+    set(GBE_WIN_KSUSER ksuser)
+    set(GBE_WIN_AVRT avrt)
+    set(GBE_WIN_COMDLG32 comdlg32)
+    set(GBE_WIN_USER32 user32)
+else()
+    set(GBE_WIN_WS2_32 Ws2_32)
+    set(GBE_WIN_IPHLPAPI Iphlpapi)
+    set(GBE_WIN_WLDAP32 Wldap32)
+    set(GBE_WIN_WINMM Winmm)
+    set(GBE_WIN_BCRYPT Bcrypt)
+    set(GBE_WIN_DBGHELP Dbghelp)
+    set(GBE_WIN_NTDLL ntdll)
+    set(GBE_WIN_XINPUT Xinput)
+    set(GBE_WIN_GDI32 Gdi32)
+    set(GBE_WIN_DWMAPI Dwmapi)
+    set(GBE_WIN_OPENGL32 OpenGL32)
+    set(GBE_WIN_DXGI dxgi)
+    set(GBE_WIN_OLE32 Ole32)
+    set(GBE_WIN_UUID Uuid)
+    set(GBE_WIN_DSOUND Dsound)
+    set(GBE_WIN_SETUPAPI Setupapi)
+    set(GBE_WIN_KSUSER Ksuser)
+    set(GBE_WIN_AVRT Avrt)
+    set(GBE_WIN_COMDLG32 Comdlg32)
+    set(GBE_WIN_USER32 user32)
+endif()
+
 function(gbe_add_windows_system_libs target)
     cmake_parse_arguments(ARG "WITH_COMDLG32" "" "" ${ARGN})
     target_link_libraries(${target} PRIVATE
-        Ws2_32
-        Iphlpapi
-        Wldap32
-        Winmm
-        Bcrypt
-        Dbghelp
-        ntdll
-        Xinput
-        Gdi32
-        Dwmapi
-        OpenGL32
-        dxgi
+        ${GBE_WIN_WS2_32}
+        ${GBE_WIN_IPHLPAPI}
+        ${GBE_WIN_WLDAP32}
+        ${GBE_WIN_WINMM}
+        ${GBE_WIN_BCRYPT}
+        ${GBE_WIN_DBGHELP}
+        ${GBE_WIN_NTDLL}
+        ${GBE_WIN_XINPUT}
+        ${GBE_WIN_GDI32}
+        ${GBE_WIN_DWMAPI}
+        ${GBE_WIN_OPENGL32}
+        ${GBE_WIN_DXGI}
         # PortAudio host APIs
-        Ole32
-        Uuid
-        Dsound
-        Setupapi
-        Ksuser
-        Avrt
+        ${GBE_WIN_OLE32}
+        ${GBE_WIN_UUID}
+        ${GBE_WIN_DSOUND}
+        ${GBE_WIN_SETUPAPI}
+        ${GBE_WIN_KSUSER}
+        ${GBE_WIN_AVRT}
     )
     if(ARG_WITH_COMDLG32)
-        target_link_libraries(${target} PRIVATE Comdlg32)
+        target_link_libraries(${target} PRIVATE ${GBE_WIN_COMDLG32})
     endif()
 endfunction()
 

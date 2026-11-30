@@ -43,13 +43,14 @@ set(_gbe_required_deps
     curl
     protobuf
     mbedtls
-    opus
-    portaudio
 )
+if(GBE_WITH_VOICE)
+    list(APPEND _gbe_required_deps opus portaudio)
+endif()
 if(GBE_WITH_SDL)
     list(APPEND _gbe_required_deps sdl)
 endif()
-if(GBE_BUILD_EXPERIMENTAL)
+if(GBE_WITH_OVERLAY AND GBE_BUILD_EXPERIMENTAL)
     list(APPEND _gbe_required_deps ingame_overlay)
 endif()
 
@@ -188,7 +189,10 @@ gbe_external_cmake(gbe_zlib
     SOURCE_DIR "${GBE_DEPS_ROOT}/zlib"
     BINARY_DIR "${GBE_DEPS_BUILD_DIR}/zlib"
     INSTALL_DIR "${_gbe_zlib_install}"
-    CMAKE_ARGS "-DZLIB_BUILD_EXAMPLES=OFF"
+    CMAKE_ARGS
+        "-DZLIB_BUILD_TESTING=OFF"
+        "-DZLIB_BUILD_SHARED=OFF"
+        "-DZLIB_BUILD_STATIC=ON"
 )
 
 # ---------------------------------------------------------------------------
@@ -283,6 +287,11 @@ set(_gbe_protobuf_args
     "-DZLIB_LIBRARY=${_gbe_zlib_install}/lib/${_gbe_zlib_file}"
     "-DZLIB_LIBRARY_RELEASE=${_gbe_zlib_install}/lib/${_gbe_zlib_file}"
 )
+if(NOT GBE_BUILD_TARGET_PROTOC)
+    list(APPEND _gbe_protobuf_args
+        "-Dprotobuf_BUILD_PROTOC_BINARIES=OFF"
+        "-Dprotobuf_BUILD_LIBPROTOC=OFF")
+endif()
 if(WIN32 AND MINGW)
     list(APPEND _gbe_protobuf_args "-Dprotobuf_MSVC_STATIC_RUNTIME=ON")
 endif()
@@ -298,17 +307,19 @@ gbe_external_cmake(gbe_protobuf
 # ---------------------------------------------------------------------------
 # opus
 # ---------------------------------------------------------------------------
-gbe_external_cmake(gbe_opus
-    SOURCE_DIR "${GBE_DEPS_ROOT}/opus"
-    BINARY_DIR "${GBE_DEPS_BUILD_DIR}/opus"
-    INSTALL_DIR "${_gbe_opus_install}"
-    CMAKE_ARGS
-        "-DOPUS_BUILD_SHARED_LIBRARY=OFF"
-        "-DOPUS_BUILD_TESTING=OFF"
-        "-DOPUS_BUILD_PROGRAMS=OFF"
-        "-DOPUS_CUSTOM_MODES=OFF"
-        "-DOPUS_STATIC_RUNTIME=ON"
-)
+if(GBE_WITH_VOICE)
+    gbe_external_cmake(gbe_opus
+        SOURCE_DIR "${GBE_DEPS_ROOT}/opus"
+        BINARY_DIR "${GBE_DEPS_BUILD_DIR}/opus"
+        INSTALL_DIR "${_gbe_opus_install}"
+        CMAKE_ARGS
+            "-DOPUS_BUILD_SHARED_LIBRARY=OFF"
+            "-DOPUS_BUILD_TESTING=OFF"
+            "-DOPUS_BUILD_PROGRAMS=OFF"
+            "-DOPUS_CUSTOM_MODES=OFF"
+            "-DOPUS_STATIC_RUNTIME=ON"
+    )
+endif()
 
 # ---------------------------------------------------------------------------
 # PortAudio
@@ -338,12 +349,14 @@ if(GBE_ARCH STREQUAL "x86")
     )
 endif()
 
-gbe_external_cmake(gbe_portaudio
-    SOURCE_DIR "${GBE_DEPS_ROOT}/portaudio"
-    BINARY_DIR "${GBE_DEPS_BUILD_DIR}/portaudio"
-    INSTALL_DIR "${_gbe_portaudio_install}"
-    CMAKE_ARGS ${_gbe_portaudio_args}
-)
+if(GBE_WITH_VOICE)
+    gbe_external_cmake(gbe_portaudio
+        SOURCE_DIR "${GBE_DEPS_ROOT}/portaudio"
+        BINARY_DIR "${GBE_DEPS_BUILD_DIR}/portaudio"
+        INSTALL_DIR "${_gbe_portaudio_install}"
+        CMAKE_ARGS ${_gbe_portaudio_args}
+    )
+endif()
 
 # ---------------------------------------------------------------------------
 # SDL3
@@ -372,7 +385,7 @@ endif()
 # ---------------------------------------------------------------------------
 # In-game overlay
 # ---------------------------------------------------------------------------
-if(GBE_BUILD_EXPERIMENTAL)
+if(GBE_WITH_OVERLAY AND GBE_BUILD_EXPERIMENTAL)
     set(_gbe_overlay_source "${GBE_DEPS_ROOT}/ingame_overlay")
     set(_gbe_overlay_imgui_cfg "${_gbe_overlay_source}/imconfig.imcfg")
     file(WRITE "${_gbe_overlay_imgui_cfg}"
@@ -421,11 +434,13 @@ endif()
 # Aggregate target
 # ---------------------------------------------------------------------------
 add_custom_target(gbe_deps)
-add_dependencies(gbe_deps gbe_ssq gbe_zlib gbe_mbedtls gbe_curl gbe_protobuf
-    gbe_opus gbe_portaudio)
+add_dependencies(gbe_deps gbe_ssq gbe_zlib gbe_mbedtls gbe_curl gbe_protobuf)
+if(GBE_WITH_VOICE)
+    add_dependencies(gbe_deps gbe_opus gbe_portaudio)
+endif()
 if(GBE_WITH_SDL)
     add_dependencies(gbe_deps gbe_sdl)
 endif()
-if(GBE_BUILD_EXPERIMENTAL)
+if(GBE_WITH_OVERLAY AND GBE_BUILD_EXPERIMENTAL)
     add_dependencies(gbe_deps gbe_ingame_overlay)
 endif()

@@ -11,12 +11,24 @@ file(GLOB_RECURSE GBE_LIB_SOURCES CONFIGURE_DEPENDS
     "${CMAKE_SOURCE_DIR}/libs/*.cpp"
     "${CMAKE_SOURCE_DIR}/libs/*.cc")
 
+if(NOT GBE_WITH_GAMEPAD)
+    list(FILTER GBE_LIB_SOURCES EXCLUDE REGEX "/libs/gamepad/")
+endif()
+
+if(NOT GBE_WITH_VOICE)
+    list(FILTER GBE_DLL_SOURCES EXCLUDE REGEX "/dll/voicechat\\.cpp$")
+    list(APPEND GBE_DLL_SOURCES "${CMAKE_SOURCE_DIR}/dll/voicechat_stub.cpp")
+endif()
+
 file(GLOB_RECURSE GBE_DETOUR_SOURCES CONFIGURE_DEPENDS
     "${CMAKE_SOURCE_DIR}/libs/detours/*.cpp"
     "${CMAKE_SOURCE_DIR}/libs/detours/*.cc")
 
-file(GLOB_RECURSE GBE_OVERLAY_SOURCES CONFIGURE_DEPENDS
-    "${CMAKE_SOURCE_DIR}/overlay_experimental/*.cpp")
+set(GBE_OVERLAY_SOURCES)
+if(GBE_WITH_OVERLAY)
+    file(GLOB_RECURSE GBE_OVERLAY_SOURCES CONFIGURE_DEPENDS
+        "${CMAKE_SOURCE_DIR}/overlay_experimental/*.cpp")
+endif()
 
 set(GBE_HELPER_SOURCES
     "${CMAKE_SOURCE_DIR}/helpers/common_helpers.cpp"
@@ -118,7 +130,10 @@ gbe_add_windows_post_build(api_regular)
 # api_experimental
 # ---------------------------------------------------------------------------
 if(GBE_BUILD_EXPERIMENTAL)
-    set(_gbe_sources ${GBE_COMMON_SOURCES} ${GBE_OVERLAY_SOURCES})
+    set(_gbe_sources ${GBE_COMMON_SOURCES})
+    if(GBE_WITH_OVERLAY)
+        list(APPEND _gbe_sources ${GBE_OVERLAY_SOURCES})
+    endif()
     list(FILTER _gbe_sources EXCLUDE REGEX "/libs/detours/uimports\\.cc$")
     if(WIN32)
         list(FILTER _gbe_sources EXCLUDE REGEX "/dll/wrap\\.cpp$")
@@ -129,10 +144,14 @@ if(GBE_BUILD_EXPERIMENTAL)
     add_library(api_experimental SHARED ${_gbe_sources})
     gbe_prepare_target(api_experimental WITH_CONTROLLER)
     target_compile_definitions(api_experimental PRIVATE
-        "EMU_OVERLAY"
-        "ImTextureID=ImU64"
         "EMU_EXPERIMENTAL_BUILD"
     )
+    if(GBE_WITH_OVERLAY)
+        target_compile_definitions(api_experimental PRIVATE
+            "EMU_OVERLAY"
+            "ImTextureID=ImU64"
+        )
+    endif()
     gbe_set_target_name(api_experimental "${GBE_STEAM_API_NAME}")
     gbe_set_target_output(api_experimental "experimental/${GBE_PLATFORM_NAME}")
     gbe_add_windows_resources(api_experimental api)
@@ -151,7 +170,10 @@ endif()
 # steamclient_experimental
 # ---------------------------------------------------------------------------
 if(GBE_BUILD_EXPERIMENTAL)
-    set(_gbe_sources ${GBE_COMMON_SOURCES} ${GBE_OVERLAY_SOURCES})
+    set(_gbe_sources ${GBE_COMMON_SOURCES})
+    if(GBE_WITH_OVERLAY)
+        list(APPEND _gbe_sources ${GBE_OVERLAY_SOURCES})
+    endif()
     list(FILTER _gbe_sources EXCLUDE REGEX "/libs/detours/uimports\\.cc$")
     list(FILTER _gbe_sources EXCLUDE REGEX "/dll/flat\\.cpp$")
     if(WIN32)
@@ -164,10 +186,14 @@ if(GBE_BUILD_EXPERIMENTAL)
     gbe_prepare_target(steamclient_experimental WITH_CONTROLLER)
     target_compile_definitions(steamclient_experimental PRIVATE
         "STEAMCLIENT_DLL"
-        "EMU_OVERLAY"
-        "ImTextureID=ImU64"
         "EMU_EXPERIMENTAL_BUILD"
     )
+    if(GBE_WITH_OVERLAY)
+        target_compile_definitions(steamclient_experimental PRIVATE
+            "EMU_OVERLAY"
+            "ImTextureID=ImU64"
+        )
+    endif()
     gbe_set_target_name(steamclient_experimental "${GBE_STEAMCLIENT_NAME}")
     if(WIN32)
         gbe_set_target_output(steamclient_experimental "steamclient_experimental")
@@ -246,20 +272,22 @@ gbe_add_windows_post_build(lib_steamnetworkingsockets)
 # ---------------------------------------------------------------------------
 # lib_game_overlay_renderer
 # ---------------------------------------------------------------------------
-file(GLOB GBE_OVERLAY_RENDERER_SOURCES CONFIGURE_DEPENDS
-    "${CMAKE_SOURCE_DIR}/game_overlay_renderer_lib/*.cpp")
+if(GBE_WITH_OVERLAY)
+    file(GLOB GBE_OVERLAY_RENDERER_SOURCES CONFIGURE_DEPENDS
+        "${CMAKE_SOURCE_DIR}/game_overlay_renderer_lib/*.cpp")
 
-add_library(lib_game_overlay_renderer SHARED ${GBE_OVERLAY_RENDERER_SOURCES})
-gbe_prepare_target(lib_game_overlay_renderer WITH_CONTROLLER)
-gbe_set_target_name(lib_game_overlay_renderer "${GBE_GAMEOVERLAY_NAME}")
-if(WIN32)
-    gbe_set_target_output(lib_game_overlay_renderer "steamclient_experimental")
-else()
-    gbe_set_target_output(lib_game_overlay_renderer "gameoverlayrenderer/${GBE_PLATFORM_NAME}")
+    add_library(lib_game_overlay_renderer SHARED ${GBE_OVERLAY_RENDERER_SOURCES})
+    gbe_prepare_target(lib_game_overlay_renderer WITH_CONTROLLER)
+    gbe_set_target_name(lib_game_overlay_renderer "${GBE_GAMEOVERLAY_NAME}")
+    if(WIN32)
+        gbe_set_target_output(lib_game_overlay_renderer "steamclient_experimental")
+    else()
+        gbe_set_target_output(lib_game_overlay_renderer "gameoverlayrenderer/${GBE_PLATFORM_NAME}")
+    endif()
+    gbe_add_windows_resources(lib_game_overlay_renderer game_overlay_renderer)
+    add_dependencies(lib_game_overlay_renderer gbe_proto_gen)
+    gbe_add_windows_post_build(lib_game_overlay_renderer)
 endif()
-gbe_add_windows_resources(lib_game_overlay_renderer game_overlay_renderer)
-add_dependencies(lib_game_overlay_renderer gbe_proto_gen)
-gbe_add_windows_post_build(lib_game_overlay_renderer)
 
 # ---------------------------------------------------------------------------
 # Windows-only targets
@@ -306,7 +334,7 @@ if(WIN32)
         gbe_set_target_output(lib_steam_old "steam_old_lib")
         target_sources(lib_steam_old PRIVATE
             "${CMAKE_SOURCE_DIR}/resources/win/api/32/resources.rc")
-        target_link_libraries(lib_steam_old PRIVATE Ws2_32)
+        target_link_libraries(lib_steam_old PRIVATE ${GBE_WIN_WS2_32})
         gbe_add_windows_post_build(lib_steam_old)
     endif()
 
@@ -323,7 +351,7 @@ if(WIN32)
     gbe_set_target_name(steamclient_experimental_loader "${GBE_LOADER_NAME}")
     gbe_set_target_output(steamclient_experimental_loader "steamclient_experimental")
     gbe_add_windows_resources(steamclient_experimental_loader launcher)
-    target_link_libraries(steamclient_experimental_loader PRIVATE user32)
+    target_link_libraries(steamclient_experimental_loader PRIVATE ${GBE_WIN_USER32})
     if(MINGW)
         target_link_options(steamclient_experimental_loader PRIVATE "-municode")
     endif()
@@ -356,7 +384,7 @@ if(WIN32)
         gbe_prepare_target(test_crash_printer WITH_CONTROLLER)
         gbe_set_target_name(test_crash_printer "${GBE_TEST_CRASH_NAME}")
         gbe_set_target_output(test_crash_printer "tests/crash_printer")
-        target_link_libraries(test_crash_printer PRIVATE Dbghelp)
+        target_link_libraries(test_crash_printer PRIVATE ${GBE_WIN_DBGHELP})
         gbe_add_windows_post_build(test_crash_printer)
         gbe_add_test_run(test_crash_printer
             "${GBE_OUTPUT_ROOT}/${GBE_CONFIG_DIR}/tests/crash_printer")
@@ -403,16 +431,18 @@ if(NOT WIN32)
         gbe_add_test_run(test_crash_printer_sa_sigaction
             "${GBE_OUTPUT_ROOT}/${GBE_CONFIG_DIR}/tests/crash_printer")
 
-        add_executable(test_gamepad_linux
-            "${CMAKE_SOURCE_DIR}/libs/gamepad/gamepad.c"
-            "${CMAKE_SOURCE_DIR}/tests/gamepad/test_gamepad_linux.cpp"
-        )
-        gbe_prepare_target(test_gamepad_linux WITH_CONTROLLER)
-        target_compile_definitions(test_gamepad_linux PRIVATE "GAMEPAD_TESTING")
-        gbe_set_target_name(test_gamepad_linux "${GBE_TEST_GAMEPAD_NAME}")
-        gbe_set_target_output(test_gamepad_linux "tests/gamepad")
-        target_link_libraries(test_gamepad_linux PRIVATE m)
-        gbe_add_test_run(test_gamepad_linux
-            "${GBE_OUTPUT_ROOT}/${GBE_CONFIG_DIR}/tests/gamepad")
+        if(GBE_WITH_GAMEPAD)
+            add_executable(test_gamepad_linux
+                "${CMAKE_SOURCE_DIR}/libs/gamepad/gamepad.c"
+                "${CMAKE_SOURCE_DIR}/tests/gamepad/test_gamepad_linux.cpp"
+            )
+            gbe_prepare_target(test_gamepad_linux WITH_CONTROLLER)
+            target_compile_definitions(test_gamepad_linux PRIVATE "GAMEPAD_TESTING")
+            gbe_set_target_name(test_gamepad_linux "${GBE_TEST_GAMEPAD_NAME}")
+            gbe_set_target_output(test_gamepad_linux "tests/gamepad")
+            target_link_libraries(test_gamepad_linux PRIVATE m)
+            gbe_add_test_run(test_gamepad_linux
+                "${GBE_OUTPUT_ROOT}/${GBE_CONFIG_DIR}/tests/gamepad")
+        endif()
     endif()
 endif()

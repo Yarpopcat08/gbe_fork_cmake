@@ -15,6 +15,17 @@ else()
         "This build currently supports Windows and Linux.")
 endif()
 
+if(CMAKE_HOST_SYSTEM_NAME STREQUAL "Windows")
+    set(GBE_HOST_OS_DIR "win")
+    set(GBE_HOST_EXECUTABLE_SUFFIX ".exe")
+elseif(CMAKE_HOST_SYSTEM_NAME STREQUAL "Linux")
+    set(GBE_HOST_OS_DIR "linux")
+    set(GBE_HOST_EXECUTABLE_SUFFIX "")
+else()
+    message(FATAL_ERROR
+        "Unsupported host platform '${CMAKE_HOST_SYSTEM_NAME}'.")
+endif()
+
 # ---------------------------------------------------------------------------
 # Target architecture
 # ---------------------------------------------------------------------------
@@ -88,10 +99,14 @@ endif()
 # Options
 # ---------------------------------------------------------------------------
 option(GBE_BUILD_DEPS "Build the bundled third-party dependencies" OFF)
-option(GBE_BUILD_EXPERIMENTAL "Build experimental/overlay targets" ON)
+option(GBE_BUILD_EXPERIMENTAL "Build experimental API/client targets" ON)
 option(GBE_BUILD_TESTS "Build test programs" ON)
 option(GBE_BUILD_TOOLS "Build helper tools" ON)
 option(GBE_WITH_SDL "Link the SDL3 dependency" ON)
+option(GBE_WITH_VOICE "Build voice chat support and its audio dependencies" ON)
+option(GBE_WITH_GAMEPAD "Build gamepad support" ON)
+option(GBE_WITH_OVERLAY "Build the in-game overlay" ON)
+option(GBE_BUILD_TARGET_PROTOC "Build protoc for the target platform" ON)
 option(GBE_WIN_RESOURCES "Embed Windows resource files" ON)
 option(GBE_WIN_DOS_STUB "Patch the DOS stub of Windows binaries" OFF)
 option(GBE_WIN_SIGN "Sign Windows binaries with the helper script" OFF)
@@ -111,6 +126,8 @@ set(GBE_OUTPUT_ROOT "${CMAKE_SOURCE_DIR}/build/${GBE_OS_DIR}" CACHE PATH
     "Base directory for build artifacts")
 set(GBE_DEPS_ROOT "${CMAKE_SOURCE_DIR}/build/deps/${GBE_OS_DIR}" CACHE PATH
     "Base directory containing the third-party dependencies")
+set(GBE_HOST_DEPS_ROOT "${CMAKE_SOURCE_DIR}/build/deps/${GBE_HOST_OS_DIR}" CACHE PATH
+    "Base directory containing host dependencies and host tools")
 set(GBE_DEPS_BUILD_DIR "${GBE_DEPS_ROOT}/_build${GBE_DEP_SUFFIX}" CACHE PATH
     "Scratch/build directory used while building third-party dependencies")
 set(GBE_DEPS_TOOLCHAIN_FILE "" CACHE FILEPATH
@@ -118,6 +135,20 @@ set(GBE_DEPS_TOOLCHAIN_FILE "" CACHE FILEPATH
 
 set(GBE_DEPS_INSTALL_SUFFIX "install${GBE_DEP_SUFFIX}")
 set(GBE_CONFIG_DIR "$<LOWER_CASE:$<CONFIG>>")
+
+# A Linux-hosted MinGW build is case-sensitive while Windows source files
+# commonly write system headers with mixed case. Provide tiny forwarding
+# headers for the few names used by the project.
+if(MINGW)
+    set(GBE_MINGW_COMPAT_INCLUDE "${CMAKE_BINARY_DIR}/mingw-compat")
+    file(MAKE_DIRECTORY "${GBE_MINGW_COMPAT_INCLUDE}")
+    file(WRITE "${GBE_MINGW_COMPAT_INCLUDE}/Windows.h"
+        "#pragma once\n#include <windows.h>\n")
+    file(WRITE "${GBE_MINGW_COMPAT_INCLUDE}/Softpub.h"
+        "#pragma once\n#include <softpub.h>\n")
+    file(WRITE "${GBE_MINGW_COMPAT_INCLUDE}/DbgHelp.h"
+        "#pragma once\n#include <dbghelp.h>\n")
+endif()
 
 if(CMAKE_CONFIGURATION_TYPES)
     set(GBE_DEPS_MULTI_CONFIG TRUE)
@@ -160,7 +191,7 @@ set(GBE_PROTOC_EXECUTABLE "" CACHE FILEPATH
 
 if(NOT GBE_PROTOC_EXECUTABLE)
     set(_gbe_host_protoc
-        "${GBE_DEPS_ROOT}/protobuf/install${GBE_HOST_DEP_SUFFIX}/bin/protoc${CMAKE_EXECUTABLE_SUFFIX}")
+        "${GBE_HOST_DEPS_ROOT}/protobuf/install${GBE_HOST_DEP_SUFFIX}/bin/protoc${GBE_HOST_EXECUTABLE_SUFFIX}")
     set(_gbe_target_protoc
         "${GBE_DEPS_ROOT}/protobuf/install${GBE_DEP_SUFFIX}/bin/protoc${CMAKE_EXECUTABLE_SUFFIX}")
 
@@ -171,10 +202,12 @@ if(NOT GBE_PROTOC_EXECUTABLE)
         set(GBE_PROTOC_EXECUTABLE "${_gbe_target_protoc}" CACHE FILEPATH
             "Path to a host protoc executable" FORCE)
     elseif(GBE_BUILD_DEPS)
-        # The binary does not exist yet, but it will be produced by gbe_deps.
-        # A 32-bit protoc can run on a 64-bit host, and on a native host the
-        # target and host suffixes are identical.
-        if(GBE_ARCH STREQUAL "x86" OR GBE_HOST_ARCH STREQUAL GBE_ARCH)
+        # A host tool is required when the target executable cannot run on
+        # the build host (for example Linux -> Windows or Android).
+        if(GBE_HOST_OS_DIR STREQUAL GBE_OS_DIR AND GBE_HOST_ARCH STREQUAL GBE_ARCH)
+            set(GBE_PROTOC_EXECUTABLE "${_gbe_target_protoc}" CACHE FILEPATH
+                "Path to a host protoc executable" FORCE)
+        elseif(GBE_ARCH STREQUAL "x86")
             set(GBE_PROTOC_EXECUTABLE "${_gbe_target_protoc}" CACHE FILEPATH
                 "Path to a host protoc executable" FORCE)
         else()

@@ -19,8 +19,10 @@
 #define VOICECHAT_INCLUDE_H
 
 #include "base.h"
+#if !defined(GSE_DISABLE_VOICE)
 #include <opus/opus.h>
 #include <portaudio.h>
+#endif
 
 // recording: how many mic samples are recorded in 1 second
 // playback: ???
@@ -56,6 +58,7 @@ struct VoicePacket {
 
 class VoiceChat
 {
+#if !defined(GSE_DISABLE_VOICE)
     // is PortAudio lib initialized
     std::atomic<bool> isSystemInited{ false };
 
@@ -86,6 +89,7 @@ class VoiceChat
     // playback callback
     static int outputCallback(const void*, void* output, unsigned long frameCount,
         const PaStreamCallbackTimeInfo*, PaStreamCallbackFlags, void*);
+#endif
 
 public:
     VoiceChat() = default;

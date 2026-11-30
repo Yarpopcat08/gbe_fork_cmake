@@ -18,16 +18,20 @@ set(GBE_DEP_INCLUDE_DIRS
     "${GBE_DEPS_ROOT}/protobuf/${_gbe_install_suffix}/include"
     "${GBE_DEPS_ROOT}/zlib/${_gbe_install_suffix}/include"
     "${GBE_DEPS_ROOT}/mbedtls/${_gbe_install_suffix}/include"
-    "${GBE_DEPS_ROOT}/opus/${_gbe_install_suffix}/include"
-    "${GBE_DEPS_ROOT}/portaudio/${_gbe_install_suffix}/include"
 )
+
+if(GBE_WITH_VOICE)
+    list(APPEND GBE_DEP_INCLUDE_DIRS
+        "${GBE_DEPS_ROOT}/opus/${_gbe_install_suffix}/include"
+        "${GBE_DEPS_ROOT}/portaudio/${_gbe_install_suffix}/include")
+endif()
 
 if(GBE_WITH_SDL)
     list(APPEND GBE_DEP_INCLUDE_DIRS
         "${GBE_DEPS_ROOT}/sdl/${_gbe_install_suffix}/include")
 endif()
 
-if(GBE_BUILD_EXPERIMENTAL)
+if(GBE_WITH_OVERLAY AND GBE_BUILD_EXPERIMENTAL)
     list(APPEND GBE_DEP_INCLUDE_DIRS
         "${GBE_DEPS_ROOT}/ingame_overlay/${_gbe_install_suffix}/include"
         "${GBE_DEPS_ROOT}/ingame_overlay/deps/System/${_gbe_install_suffix}/include"
@@ -185,15 +189,17 @@ gbe_import_static_library(gbe_dep_mbedx509
     SEARCH_DIRS ${_gbe_mbedtls_dirs}
     NAMES ${_gbe_mbedx509_names})
 
-gbe_dep_search_dirs(_gbe_opus_dirs opus)
-gbe_import_static_library(gbe_dep_opus
-    SEARCH_DIRS ${_gbe_opus_dirs}
-    NAMES ${_gbe_opus_names})
+if(GBE_WITH_VOICE)
+    gbe_dep_search_dirs(_gbe_opus_dirs opus)
+    gbe_import_static_library(gbe_dep_opus
+        SEARCH_DIRS ${_gbe_opus_dirs}
+        NAMES ${_gbe_opus_names})
 
-gbe_dep_search_dirs(_gbe_portaudio_dirs portaudio)
-gbe_import_static_library(gbe_dep_portaudio
-    SEARCH_DIRS ${_gbe_portaudio_dirs}
-    NAMES ${_gbe_portaudio_names})
+    gbe_dep_search_dirs(_gbe_portaudio_dirs portaudio)
+    gbe_import_static_library(gbe_dep_portaudio
+        SEARCH_DIRS ${_gbe_portaudio_dirs}
+        NAMES ${_gbe_portaudio_names})
+endif()
 
 if(GBE_WITH_SDL)
     gbe_dep_search_dirs(_gbe_sdl_dirs sdl)
@@ -305,9 +311,10 @@ set(GBE_DEP_LIBS
     gbe_dep_mbedcrypto
     gbe_dep_mbedtls
     gbe_dep_mbedx509
-    gbe_dep_opus
-    gbe_dep_portaudio
 )
+if(GBE_WITH_VOICE)
+    list(APPEND GBE_DEP_LIBS gbe_dep_opus gbe_dep_portaudio)
+endif()
 if(GBE_WITH_SDL)
     list(APPEND GBE_DEP_LIBS gbe_dep_sdl)
 endif()
@@ -333,7 +340,7 @@ list(APPEND GBE_DEP_LIBS gbe_dep_utf8_range gbe_dep_utf8_validity)
 # Overlay dependencies
 # ---------------------------------------------------------------------------
 set(GBE_OVERLAY_LIBS "")
-if(GBE_BUILD_EXPERIMENTAL)
+if(GBE_WITH_OVERLAY AND GBE_BUILD_EXPERIMENTAL)
     set(_gbe_overlay_search
         "${GBE_DEPS_ROOT}/ingame_overlay/${_gbe_install_suffix}/lib")
     set(_gbe_system_search

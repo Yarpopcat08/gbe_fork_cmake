@@ -17,7 +17,11 @@
         "GBE_BUILD_EXPERIMENTAL": "ON",
         "GBE_BUILD_TESTS": "ON",
         "GBE_BUILD_TOOLS": "ON",
-        "GBE_WITH_SDL": "ON"
+        "GBE_WITH_SDL": "ON",
+        "GBE_WITH_VOICE": "ON",
+        "GBE_WITH_GAMEPAD": "ON",
+        "GBE_WITH_OVERLAY": "ON",
+        "GBE_BUILD_TARGET_PROTOC": "ON"
       }
     },
     {
@@ -105,6 +109,64 @@
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
         "GBE_ARCH": "arm64"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      }
+    },
+    {
+      "name": "linux-to-windows-x64",
+      "displayName": "Linux host -> Windows x64 (MinGW)",
+      "inherits": "base",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/mingw-x64.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "GBE_ARCH": "x64",
+        "GBE_BUILD_DEPS": "ON",
+        "GBE_BUILD_EXPERIMENTAL": "OFF",
+        "GBE_BUILD_TESTS": "OFF",
+        "GBE_BUILD_TOOLS": "OFF",
+        "GBE_WITH_VOICE": "OFF",
+        "GBE_WITH_GAMEPAD": "OFF",
+        "GBE_WITH_OVERLAY": "OFF",
+        "GBE_WITH_SDL": "OFF",
+        "GBE_BUILD_TARGET_PROTOC": "OFF",
+        "GBE_DEPS_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchains/mingw-x64.cmake",
+        "GBE_DEPS_ROOT": "${sourceDir}/build/deps/win-mingw-x64",
+        "GBE_DEPS_BUILD_DIR": "${sourceDir}/build/deps/win-mingw-x64/_build64",
+        "GBE_OUTPUT_ROOT": "${sourceDir}/build/win-mingw/x64",
+        "GBE_HOST_DEPS_ROOT": "${sourceDir}/build/deps/linux"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      }
+    },
+    {
+      "name": "linux-to-windows-x86",
+      "displayName": "Linux host -> Windows x86 (MinGW)",
+      "inherits": "base",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/mingw-x86.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "GBE_ARCH": "x86",
+        "GBE_BUILD_DEPS": "ON",
+        "GBE_BUILD_EXPERIMENTAL": "OFF",
+        "GBE_BUILD_TESTS": "OFF",
+        "GBE_BUILD_TOOLS": "OFF",
+        "GBE_WITH_VOICE": "OFF",
+        "GBE_WITH_GAMEPAD": "OFF",
+        "GBE_WITH_OVERLAY": "OFF",
+        "GBE_WITH_SDL": "OFF",
+        "GBE_BUILD_TARGET_PROTOC": "OFF",
+        "GBE_DEPS_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchains/mingw-x86.cmake",
+        "GBE_DEPS_ROOT": "${sourceDir}/build/deps/win-mingw-x86",
+        "GBE_DEPS_BUILD_DIR": "${sourceDir}/build/deps/win-mingw-x86/_build32",
+        "GBE_OUTPUT_ROOT": "${sourceDir}/build/win-mingw/x86",
+        "GBE_HOST_DEPS_ROOT": "${sourceDir}/build/deps/linux"
       },
       "condition": {
         "type": "equals",
@@ -347,6 +409,20 @@
       "name": "windows-arm64-release",
       "configurePreset": "windows-arm64-release",
       "configuration": "Release"
+    },
+    {
+      "name": "linux-to-windows-x64",
+      "configurePreset": "linux-to-windows-x64",
+      "targets": [
+        "api_regular"
+      ]
+    },
+    {
+      "name": "linux-to-windows-x86",
+      "configurePreset": "linux-to-windows-x86",
+      "targets": [
+        "api_regular"
+      ]
     }
   ]
 }
