@@ -1,0 +1,76 @@
+name: "Cross compile emu (Windows from Linux)"
+
+on:
+  workflow_dispatch:
+    # allows manual trigger
+
+permissions:
+  contents: "write"
+
+env:
+  THIRD_PARTY_BASE_DIR: "third-party"
+
+  # https://docs.github.com/en/actions/reference/runners/github-hosted-runners#standard-github-hosted-runners-for-public-repositories
+  MAX_PARALLEL_JOBS: 4
+
+jobs:
+  build:
+    runs-on: "ubuntu-24.04"
+    if: ${{ !cancelled() }}
+
+    steps:
+      - name: "Checkout branch"
+        uses: actions/checkout@v6
+
+      - name: "Install build tools"
+        shell: "bash"
+        run: |
+          sudo apt update -y
+          sudo apt install -y cmake ninja-build
+          sudo apt install -y gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64
+          sudo apt install -y gcc-mingw-w64-i686 g++-mingw-w64-i686
+
+      - name: "Clone third-party deps (deps/common)"
+        uses: actions/checkout@v6
+        with:
+          ref: "third-party/deps/common"
+          path: "${{env.THIRD_PARTY_BASE_DIR}}/deps/common"
+
+      - name: "Build host protoc and host dependencies"
+        shell: "bash"
+        working-directory: "${{ github.workspace }}"
+        run: |
+          cmake -S . -B build/cmake/host-deps -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DGBE_BUILD_DEPS=ON \
+            -DGBE_BUILD_EXPERIMENTAL=OFF \
+            -DGBE_BUILD_TESTS=OFF \
+            -DGBE_BUILD_TOOLS=OFF \
+            -DGBE_WITH_VOICE=OFF \
+            -DGBE_WITH_GAMEPAD=OFF \
+            -DGBE_WITH_OVERLAY=OFF \
+            -DGBE_WITH_SDL=OFF
+          cmake --build build/cmake/host-deps --target gbe_deps --parallel ${{ env.MAX_PARALLEL_JOBS }}
+
+      - name: "Build Windows x64"
+        shell: "bash"
+        working-directory: "${{ github.workspace }}"
+        run: |
+          cmake --preset linux-to-windows-x64
+          cmake --build --preset linux-to-windows-x64 --parallel ${{ env.MAX_PARALLEL_JOBS }}
+
+      - name: "Build Windows x86"
+        shell: "bash"
+        working-directory: "${{ github.workspace }}"
+        run: |
+          cmake --preset linux-to-windows-x86
+          cmake --build --preset linux-to-windows-x86 --parallel ${{ env.MAX_PARALLEL_JOBS }}
+
+      - name: "Upload target package"
+        uses: actions/upload-artifact@v7
+        with:
+          name: "emu-win-cross-mingw-${{ github.sha }}"
+          path: "build/win-mingw"
+          if-no-files-found: "error"
+          compression-level: 9
+          retention-days: 1
