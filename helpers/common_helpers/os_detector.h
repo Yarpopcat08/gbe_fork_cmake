@@ -15,6 +15,8 @@
 #if defined(__linux__) || defined(linux)
     #if defined(__x86_64__)
         #define __LINUX_64__
+    #elif defined(__aarch64__) || defined(_M_ARM64)
+        #define __LINUX_64__
     #else
         #define __LINUX_32__
     #endif
