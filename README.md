@@ -222,6 +222,43 @@ cmake --build --preset windows-x64-release --parallel
 Build artifacts are written to `build/win/<debug|release>/...`, matching the
 layout used by the packaging scripts.
 
+#### Cross-compiling Windows from Linux
+
+The MinGW presets build a Windows target from a Linux host:
+
+```shell
+cmake --preset linux-to-windows-x64
+cmake --build --preset linux-to-windows-x64 --parallel
+```
+
+or use the wrapper:
+
+```shell
+./build_linux.sh --preset linux-to-windows-x64
+```
+
+Requirements:
+
+* `mingw-w64` for the target architecture
+* A host `protoc` from the Linux dependency tree
+* The host dependencies built first:
+
+```shell
+cmake --preset linux-x64-release -DGBE_BUILD_DEPS=ON
+cmake --build --preset linux-x64-release --target gbe_deps --parallel
+```
+
+The cross presets use separate dependency and output trees:
+
+```text
+build/deps/win-mingw-x64/
+build/win-mingw/x64/
+```
+
+They currently build `api_regular` only and disable voice, gamepad, overlay, and
+SDL. Use the individual options below if you want to experiment with more
+components. The cross toolchain files are in `cmake/toolchains/`.
+
 #### Build options
 
 Useful CMake options:
@@ -231,12 +268,18 @@ Useful CMake options:
 * `GBE_BUILD_TESTS=ON|OFF`: build test programs
 * `GBE_BUILD_TOOLS=ON|OFF`: build helper tools
 * `GBE_WITH_SDL=ON|OFF`: link the bundled SDL3 dependency
+* `GBE_WITH_VOICE=ON|OFF`: build voice chat and its Opus/PortAudio dependencies
+* `GBE_WITH_GAMEPAD=ON|OFF`: build the Linux gamepad backend and controller support
+* `GBE_WITH_OVERLAY=ON|OFF`: build overlay sources, the overlay renderer, and overlay dependencies
+* `GBE_BUILD_TARGET_PROTOC=ON|OFF`: build `protoc` for the target (disable when cross-compiling with a host protoc)
 * `GBE_WIN_RESOURCES=ON|OFF`: embed Windows resource files
 * `GBE_WIN_DOS_STUB=ON|OFF`: patch Windows executables with the DOS stub helper
 * `GBE_WIN_SIGN=ON|OFF`: run the Windows signing helper after the build
 * `GBE_RUN_TESTS_ON_BUILD=ON|OFF`: run test executables after building them
 * `GBE_BUILD_STRING=<text>`: value embedded as `EMU_BUILD_STRING`
 * `GBE_PROTOC_EXECUTABLE=<path>`: host protobuf compiler when using prebuilt dependencies
+* `GBE_HOST_DEPS_ROOT=<path>`: host dependency/tool tree used by cross builds
+* `GBE_DEPS_TOOLCHAIN_FILE=<path>`: toolchain file for dependency sub-builds
 
 Protobuf sources are generated automatically into the CMake build tree; there
 is no separate `--genproto` step.
