@@ -1,4 +1,4 @@
-name: "Build migrate_gse script (Windows)"
+name: "Build migrate_gse script (Windows vs22)"
 
 on:
   workflow_call:

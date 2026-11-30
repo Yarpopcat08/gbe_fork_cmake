@@ -1,4 +1,4 @@
-name: "Build emu (Windows)"
+name: "Build emu (Windows vs22)"
 
 on:
   workflow_call:
