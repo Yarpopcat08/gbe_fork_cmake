@@ -12,6 +12,7 @@
 # SPECIFIC
 /build
 /third-party
+/extra-logs
 
 # TOOLS
 
