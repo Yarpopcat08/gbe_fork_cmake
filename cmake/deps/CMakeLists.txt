@@ -89,6 +89,12 @@ elseif(GBE_ARCH STREQUAL "x86")
 endif()
 
 set(_gbe_ep_generator_args)
+# ExternalProject requires CMAKE_GENERATOR to be explicit whenever a
+# generator-specific option such as the Visual Studio platform is provided.
+if(CMAKE_GENERATOR_PLATFORM OR CMAKE_GENERATOR_TOOLSET OR CMAKE_GENERATOR_INSTANCE)
+    list(APPEND _gbe_ep_generator_args
+        CMAKE_GENERATOR "${CMAKE_GENERATOR}")
+endif()
 if(CMAKE_GENERATOR_PLATFORM)
     list(APPEND _gbe_ep_generator_args
         CMAKE_GENERATOR_PLATFORM "${CMAKE_GENERATOR_PLATFORM}")
@@ -96,6 +102,10 @@ endif()
 if(CMAKE_GENERATOR_TOOLSET)
     list(APPEND _gbe_ep_generator_args
         CMAKE_GENERATOR_TOOLSET "${CMAKE_GENERATOR_TOOLSET}")
+endif()
+if(CMAKE_GENERATOR_INSTANCE)
+    list(APPEND _gbe_ep_generator_args
+        CMAKE_GENERATOR_INSTANCE "${CMAKE_GENERATOR_INSTANCE}")
 endif()
 
 function(gbe_external_cmake name)
