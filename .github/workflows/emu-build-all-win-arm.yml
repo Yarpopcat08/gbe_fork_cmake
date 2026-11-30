@@ -2,7 +2,7 @@ name: "Build emu (Windows) (ARM)"
 
 on:
   workflow_call:
-    # needed since it allows this to become a reusable workflow
+    # needed since allows this to become a reusable workflow
   workflow_dispatch:
     # allows manual trigger
 
@@ -10,8 +10,8 @@ permissions:
   contents: "write"
 
 env:
-  PREMAKE_ACTION: "vs2026"
-  DEPS_CACHE_KEY: "emu-deps-win-arm"
+  DEPS_CACHE_KEY: "emu-deps-win-arm-cmake-vs2026"
+  DEPS_CACHE_VERSION: "1"
   DEPS_CACHE_DIR: "build/deps/win"
 
   THIRD_PARTY_BASE_DIR: "third-party"
@@ -58,10 +58,6 @@ jobs:
       - name: "Checkout branch"
         uses: actions/checkout@v6
 
-      # ensure we have msbuild
-      - name: "Add MSBuild to PATH"
-        uses: microsoft/setup-msbuild@v3
-
       # on Windows Git will auto change line ending to CRLF, not preferable
       - name: "Ensure LF line ending"
         shell: "cmd"
@@ -76,35 +72,42 @@ jobs:
         id: "emu-deps-cache-step"
         uses: actions/cache@v5
         with:
-          key: "${{ env.DEPS_CACHE_KEY }}-${{ env.PREMAKE_ACTION }}"
-          path: "${{ env.DEPS_CACHE_DIR }}/${{ env.PREMAKE_ACTION }}"
+          key: "${{ env.DEPS_CACHE_KEY }}-${{ env.DEPS_CACHE_VERSION }}"
+          path: "${{ env.DEPS_CACHE_DIR }}"
 
-      # extra helpers/tools, these are not built inside the deps build dir
-      - name: "Clone third-party build helpers (common/win)"
-        uses: actions/checkout@v6
-        with:
-          ref: "third-party/common/win"
-          path: "${{env.THIRD_PARTY_BASE_DIR}}/common/win"
-
-      - name: "Clone third-party deps (build/win)"
+      # signing helper used by the post-build signing step
+      - name: "Clone third-party build helpers (build/win)"
         uses: actions/checkout@v6
         with:
           ref: "third-party/build/win"
           path: "${{env.THIRD_PARTY_BASE_DIR}}/build/win"
 
-      # generate project files
-      - name: "Generate project files"
-        shell: "cmd"
+      # configure
+      - name: "Configure CMake"
+        shell: "pwsh"
         working-directory: "${{ github.workspace }}"
         run: |
-          "${{env.THIRD_PARTY_BASE_DIR}}\common\win\premake\premake5.exe" --file=premake5.lua --genproto --emubuild=${{ github.sha }} --dosstub --winrsrc --winsign --os=windows vs2026
+          cmake -S . -B "build/cmake/ci-${{ matrix.arch }}-${{ matrix.cfg }}" -G "Visual Studio 18 2026" -A ARM64 `
+            -DGBE_ARCH=arm64 `
+            -DGBE_BUILD_DEPS=OFF `
+            -DGBE_BUILD_EXPERIMENTAL=ON `
+            -DGBE_BUILD_TESTS=ON `
+            -DGBE_BUILD_TOOLS=ON `
+            -DGBE_WITH_SDL=ON `
+            -DGBE_WIN_DOS_STUB=ON `
+            -DGBE_WIN_SIGN=ON `
+            -DGBE_PROTOC_EXECUTABLE="${{ github.workspace }}/build/deps/win/protobuf/installarm/bin/protoc.exe" `
+            -DGBE_OUTPUT_ROOT="${{ github.workspace }}/build/win/vs2026" `
+            -DGBE_BUILD_STRING=${{ github.sha }}
 
       # build target
       - name: "Build target"
-        shell: "cmd"
-        working-directory: "${{ github.workspace }}/build/project/vs2026/win"
+        shell: "pwsh"
+        working-directory: "${{ github.workspace }}"
         run: |
-          msbuild /nologo /target:${{ matrix.prj }} /m:1 -p:CL_MPCount=${{ env.MAX_PARALLEL_JOBS }} /v:n /p:Configuration=${{ matrix.cfg }},Platform=${{ matrix.arch }} gbe.slnx
+          cmake --build "build/cmake/ci-${{ matrix.arch }}-${{ matrix.cfg }}" `
+            --config ${{ matrix.cfg == 'debug' && 'Debug' || 'Release' }} `
+            --target "${{ matrix.prj }}" --parallel ${{ env.MAX_PARALLEL_JOBS }}
 
       # upload artifact/package to github Actions
       - name: "Upload target package"

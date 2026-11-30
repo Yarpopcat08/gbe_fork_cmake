@@ -160,13 +160,13 @@ jobs:
       - name: "Package build (release)"
         shell: "bash"
         working-directory: "${{ github.workspace }}"
-        run: ./package_linux.sh gmake/release
+        run: ./package_linux.sh cmake/release
 
       # package (debug mode)
       - name: "Package build (debug)"
         shell: "bash"
         working-directory: "${{ github.workspace }}"
-        run: ./package_linux.sh gmake/debug 1
+        run: ./package_linux.sh cmake/debug 1
 
       # release (debug + release modes) if this is a tag push
       - name: "Release"
@@ -181,7 +181,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: "release-emu-linux-release-${{ github.sha }}"
-          path: "build/package/linux/gmake/*release*"
+          path: "build/package/linux/cmake/*release*"
           if-no-files-found: "error"
           compression-level: 0
           retention-days: 7
@@ -191,7 +191,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: "release-emu-linux-debug-${{ github.sha }}"
-          path: "build/package/linux/gmake/*debug*"
+          path: "build/package/linux/cmake/*debug*"
           if-no-files-found: "error"
           compression-level: 0
           retention-days: 7
@@ -603,13 +603,13 @@ jobs:
       - name: "Package build (release)"
         shell: "bash"
         working-directory: "${{ github.workspace }}"
-        run: ./package_linux.sh gmake/release
+        run: ./package_linux.sh cmake/release
 
       # package (debug mode)
       - name: "Package build (debug)"
         shell: "bash"
         working-directory: "${{ github.workspace }}"
-        run: ./package_linux.sh gmake/debug 1
+        run: ./package_linux.sh cmake/debug 1
 
       # release (debug + release modes) if this is a tag push
       - name: "Release"
@@ -624,7 +624,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: "release-emu-linux-arm-release-${{ github.sha }}"
-          path: "build/package/linux/gmake/*release*"
+          path: "build/package/linux/cmake/*release*"
           if-no-files-found: "error"
           compression-level: 0
           retention-days: 7
@@ -634,7 +634,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: "release-emu-linux-arm-debug-${{ github.sha }}"
-          path: "build/package/linux/gmake/*debug*"
+          path: "build/package/linux/cmake/*debug*"
           if-no-files-found: "error"
           compression-level: 0
           retention-days: 7

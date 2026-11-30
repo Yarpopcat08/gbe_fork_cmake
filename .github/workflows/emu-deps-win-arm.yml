@@ -1,4 +1,4 @@
-name: "Emu third-party dependencies (Windows) (ARM)"
+name: "Emu third-party dependencies (Windows ARM)"
 
 on:
   workflow_call:
@@ -10,11 +10,9 @@ permissions:
   contents: "write"
 
 env:
-  PREMAKE_ACTION: "vs2026"
-  DEPS_CACHE_KEY: "emu-deps-win-arm"
+  DEPS_CACHE_KEY: "emu-deps-win-arm-cmake-vs2026"
+  DEPS_CACHE_VERSION: "1"
   DEPS_CACHE_DIR: "build/deps/win"
-
-  PACKAGE_BASE_DIR: "build/package/win"
   THIRD_PARTY_BASE_DIR: "third-party"
 
   # https://docs.github.com/en/actions/reference/runners/github-hosted-runners#standard-github-hosted-runners-for-public-repositories
@@ -22,14 +20,14 @@ env:
 
 jobs:
   deps-build:
-    runs-on: "windows-11-vs2026-arm" # is it good 
+    runs-on: "windows-11-vs2026-arm"
     if: ${{ !cancelled() }}
 
     steps:
       # on Windows Git will auto change line ending to CRLF, not preferable
       - name: "Ensure LF line ending"
         shell: "cmd"
-        working-directory: ${{ github.workspace }}
+        working-directory: "${{ github.workspace }}"
         run: |
           git config --local core.autocrlf false
           git config --system core.autocrlf false
@@ -39,28 +37,13 @@ jobs:
         id: "emu-deps-cache-step"
         uses: actions/cache@v5
         with:
-          key: "${{ env.DEPS_CACHE_KEY }}-${{ env.PREMAKE_ACTION }}"
-          path: "${{ env.DEPS_CACHE_DIR }}/${{ env.PREMAKE_ACTION }}"
-          lookup-only: true # don't restore cache if found
+          key: "${{ env.DEPS_CACHE_KEY }}-${{ env.DEPS_CACHE_VERSION }}"
+          path: "${{ env.DEPS_CACHE_DIR }}"
 
-      # we need branch because it has build scripts
+      # we need branch because it has the CMake build files
       - name: "Checkout branch"
         if: steps.emu-deps-cache-step.outputs.cache-hit != 'true'
         uses: actions/checkout@v6
-
-      - name: "Clone third-party deps (common/win)"
-        if: steps.emu-deps-cache-step.outputs.cache-hit != 'true'
-        uses: actions/checkout@v6
-        with:
-          ref: "third-party/common/win"
-          path: "${{env.THIRD_PARTY_BASE_DIR}}/common/win"
-
-      - name: "Clone third-party deps (deps/win)"
-        if: steps.emu-deps-cache-step.outputs.cache-hit != 'true'
-        uses: actions/checkout@v6
-        with:
-          ref: "third-party/deps/win"
-          path: "${{env.THIRD_PARTY_BASE_DIR}}/deps/win"
 
       - name: "Clone third-party deps (deps/common)"
         if: steps.emu-deps-cache-step.outputs.cache-hit != 'true'
@@ -69,10 +52,17 @@ jobs:
           ref: "third-party/deps/common"
           path: "${{env.THIRD_PARTY_BASE_DIR}}/deps/common"
 
-      - name: "Build deps"
+      - name: "Build deps (ARM64)"
         if: steps.emu-deps-cache-step.outputs.cache-hit != 'true'
-        shell: "cmd"
+        shell: "pwsh"
         working-directory: "${{ github.workspace }}"
         run: |
-          set "CMAKE_GENERATOR=Visual Studio 18 2026"
-          "${{env.THIRD_PARTY_BASE_DIR}}\common\win\premake\premake5.exe" --file=premake5-deps.lua --arm-build --all-ext --all-build --j=${{ env.MAX_PARALLEL_JOBS }} --verbose --clean --os=windows vs2026
+          cmake -S . -B build/cmake/deps-arm64 -G "Visual Studio 18 2026" -A ARM64 `
+            -DGBE_ARCH=arm64 `
+            -DGBE_BUILD_DEPS=ON `
+            -DGBE_BUILD_EXPERIMENTAL=ON `
+            -DGBE_BUILD_TESTS=OFF `
+            -DGBE_BUILD_TOOLS=OFF `
+            -DGBE_WITH_SDL=ON `
+            -DGBE_DEPS_BUILD_DIR="${{ github.workspace }}/build/deps/win/_buildarm"
+          cmake --build build/cmake/deps-arm64 --config Release --target gbe_deps --parallel ${{ env.MAX_PARALLEL_JOBS }}
