@@ -132,140 +132,114 @@ You can also find instructions here in [README.release.md](./post_build/README.r
    python3.12 --version
    ```
 
-### For cross compiling see [the docs](./dev.notes)
+### **Building with CMake**
 
-### **Building dependencies**
+The project uses CMake for all first-party build steps. The old premake/gmake
+workflow has been removed.
 
-These are third party libraries needed to build the emu later, they are linked with the emu during its build process.
-You don't need to build these dependencies every time, they rarely get updated.
-The only times you'll need to rebuild them is either when their separete build folder was accedentally deleted, or when the dependencies were updated.
+You need:
+* CMake 3.24 or newer
+* A C/C++17 compiler (MSVC 2022, GCC, or Clang)
+* Ninja (recommended on Linux) or a platform generator such as Visual Studio
+
+The included presets build the bundled dependencies as part of the normal
+build. They are extracted into `build/deps/<os>` and installed into
+`build/deps/<os>/<dependency>/install<arch>`.
 
 <br/>
-
-#### On Windows:
-Open CMD in the repo folder, then run the following
-* To build using `Visual Studio`
-  ```batch
-  set "CMAKE_GENERATOR=Visual Studio 18 2026"
-  third-party\common\win\premake\premake5.exe --file=premake5-deps.lua --64-build --32-build   --all-ext --all-build --verbose --os=windows vs2026
-  ```
-* To build using `MSYS2` **this is currently experimental and will not work due to ABI differences**
-  <details>
-    <summary>steps</summary>
-
-    *(Optional)* In both cases below, you can use `Clang` compiler instead of `GCC` by running these 2 commands in the same terminal instance
-    ```shell
-    export CC="clang"
-    export CXX="clang++"
-    ```
-    * To build 64-bit binaries (`UCRT64` or `MINGW64`)
-    ```shell
-    export CMAKE_GENERATOR="MSYS Makefiles"
-    ./third-party/common/win/premake/premake5.exe --file=premake5-deps.lua --64-build --all-ext --all-build --verbose   --os=windows gmake2
-    ```
-    * To build 32-bit binaries (`MINGW32`)
-    ```shell
-    export CMAKE_GENERATOR="MSYS Makefiles"
-    ./third-party/common/win/premake/premake5.exe --file=premake5-deps.lua --32-build --all-ext --all-build --verbose   --os=windows gmake2
-    ```
-
-  </details>
-
-This will:
-* Extract all third party dependencies from the folder `third-party` into the folder `build\deps\win`
-* Build all dependencies
 
 #### On Linux:
-Open a terminal in the repo folder
-*(Optional)* You can use `Clang` compiler instead of `GCC` by running these 2 commands in the current terminal instance
+
 ```shell
-export CC="clang"
-export CXX="clang++"
-```
-Then run the following
-```shell
-export CMAKE_GENERATOR="Unix Makefiles"
-./third-party/common/linux/premake/premake5 --file=premake5-deps.lua --64-build --32-build --all-ext --all-build --verbose --os=linux gmake2
-```
-This will:
-* Extract all third party dependencies from the folder `third-party` into the folder `build/deps/linux`
-* Build all dependencies (32-bit and 64-bit)
-
----
-
-## **Building the emu**
-### On Windows:
-Open CMD in the repo folder, then run the following
-* For `Visual Studio 2022`
-  ```batch
-  third-party\common\win\premake\premake5.exe --file=premake5.lua --genproto --os=windows vs2026
-  ```
-  You can then go to the folder `build\project\vs2026\win` and open the produced `.sln` file in Visual Studio.
-  Or, if you prefer to do it from command line, open the `Developer Command Prompt for VS 2026` inside the above folder, then:
-  ```batch
-  msbuild /nologo /v:n /p:Configuration=release,Platform=Win32 gbe.slnx
-
-  msbuild /nologo /v:n /p:Configuration=release,Platform=x64 gbe.slnx
-  ```
-
-* For `MSYS2` **this is currently experimental and will not work due to ABI differences**
-  <details>
-    <summary>steps</summary>
-
-    ```shell
-    ./third-party/common/win/premake/premake5.exe --file=premake5.lua --genproto --os=windows gmake2
-
-    cd ./build/project/gmake2/win
-    ```
-    *(Optional)* You can use `Clang` compiler instead of `GCC` by running these 2 commands in the current terminal instance
-    ```shell
-    export CC="clang"
-    export CXX="clang++"
-    ```
-    * 64-bit build (`UCRT64` or `MINGW64`)
-      ```shell
-      make config=release_x64 -j 8 all
-      ```
-    * 32-bit build (`MINGW32`)
-      ```shell
-      make config=release_x86 -j 8 all
-      ```
-    To see all possible build targets
-    ```shell
-    make help
-    ```
-
-  </details>
-
-This will build a release version of the emu in the folder `build\win\<toolchain>\release`
-An example script `build_win_premake.bat` is available, check it out
-
-<br/>
-
-### On Linux:
-Open a terminal in the repo folder, then run the following
-```shell
-./third-party/common/linux/premake/premake5 --file=premake5.lua --genproto --os=linux gmake2
-cd ./build/project/gmake2/linux
-```
-*(Optional)* You can use `Clang` compiler instead of `GCC` by running these 2 commands in the current terminal instance
-```shell
-export CC="clang"
-export CXX="clang++"
-```
-Then run the following
-```shell
-make config=release_x86 -j 8 all
-make config=release_x64 -j 8 all
+./build_linux.sh
 ```
 
-To see all possible build targets
+This configures and builds the `linux-x64-release` preset. Other presets are
+available:
+
 ```shell
-make help
+./build_linux.sh --preset linux-x64-debug
+./build_linux.sh --preset linux-x86-release
+./build_linux.sh --preset linux-arm64-release
+./build_linux.sh --list
 ```
 
-This will build a release version of the emu in the folder `build/linux/<toolchain>/release`
-An example script `build_linux_premake.sh` is available, check it out
+You can also use CMake directly:
+
+```shell
+cmake --preset linux-x64-release
+cmake --build --preset linux-x64-release --parallel
+```
+
+Build one target only:
+
+```shell
+cmake --build --preset linux-x64-release --target api_regular
+```
+
+Rebuild dependencies without rebuilding the emulator:
+
+```shell
+cmake --build --preset linux-x64-release --target gbe_deps
+```
+
+If the dependencies already exist and you do not want CMake to manage them, pass
+`--no-deps` to `build_linux.sh` or configure with `-DGBE_BUILD_DEPS=OFF`.
+
+Build artifacts are written to `build/linux/<debug|release>/...`, for example:
+
+```text
+build/linux/release/regular/x64/libsteam_api.so
+build/linux/release/experimental/x64/libsteam_api.so
+build/linux/release/regular/x64/steamclient.so
+build/linux/release/tools/generate_interfaces/generate_interfaces_x64
+```
+
+#### On Windows:
+
+Open CMD in the repo folder and run:
+
+```batch
+build_win.bat
+```
+
+This builds `windows-x64-release` with Visual Studio 2022. Other presets:
+
+```batch
+build_win.bat --preset windows-x64-debug
+build_win.bat --preset windows-x86-release
+build_win.bat --preset windows-arm64-release
+build_win.bat --list
+```
+
+Or use CMake directly:
+
+```batch
+cmake --preset windows-x64-release
+cmake --build --preset windows-x64-release --parallel
+```
+
+Build artifacts are written to `build/win/<debug|release>/...`, matching the
+layout used by the packaging scripts.
+
+#### Build options
+
+Useful CMake options:
+
+* `GBE_BUILD_DEPS=ON|OFF`: build the bundled third-party dependencies
+* `GBE_BUILD_EXPERIMENTAL=ON|OFF`: build `api_experimental` and `steamclient_experimental`
+* `GBE_BUILD_TESTS=ON|OFF`: build test programs
+* `GBE_BUILD_TOOLS=ON|OFF`: build helper tools
+* `GBE_WITH_SDL=ON|OFF`: link the bundled SDL3 dependency
+* `GBE_WIN_RESOURCES=ON|OFF`: embed Windows resource files
+* `GBE_WIN_DOS_STUB=ON|OFF`: patch Windows executables with the DOS stub helper
+* `GBE_WIN_SIGN=ON|OFF`: run the Windows signing helper after the build
+* `GBE_RUN_TESTS_ON_BUILD=ON|OFF`: run test executables after building them
+* `GBE_BUILD_STRING=<text>`: value embedded as `EMU_BUILD_STRING`
+* `GBE_PROTOC_EXECUTABLE=<path>`: host protobuf compiler when using prebuilt dependencies
+
+Protobuf sources are generated automatically into the CMake build tree; there
+is no separate `--genproto` step.
 
 ---
 
@@ -314,7 +288,7 @@ Open CMD in the repos's directory, then run this script
 ```batch
 package_win.bat <build_folder>
 ```
-`build_folder` is any folder inside `build\win`, for example: `vs2026\release`
+`build_folder` is any folder inside `build\win`, for example: `release` or `debug`
 The above example will create a `.7z` archive inside `build\package\win\`
 
 ### On Linux:
@@ -322,5 +296,5 @@ Open bash terminal in the repos's directory, then run this script
 ```shell
 package_linux.sh <build_folder>
 ```
-`build_folder` is any folder inside `build/linux`, for example: `gmake2/release`
+`build_folder` is any folder inside `build/linux`, for example: `release` or `debug`
 The above example will create a compressed `.tar` archive inside `build/package/linux/`
