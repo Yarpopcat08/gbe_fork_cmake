@@ -115,6 +115,10 @@ option(GBE_LIBUNWIND "Link with libunwind" OFF)
 if(ANDROID)
     set(GBE_LIBUNWIND ON)
 endif()
+if(GBE_LIBUNWIND AND WIN32)
+    message(FATAL_ERROR
+        "GBE_LIBUNWIND is only supported for local unwinding on Linux and Android targets.")
+endif()
 
 set(GBE_BUILD_STRING "" CACHE STRING "String embedded in the binary")
 if(NOT GBE_BUILD_STRING)
@@ -136,6 +140,8 @@ set(GBE_DEPS_BUILD_DIR "${GBE_DEPS_ROOT}/_build${GBE_DEP_SUFFIX}" CACHE PATH
     "Scratch/build directory used while building third-party dependencies")
 set(GBE_DEPS_TOOLCHAIN_FILE "" CACHE FILEPATH
     "Optional CMake toolchain file used while building third-party dependencies")
+set(GBE_MESON_CROSS_FILE "" CACHE FILEPATH
+    "Optional Meson cross file used while building Meson-based dependencies")
 
 set(GBE_DEPS_INSTALL_SUFFIX "install${GBE_DEP_SUFFIX}")
 set(GBE_CONFIG_DIR "$<LOWER_CASE:$<CONFIG>>")
