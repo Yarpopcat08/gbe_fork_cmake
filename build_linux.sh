@@ -8,7 +8,7 @@ Usage: ./build_linux.sh [options]
 Options:
   --preset <name>   CMake configure/build preset (default: linux-x64-release)
   --target <name>   Build one target instead of the whole preset
-  --deps            Build the third-party dependencies first
+  --deps            Build the third-party dependencies first (default)
   --no-deps         Do not build dependencies (they must already exist)
   --j <count>       Parallel build jobs (default: 70% of CPU cores)
   --list            List available presets
@@ -27,7 +27,7 @@ cd "$SCRIPT_DIR"
 
 PRESET="linux-x64-release"
 TARGET=""
-BUILD_DEPS=""
+BUILD_DEPS="ON"
 BUILD_JOBS=""
 
 while [[ $# -gt 0 ]]; do
@@ -79,25 +79,20 @@ if [[ -z "$BUILD_JOBS" ]]; then
   [[ "$BUILD_JOBS" -lt 1 ]] && BUILD_JOBS=1
 fi
 
-CONFIGURE_ARGS=("--preset" "$PRESET")
-if [[ -n "$BUILD_DEPS" ]]; then
-  CONFIGURE_ARGS+=("-DGBE_BUILD_DEPS=$BUILD_DEPS")
-fi
+CONFIGURE_ARGS=("--preset" "$PRESET" "-DGBE_BUILD_DEPS=$BUILD_DEPS")
 
 echo "==> Configuring preset: $PRESET"
 cmake "${CONFIGURE_ARGS[@]}"
 
+if [[ "$BUILD_DEPS" == "ON" && "$TARGET" != "gbe_deps" ]]; then
+  echo "==> Building dependencies"
+  cmake --build --preset "$PRESET" --target gbe_deps --parallel "$BUILD_JOBS"
+fi
+
 BUILD_ARGS=("--build" "--preset" "$PRESET" "--parallel" "$BUILD_JOBS")
 if [[ -n "$TARGET" ]]; then
   BUILD_ARGS+=("--target" "$TARGET")
-elif [[ "$BUILD_DEPS" == "ON" ]]; then
-  BUILD_ARGS+=("--target" "gbe_deps")
 fi
 
 echo "==> Building"
 cmake "${BUILD_ARGS[@]}"
-
-if [[ "$BUILD_DEPS" == "ON" && -z "$TARGET" ]]; then
-  echo "==> Building emulator targets"
-  cmake --build --preset "$PRESET" --parallel "$BUILD_JOBS"
-fi

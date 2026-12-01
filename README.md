@@ -168,14 +168,19 @@ You can also use CMake directly:
 
 ```shell
 cmake --preset linux-x64-release
+cmake --build --preset linux-x64-release --target gbe_deps --parallel
 cmake --build --preset linux-x64-release --parallel
 ```
 
 Build one target only:
 
 ```shell
+cmake --build --preset linux-x64-release --target gbe_deps
 cmake --build --preset linux-x64-release --target api_regular
 ```
+
+The dependency target must be built before a target that links dependency
+archives. This is done automatically by `build_linux.sh`.
 
 Rebuild dependencies without rebuilding the emulator:
 
@@ -216,6 +221,7 @@ Or use CMake directly:
 
 ```batch
 cmake --preset windows-x64-release
+cmake --build --preset windows-x64-release --target gbe_deps --parallel
 cmake --build --preset windows-x64-release --parallel
 ```
 
@@ -228,6 +234,7 @@ The MinGW presets build a Windows target from a Linux host:
 
 ```shell
 cmake --preset linux-to-windows-x64
+cmake --build --preset linux-to-windows-x64 --target gbe_deps --parallel
 cmake --build --preset linux-to-windows-x64 --parallel
 ```
 

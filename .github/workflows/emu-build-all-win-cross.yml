@@ -57,6 +57,7 @@ jobs:
         working-directory: "${{ github.workspace }}"
         run: |
           cmake --preset linux-to-windows-x64
+          cmake --build --preset linux-to-windows-x64 --target gbe_deps --parallel ${{ env.MAX_PARALLEL_JOBS }}
           cmake --build --preset linux-to-windows-x64 --parallel ${{ env.MAX_PARALLEL_JOBS }}
 
       - name: "Build Windows x86"
@@ -64,6 +65,7 @@ jobs:
         working-directory: "${{ github.workspace }}"
         run: |
           cmake --preset linux-to-windows-x86
+          cmake --build --preset linux-to-windows-x86 --target gbe_deps --parallel ${{ env.MAX_PARALLEL_JOBS }}
           cmake --build --preset linux-to-windows-x86 --parallel ${{ env.MAX_PARALLEL_JOBS }}
 
       - name: "Upload target package"
