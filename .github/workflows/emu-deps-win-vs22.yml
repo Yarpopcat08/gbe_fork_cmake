@@ -11,7 +11,7 @@ permissions:
 
 env:
   DEPS_CACHE_KEY: "emu-deps-win-cmake-vs2022"
-  DEPS_CACHE_VERSION: "1"
+  DEPS_CACHE_VERSION: "2"
   DEPS_CACHE_DIR: "build/deps/win"
   THIRD_PARTY_BASE_DIR: "third-party"
 
