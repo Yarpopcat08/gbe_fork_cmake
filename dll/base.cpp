@@ -225,7 +225,7 @@ std::string get_exe_dirname()
 
 }
 
-#ifdef __LINUX__ || __ANDROID__
+#if defined(__LINUX__) || defined(__ANDROID__)
 std::string get_lib_path()
 {
     Dl_info info;
@@ -272,7 +272,7 @@ std::string get_current_path()
 #if defined(STEAM_WIN32)
     char *buffer = _getcwd( NULL, 0 );
 #else
-    char *buffer = getcwd( NULL, 0 )
+    char *buffer = getcwd( NULL, 0 );
 #endif
     if (buffer) {
         path = buffer;
