@@ -225,7 +225,7 @@ std::string get_exe_dirname()
 
 }
 
-#ifdef __LINUX__
+#ifdef __LINUX__ || __ANDROID__
 std::string get_lib_path()
 {
     Dl_info info;
@@ -272,7 +272,7 @@ std::string get_current_path()
 #if defined(STEAM_WIN32)
     char *buffer = _getcwd( NULL, 0 );
 #else
-    char *buffer = get_current_dir_name();
+    char *buffer = getcwd( NULL, 0 )
 #endif
     if (buffer) {
         path = buffer;
@@ -293,7 +293,7 @@ std::string canonical_path(const std::string &path)
         free(buffer);
     }
 #else
-    char *buffer = canonicalize_file_name(path.c_str());
+    char *buffer = realpath(path.c_str(), NULL);
     if (buffer) {
         output = buffer;
         free(buffer);
