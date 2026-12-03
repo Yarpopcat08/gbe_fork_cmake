@@ -107,6 +107,7 @@ set(GBE_TEST_GAMEPAD_NAME "test_gamepad_linux_${GBE_PLATFORM_NAME}")
 function(gbe_prepare_target target)
     gbe_configure_common(${target} ${ARGN})
     gbe_add_dependency_includes(${target})
+    gbe_strip_target(${target})
 endfunction()
 
 # ---------------------------------------------------------------------------

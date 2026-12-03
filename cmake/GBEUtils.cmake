@@ -82,6 +82,21 @@ function(gbe_add_dependency_includes target)
     endif()
 endfunction()
 
+# Strip final binaries in release builds. Debug symbols are preserved for
+# Debug and RelWithDebInfo builds, and MSVC has no CMAKE_STRIP tool.
+function(gbe_strip_target target)
+    if(MSVC OR NOT CMAKE_STRIP)
+        return()
+    endif()
+
+    add_custom_command(TARGET ${target} POST_BUILD
+        COMMAND "$<IF:$<CONFIG:Release>,${CMAKE_STRIP},${CMAKE_COMMAND}>"
+                "$<IF:$<CONFIG:Release>,--strip-unneeded,-E>"
+                "$<IF:$<CONFIG:Release>,$<TARGET_FILE:${target}>,true>"
+        COMMENT "$<IF:$<CONFIG:Release>,Stripping,Skipping strip for> $<TARGET_FILE_NAME:${target}>"
+        VERBATIM)
+endfunction()
+
 # ---------------------------------------------------------------------------
 # Output locations
 # ---------------------------------------------------------------------------
