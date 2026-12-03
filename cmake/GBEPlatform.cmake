@@ -9,6 +9,9 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
 elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     set(GBE_OS "linux")
     set(GBE_OS_DIR "linux")
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Android")
+    set(GBE_OS "android")
+    set(GBE_OS_DIR "android")
 else()
     message(FATAL_ERROR
         "Unsupported target platform '${CMAKE_SYSTEM_NAME}'. "

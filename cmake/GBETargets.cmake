@@ -408,6 +408,10 @@ if(NOT WIN32)
     gbe_link_dependencies(steamclient_regular)
     gbe_add_linux_system_libs(steamclient_regular)
 
+    if(ANDROID)
+        list(FILTER _gbe_sources EXCLUDE REGEX "/dll/wrap\\.cpp$")
+    endif()
+
     if(GBE_BUILD_TESTS)
         add_executable(test_crash_printer_sa_handler
             "${CMAKE_SOURCE_DIR}/crash_printer/linux.cpp"

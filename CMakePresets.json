@@ -353,6 +353,50 @@
         "lhs": "${hostSystemName}",
         "rhs": "Windows"
       }
+    },
+    {
+      "name": "android-arm64",
+      "hidden": true,
+      "inherits": "base",
+      "toolchainFile": "$env{ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake",
+      "cacheVariables": {
+        "GBE_ARCH": "arm64",
+        "ANDROID_ABI": "arm64-v8a",
+        "ANDROID_PLATFORM": "android-21",
+        "ANDROID_STL": "c++_static",
+        "GBE_BUILD_DEPS": "ON",
+        "GBE_BUILD_EXPERIMENTAL": "OFF",
+        "GBE_BUILD_TESTS": "OFF",
+        "GBE_BUILD_TOOLS": "OFF",
+        "GBE_WITH_VOICE": "OFF",
+        "GBE_WITH_GAMEPAD": "OFF",
+        "GBE_WITH_OVERLAY": "OFF",
+        "GBE_WITH_SDL": "OFF",
+        "GBE_BUILD_TARGET_PROTOC": "OFF",
+        "GBE_DEPS_TOOLCHAIN_FILE": "$env{ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake",
+        "GBE_HOST_DEPS_ROOT": "${sourceDir}/build/deps/linux"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      }
+    },
+    {
+      "name": "android-arm64-release",
+      "displayName": "Linux host -> Android ARM64 (Release)",
+      "inherits": "android-arm64",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "android-arm64-debug",
+      "displayName": "Linux host -> Android ARM64 (Debug)",
+      "inherits": "android-arm64",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
     }
   ],
   "buildPresets": [
@@ -420,6 +464,20 @@
     {
       "name": "linux-to-windows-x86",
       "configurePreset": "linux-to-windows-x86",
+      "targets": [
+        "api_regular"
+      ]
+    },
+    {
+      "name": "android-arm64-release",
+      "configurePreset": "android-arm64-release",
+      "targets": [
+        "api_regular"
+      ]
+    },
+    {
+      "name": "android-arm64-debug",
+      "configurePreset": "android-arm64-debug",
       "targets": [
         "api_regular"
       ]
