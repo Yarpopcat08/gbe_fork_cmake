@@ -106,7 +106,7 @@ private:
   void steam_run_callback();
 
   // user connect/disconnect
-  void network_callback_low_level(Common_Message *msg);
+  void network_callback_low_level(const Common_Message *msg);
 
   static void steam_gamestats_network_low_level(void *object, Common_Message *msg);
   static void steam_gamestats_run_every_runcb(void *object);

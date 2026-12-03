@@ -110,7 +110,7 @@ class Auth_Manager {
     void launch_callback_gs(CSteamID id, bool approved);
 
     static void ticket_callback(void *object, Common_Message *msg);
-    void Callback(Common_Message *msg);
+    void Callback(const Common_Message *msg);
 
 public:
     Auth_Manager(class Settings *settings, class Networking *network, class SteamCallBacks *callbacks);

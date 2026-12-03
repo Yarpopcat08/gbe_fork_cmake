@@ -230,7 +230,7 @@ static void* steamclient_loader(bool load)
             }
 
             if (hmod_steamclient) {
-                ptr_CreateInterface = GetProcAddress(hmod_steamclient, "CreateInterface");
+                ptr_CreateInterface = reinterpret_cast<void *>(GetProcAddress(hmod_steamclient, "CreateInterface"));
             }
         }
     } else {

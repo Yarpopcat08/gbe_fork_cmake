@@ -35,7 +35,7 @@ public ISteamGameSearch
     static void steam_run_every_runcb(void *object);
 
     void RunCallbacks();
-    void Callback(Common_Message *msg);
+    void Callback(const Common_Message *msg);
 
 public:
     Steam_Game_Search(class Settings *settings, class Networking *network, class SteamCallResults *callback_results, class SteamCallBacks *callbacks, class RunEveryRunCB *run_every_runcb);

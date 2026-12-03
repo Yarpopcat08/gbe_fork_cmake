@@ -166,7 +166,7 @@ private:
     void network_callback_leaderboards(Common_Message *msg);
     
     // user connect/disconnect
-    void network_callback_low_level(Common_Message *msg);
+    void network_callback_low_level(const Common_Message *msg);
 
     static void steam_user_stats_network_low_level(void *object, Common_Message *msg);
     static void steam_user_stats_network_stats(void *object, Common_Message *msg);

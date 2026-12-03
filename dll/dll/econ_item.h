@@ -16,7 +16,7 @@
    <http://www.gnu.org/licenses/>.  */
 
 #ifndef __INCLUDED_ECON_ITEM_H__
-#define INCLUDED_ECON_ITEM_H_
+#define __INCLUDED_ECON_ITEM_H__
 
 #include "base.h"
 

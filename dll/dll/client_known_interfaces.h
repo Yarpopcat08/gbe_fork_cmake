@@ -16,7 +16,7 @@
    <http://www.gnu.org/licenses/>.  */
 
 #ifndef _CLIENT_KNOWN_INTERFACES_H_
-#define CLIENT_KNOWN_INTERFACES_H_
+#define _CLIENT_KNOWN_INTERFACES_H_
 
 #include <unordered_set>
 #include <string>

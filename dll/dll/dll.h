@@ -16,7 +16,7 @@
    <http://www.gnu.org/licenses/>.  */
 
 #ifndef __INCLUDED_DLL_H__
-#define INCLUDED_DLL_H_
+#define __INCLUDED_DLL_H__
 
 #include "steam_client.h"
 

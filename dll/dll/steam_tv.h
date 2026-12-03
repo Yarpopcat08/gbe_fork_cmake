@@ -54,7 +54,7 @@ public:
 
     void RunCallbacks();
 
-    void Callback(Common_Message *msg);
+    void Callback(const Common_Message *msg);
 
 };
 

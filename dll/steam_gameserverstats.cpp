@@ -513,7 +513,7 @@ void Steam_GameServerStats::steam_run_callback()
 // --- networking callbacks
 
 // user sent all their stats
-void Steam_GameServerStats::network_callback_initial_stats(Common_Message *msg)
+void Steam_GameServerStats::network_callback_initial_stats(const Common_Message *msg)
 {
     uint64 user_steamid = msg->source_id();
 
@@ -569,7 +569,7 @@ void Steam_GameServerStats::network_callback_initial_stats(Common_Message *msg)
 }
 
 // user has updated/new stats
-void Steam_GameServerStats::network_callback_updated_stats(Common_Message *msg)
+void Steam_GameServerStats::network_callback_updated_stats(const Common_Message *msg)
 {
     uint64 user_steamid = msg->source_id();
 
@@ -602,7 +602,7 @@ void Steam_GameServerStats::network_callback_updated_stats(Common_Message *msg)
 }
 
 // user responded with achievement status
-void Steam_GameServerStats::network_callback_achievement_response(Common_Message *msg)
+void Steam_GameServerStats::network_callback_achievement_response(const Common_Message *msg)
 {
     uint64 user_steamid = msg->source_id();
 

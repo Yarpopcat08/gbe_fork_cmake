@@ -72,13 +72,13 @@ public ISteamGameServerStats
 	void steam_run_callback();
 
 	// reponses from player
-	void network_callback_initial_stats(Common_Message *msg);
-	void network_callback_updated_stats(Common_Message *msg);
-	void network_callback_achievement_response(Common_Message *msg);
-	void network_callback(Common_Message *msg);
+	void network_callback_initial_stats(const Common_Message *msg);
+	void network_callback_updated_stats(const Common_Message *msg);
+	void network_callback_achievement_response(const Common_Message *msg);
+	void network_callback(const Common_Message *msg);
 
 	// user connect/disconnect
-	void network_callback_low_level(Common_Message *msg);
+	void network_callback_low_level(const Common_Message *msg);
 
 	static void steam_gameserverstats_network_low_level(void *object, Common_Message *msg);
 	static void steam_gameserverstats_network_callback(void *object, Common_Message *msg);

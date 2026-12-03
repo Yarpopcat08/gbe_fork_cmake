@@ -619,7 +619,7 @@ const unsigned int                                        STEAM_USE_LATEST_VERSI
 typedef    unsigned short        SteamInstanceID_t;        // MUST be 16 bits
 
 
-#if defined ( _WIN32 )
+#if defined(_MSC_VER)
 typedef    unsigned __int64    SteamLocalUserID_t;        // MUST be 64 bits
 #else
 typedef    unsigned long long    SteamLocalUserID_t;        // MUST be 64 bits

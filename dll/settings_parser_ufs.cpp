@@ -74,7 +74,7 @@ static std::string iden_factory_EmuSteamInstall(CSimpleIniA *ini, class Settings
     }
 
     if (steam_path.size() > 1 && PATH_SEPARATOR[0] == steam_path.back()) {
-        steam_path = steam_path.substr(0, steam_path.find_last_not_of('/') + 1);
+        steam_path = steam_path.substr(0, steam_path.find_last_not_of(PATH_SEPARATOR) + 1);
     }
     return steam_path;
 }

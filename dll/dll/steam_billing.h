@@ -34,7 +34,7 @@ public ISteamBilling
     static void steam_run_every_runcb(void *object);
 
     void steam_run_callback();
-    void network_callback(Common_Message *msg);
+    void network_callback(const Common_Message *msg);
 
 public:
     Steam_Billing(class Settings *settings, class Networking *network, class SteamCallResults *callback_results, class SteamCallBacks *callbacks, class RunEveryRunCB *run_every_runcb);

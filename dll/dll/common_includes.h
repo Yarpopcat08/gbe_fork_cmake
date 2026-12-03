@@ -16,7 +16,7 @@
    <http://www.gnu.org/licenses/>.  */
 
 #ifndef __INCLUDED_COMMON_INCLUDES__
-#define INCLUDED_COMMON_INCLUDES_
+#define __INCLUDED_COMMON_INCLUDES__
 
 // OS detection
 #include "common_helpers/os_detector.h"
