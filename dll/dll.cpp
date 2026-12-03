@@ -385,28 +385,28 @@ STEAMAPI_API ESteamAPIInitResult S_CALLTYPE SteamInternal_SteamAPI_Init( const c
 {
     PRINT_DEBUG("%s", pszInternalCheckInterfaceVersions);
     if (SteamAPI_Init()) {
-        return ESteamAPIInitResult::k_ESteamAPIInitResult_OK;
+        return k_ESteamAPIInitResult_OK;
     }
 
     if (pOutErrMsg) {
-        constexpr const static char err[] = "SteamInitEx failed";
+        constexpr static char err[] = "SteamInitEx failed";
         memcpy(*pOutErrMsg, err, sizeof(err));
     }
-    return ESteamAPIInitResult::k_ESteamAPIInitResult_FailedGeneric;
+    return k_ESteamAPIInitResult_FailedGeneric;
 }
 
 STEAMAPI_API ESteamAPIInitResult S_CALLTYPE SteamAPI_InitFlat( SteamErrMsg *pOutErrMsg )
 {
     PRINT_DEBUG_ENTRY();
     if (SteamAPI_Init()) {
-        return ESteamAPIInitResult::k_ESteamAPIInitResult_OK;
+        return k_ESteamAPIInitResult_OK;
     }
 
     if (pOutErrMsg) {
-        constexpr const static char err[] = "SteamAPI_InitFlat failed";
+        constexpr static char err[] = "SteamAPI_InitFlat failed";
         memcpy(*pOutErrMsg, err, sizeof(err));
     }
-    return ESteamAPIInitResult::k_ESteamAPIInitResult_FailedGeneric;
+    return k_ESteamAPIInitResult_FailedGeneric;
 }
 
 // SteamAPI_Init must be called before using any other API functions. If it fails, an
@@ -602,14 +602,14 @@ STEAMAPI_API void S_CALLTYPE SteamAPI_RunCallbacks()
 STEAMAPI_API void S_CALLTYPE SteamAPI_RegisterCallback( class CCallbackBase *pCallback, int iCallback )
 {
     PRINT_DEBUG("%p %u funct:%u", pCallback, iCallback, pCallback->GetICallback());
-    std::lock_guard<std::recursive_mutex> lock(global_mutex);
+    std::lock_guard lock(global_mutex);
     get_steam_client()->RegisterCallback(pCallback, iCallback);
 }
 
 STEAMAPI_API void S_CALLTYPE SteamAPI_UnregisterCallback( class CCallbackBase *pCallback )
 {
     PRINT_DEBUG("%p", pCallback);
-    std::lock_guard<std::recursive_mutex> lock(global_mutex);
+    std::lock_guard lock(global_mutex);
     if (!steamclient_instance) return;
     get_steam_client()->UnregisterCallback(pCallback);
 }
@@ -1182,14 +1182,14 @@ STEAMAPI_API ESteamAPIInitResult S_CALLTYPE SteamInternal_GameServer_Init_V2( ui
 {
     PRINT_DEBUG("%u %hu %hu %u %s %s", unIP, usGamePort, usQueryPort, eServerMode, pchVersionString, pszInternalCheckInterfaceVersions);
     if (SteamInternal_GameServer_Init(unIP, 0, usGamePort, usQueryPort, eServerMode, pchVersionString)) {
-        return ESteamAPIInitResult::k_ESteamAPIInitResult_OK;
+        return k_ESteamAPIInitResult_OK;
     }
     if (pOutErrMsg) {
         memcpy(*pOutErrMsg, "GameServer_V2 failed", 20);
         (*pOutErrMsg)[20] = 0;
         (*pOutErrMsg)[21] = 0;
     }
-    return ESteamAPIInitResult::k_ESteamAPIInitResult_FailedGeneric;
+    return k_ESteamAPIInitResult_FailedGeneric;
 }
 
 STEAMAPI_API void SteamGameServer_Shutdown()
@@ -1353,10 +1353,10 @@ STEAMAPI_API steam_bool S_CALLTYPE SteamAPI_ManualDispatch_GetNextCallback( HSte
         return false;
     }
 
-    if (it->second.type == Steam_Pipe_Type::SERVER) {
+    if (it->second.type == SERVER) {
         q = &server_cb;
         m_hSteamUser = SERVER_HSTEAMUSER;
-    } else if (it->second.type == Steam_Pipe_Type::CLIENT) {
+    } else if (it->second.type == CLIENT) {
         q = &client_cb;
         m_hSteamUser = CLIENT_HSTEAMUSER;
     } else {
@@ -1417,9 +1417,9 @@ STEAMAPI_API steam_bool S_CALLTYPE SteamAPI_ManualDispatch_GetAPICallResult( HSt
         return false;
     }
 
-    if (steam_client->steam_pipes[hSteamPipe].type == Steam_Pipe_Type::SERVER) {
+    if (steam_client->steam_pipes[hSteamPipe].type == SERVER) {
         return steam_client->steam_gameserver_utils->GetAPICallResult(hSteamAPICall, pCallback, cubCallback, iCallbackExpected, pbFailed);
-    } else if (steam_client->steam_pipes[hSteamPipe].type == Steam_Pipe_Type::CLIENT) {
+    } else if (steam_client->steam_pipes[hSteamPipe].type == CLIENT) {
         return steam_client->steam_utils->GetAPICallResult(hSteamAPICall, pCallback, cubCallback, iCallbackExpected, pbFailed);
     } else {
         return false;

@@ -39,29 +39,29 @@ public:
     Steam_Networking_Sockets_Serialized(class Settings *settings, class Networking *network, class SteamCallResults *callback_results, class SteamCallBacks *callbacks, class RunEveryRunCB *run_every_runcb);
     ~Steam_Networking_Sockets_Serialized();
 
-    void SendP2PRendezvous( CSteamID steamIDRemote, uint32 unConnectionIDSrc, const void *pMsgRendezvous, uint32 cbRendezvous );
+    void SendP2PRendezvous( CSteamID steamIDRemote, uint32 unConnectionIDSrc, const void *pMsgRendezvous, uint32 cbRendezvous ) override;
 
-    void SendP2PConnectionFailure( CSteamID steamIDRemote, uint32 unConnectionIDDest, uint32 nReason, const char *pszReason );
+    void SendP2PConnectionFailure( CSteamID steamIDRemote, uint32 unConnectionIDDest, uint32 nReason, const char *pszReason ) override;
 
-    SteamAPICall_t GetCertAsync();
+    SteamAPICall_t GetCertAsync() override;
 
-    int GetNetworkConfigJSON( void *buf, uint32 cbBuf, const char *pszLauncherPartner );
+    int GetNetworkConfigJSON( void *buf, uint32 cbBuf, const char *pszLauncherPartner ) override;
 
-    int GetNetworkConfigJSON( void *buf, uint32 cbBuf );
+    int GetNetworkConfigJSON( void *buf, uint32 cbBuf ) override;
 
-    void CacheRelayTicket( const void *pTicket, uint32 cbTicket );
+    void CacheRelayTicket( const void *pTicket, uint32 cbTicket ) override;
 
-    uint32 GetCachedRelayTicketCount();
+    uint32 GetCachedRelayTicketCount() override;
 
-    int GetCachedRelayTicket( uint32 idxTicket, void *buf, uint32 cbBuf );
+    int GetCachedRelayTicket( uint32 idxTicket, void *buf, uint32 cbBuf ) override;
 
-    void PostConnectionStateMsg( const void *pMsg, uint32 cbMsg );
+    void PostConnectionStateMsg( const void *pMsg, uint32 cbMsg ) override;
 
-    bool GetSTUNServer(int dont_know, char *buf, unsigned int len);
+    bool GetSTUNServer(int dont_know, char *buf, unsigned int len) override;
 
-    bool BAllowDirectConnectToPeer(SteamNetworkingIdentity const &identity);
+    bool BAllowDirectConnectToPeer(SteamNetworkingIdentity const &identity) override;
 
-    int BeginAsyncRequestFakeIP(int a);
+    int BeginAsyncRequestFakeIP(int a) override;
 
     void RunCallbacks();
 

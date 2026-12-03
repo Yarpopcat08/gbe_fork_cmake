@@ -239,7 +239,7 @@ void Steam_Masterserver_Updater::RunCallbacks()
 {
 }
 
-void Steam_Masterserver_Updater::Callback(Common_Message *msg)
+void Steam_Masterserver_Updater::Callback(const Common_Message *msg)
 {
     if (msg->has_low_level()) {
         if (msg->low_level().type() == Low_Level::CONNECT) {

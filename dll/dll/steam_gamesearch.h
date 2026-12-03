@@ -46,44 +46,44 @@ public:
 
     // a keyname and a list of comma separated values: one of which is must be found in order for the match to qualify
     // fails if a search is currently in progress
-    EGameSearchErrorCode_t AddGameSearchParams( const char *pchKeyToFind, const char *pchValuesToFind );
+    EGameSearchErrorCode_t AddGameSearchParams( const char *pchKeyToFind, const char *pchValuesToFind ) override;
 
 
     // all players in lobby enter the queue and await a SearchForGameNotificationCallback_t callback. fails if another search is currently in progress
     // if not the owner of the lobby or search already in progress this call fails
     // periodic callbacks will be sent as queue time estimates change
-    EGameSearchErrorCode_t SearchForGameWithLobby( CSteamID steamIDLobby, int nPlayerMin, int nPlayerMax );
+    EGameSearchErrorCode_t SearchForGameWithLobby( CSteamID steamIDLobby, int nPlayerMin, int nPlayerMax ) override;
 
 
     // user enter the queue and await a SearchForGameNotificationCallback_t callback. fails if another search is currently in progress
     // periodic callbacks will be sent as queue time estimates change
-    EGameSearchErrorCode_t SearchForGameSolo( int nPlayerMin, int nPlayerMax );
+    EGameSearchErrorCode_t SearchForGameSolo( int nPlayerMin, int nPlayerMax ) override;
 
 
     // after receiving SearchForGameResultCallback_t, accept or decline the game
     // multiple SearchForGameResultCallback_t will follow as players accept game until the host starts or cancels the game
-    EGameSearchErrorCode_t AcceptGame();
+    EGameSearchErrorCode_t AcceptGame() override;
 
-    EGameSearchErrorCode_t DeclineGame();
+    EGameSearchErrorCode_t DeclineGame() override;
 
 
     // after receiving GameStartedByHostCallback_t get connection details to server
-    EGameSearchErrorCode_t RetrieveConnectionDetails( CSteamID steamIDHost, char *pchConnectionDetails, int cubConnectionDetails );
+    EGameSearchErrorCode_t RetrieveConnectionDetails( CSteamID steamIDHost, char *pchConnectionDetails, int cubConnectionDetails ) override;
 
 
     // leaves queue if still waiting
-    EGameSearchErrorCode_t EndGameSearch();
+    EGameSearchErrorCode_t EndGameSearch() override;
 
 
     // =============================================================================================
     // Game Host APIs
 
     // a keyname and a list of comma separated values: all the values you allow
-    EGameSearchErrorCode_t SetGameHostParams( const char *pchKey, const char *pchValue );
+    EGameSearchErrorCode_t SetGameHostParams( const char *pchKey, const char *pchValue ) override;
 
 
     // set connection details for players once game is found so they can connect to this server
-    EGameSearchErrorCode_t SetConnectionDetails( const char *pchConnectionDetails, int cubConnectionDetails );
+    EGameSearchErrorCode_t SetConnectionDetails( const char *pchConnectionDetails, int cubConnectionDetails ) override;
 
 
     // mark server as available for more players with nPlayerMin,nPlayerMax desired
@@ -91,27 +91,27 @@ public:
     // the set of lobbies returned must be partitionable into teams of no more than nMaxTeamSize
     // RequestPlayersForGameNotificationCallback_t callback will be sent when the search has started
     // multple RequestPlayersForGameResultCallback_t callbacks will follow when players are found
-    EGameSearchErrorCode_t RequestPlayersForGame( int nPlayerMin, int nPlayerMax, int nMaxTeamSize );
+    EGameSearchErrorCode_t RequestPlayersForGame( int nPlayerMin, int nPlayerMax, int nMaxTeamSize ) override;
 
 
     // accept the player list and release connection details to players
     // players will only be given connection details and host steamid when this is called
     // ( allows host to accept after all players confirm, some confirm, or none confirm. decision is entirely up to the host )
-    EGameSearchErrorCode_t HostConfirmGameStart( uint64 ullUniqueGameID );
+    EGameSearchErrorCode_t HostConfirmGameStart( uint64 ullUniqueGameID ) override;
 
 
     // cancel request and leave the pool of game hosts looking for players
     // if a set of players has already been sent to host, all players will receive SearchForGameHostFailedToConfirm_t
-    EGameSearchErrorCode_t CancelRequestPlayersForGame();
+    EGameSearchErrorCode_t CancelRequestPlayersForGame() override;
 
 
     // submit a result for one player. does not end the game. ullUniqueGameID continues to describe this game
-    EGameSearchErrorCode_t SubmitPlayerResult( uint64 ullUniqueGameID, CSteamID steamIDPlayer, EPlayerResult_t EPlayerResult );
+    EGameSearchErrorCode_t SubmitPlayerResult( uint64 ullUniqueGameID, CSteamID steamIDPlayer, EPlayerResult_t EPlayerResult ) override;
 
 
     // ends the game. no further SubmitPlayerResults for ullUniqueGameID will be accepted
     // any future requests will provide a new ullUniqueGameID
-    EGameSearchErrorCode_t EndGame( uint64 ullUniqueGameID );
+    EGameSearchErrorCode_t EndGame( uint64 ullUniqueGameID ) override;
 
 };
 

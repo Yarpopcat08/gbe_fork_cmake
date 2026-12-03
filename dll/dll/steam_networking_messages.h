@@ -109,13 +109,13 @@ public:
     ///   GetSessionConnectionInfo to get the details.)  In order to acknowledge the broken session
     ///   and start a new one, you must call CloseSessionWithUser
     /// - See SendMessageToConnection::SendMessageToConnection for more
-    EResult SendMessageToUser( const SteamNetworkingIdentity &identityRemote, const void *pubData, uint32 cubData, int nSendFlags, int nRemoteChannel );
+    EResult SendMessageToUser( const SteamNetworkingIdentity &identityRemote, const void *pubData, uint32 cubData, int nSendFlags, int nRemoteChannel ) override;
 
     /// Reads the next message that has been sent from another user via SendMessageToUser() on the given channel.
     /// Returns number of messages returned into your list.  (0 if no message are available on that channel.)
     ///
     /// When you're done with the message object(s), make sure and call Release()!
-    int ReceiveMessagesOnChannel( int nLocalChannel, SteamNetworkingMessage_t **ppOutMessages, int nMaxMessages );
+    int ReceiveMessagesOnChannel( int nLocalChannel, SteamNetworkingMessage_t **ppOutMessages, int nMaxMessages ) override;
 
     /// AcceptSessionWithUser() should only be called in response to a SteamP2PSessionRequest_t callback
     /// SteamP2PSessionRequest_t will be posted if another user tries to send you a message, and you haven't
@@ -124,20 +124,20 @@ public:
     /// be posted periodically.  This may be called multiple times for a single user.
     ///
     /// Calling SendMessage() on the other user, this implicitly accepts any pending session request.
-    bool AcceptSessionWithUser( const SteamNetworkingIdentity &identityRemote );
+    bool AcceptSessionWithUser( const SteamNetworkingIdentity &identityRemote ) override;
 
     /// Call this when you're done talking to a user to immediately free up resources under-the-hood.
     /// If the remote user tries to send data to you again, another P2PSessionRequest_t callback will
     /// be posted.
     ///
     /// Note that sessions that go unused for a few minutes are automatically timed out.
-    bool CloseSessionWithUser( const SteamNetworkingIdentity &identityRemote );
+    bool CloseSessionWithUser( const SteamNetworkingIdentity &identityRemote ) override;
 
     /// Call this  when you're done talking to a user on a specific channel.  Once all
     /// open channels to a user have been closed, the open session to the user will be
     /// closed, and any new data from this user will trigger a SteamP2PSessionRequest_t
     /// callback
-    bool CloseChannelWithUser( const SteamNetworkingIdentity &identityRemote, int nLocalChannel );
+    bool CloseChannelWithUser( const SteamNetworkingIdentity &identityRemote, int nLocalChannel ) override;
 
     /// Returns information about the latest state of a connection, if any, with the given peer.
     /// Primarily intended for debugging purposes, but can also be used to get more detailed
@@ -148,7 +148,7 @@ public:
     /// you do not need the corresponding details.  Note that sessions time out after a while,
     /// so if a connection fails, or SendMessageToUser returns SendMessageToUser, you cannot wait
     /// indefinitely to obtain the reason for failure.
-    ESteamNetworkingConnectionState GetSessionConnectionInfo( const SteamNetworkingIdentity &identityRemote, SteamNetConnectionInfo_t *pConnectionInfo, SteamNetConnectionRealTimeStatus_t *pQuickStatus );
+    ESteamNetworkingConnectionState GetSessionConnectionInfo( const SteamNetworkingIdentity &identityRemote, SteamNetConnectionInfo_t *pConnectionInfo, SteamNetConnectionRealTimeStatus_t *pQuickStatus ) override;
 
 };
 

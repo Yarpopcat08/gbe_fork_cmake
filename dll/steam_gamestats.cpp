@@ -622,7 +622,7 @@ void Steam_GameStats::steam_run_callback()
 // --- networking callbacks
 
 // user connect/disconnect
-void Steam_GameStats::network_callback_low_level(Common_Message *msg)
+void Steam_GameStats::network_callback_low_level(const Common_Message *msg)
 {
     switch (msg->low_level().type())
     {

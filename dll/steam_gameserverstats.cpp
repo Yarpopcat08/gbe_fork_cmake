@@ -646,7 +646,7 @@ void Steam_GameServerStats::network_callback_achievement_response(Common_Message
 }
 
 // only triggered when we have a message
-void Steam_GameServerStats::network_callback(Common_Message *msg)
+void Steam_GameServerStats::network_callback(const Common_Message *msg)
 {
     // this should never happen, but just in case
     if (msg->source_id() == settings->get_local_steam_id().ConvertToUint64()) return; 
@@ -676,7 +676,7 @@ void Steam_GameServerStats::network_callback(Common_Message *msg)
 
 
 // user connect/disconnect
-void Steam_GameServerStats::network_callback_low_level(Common_Message *msg)
+void Steam_GameServerStats::network_callback_low_level(const Common_Message *msg)
 {
     uint64 steamid = msg->source_id();
     // this should never happen, but just in case

@@ -40,7 +40,7 @@ public:
     ~Steam_App_Disable_Update();
 
 	// probably means how many seconds to keep the updates disabled
-    void SetAppUpdateDisabledSecondsRemaining(int32 nSeconds);
+    void SetAppUpdateDisabledSecondsRemaining(int32 nSeconds) override;
 
 };
 

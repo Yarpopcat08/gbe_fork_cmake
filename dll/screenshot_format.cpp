@@ -27,7 +27,7 @@ std::vector<uint8_t> ConvertToRGBA(const InGameOverlay::ScreenshotCallbackParame
     uint32_t height = screenshot->Height;
     outData.resize(width * height * outChannels);
 
-    uint8_t* srcRow = static_cast<uint8_t*>(screenshot->Data);
+    auto* srcRow = static_cast<uint8_t*>(screenshot->Data);
     uint8_t* dst = outData.data();
 
     for (uint32_t y = 0; y < height; ++y) {
@@ -149,7 +149,7 @@ std::vector<uint8_t> ConvertToRGBA(const InGameOverlay::ScreenshotCallbackParame
                         uint32_t f = sign | (exp << 23) | (mant << 13);
                         return *reinterpret_cast<float*>(&f);
                     };
-                    uint16_t* hf = reinterpret_cast<uint16_t*>(srcPixel);
+                    auto* hf = reinterpret_cast<uint16_t*>(srcPixel);
                     r = FloatToByte(halfToFloat(hf[0]));
                     g = FloatToByte(halfToFloat(hf[1]));
                     b = FloatToByte(halfToFloat(hf[2]));
@@ -157,7 +157,7 @@ std::vector<uint8_t> ConvertToRGBA(const InGameOverlay::ScreenshotCallbackParame
                     break;
                 }
                 case InGameOverlay::ScreenshotDataFormat_t::R16G16B16A16_UNORM: {
-                    uint16_t* un = reinterpret_cast<uint16_t*>(srcPixel);
+                    auto* un = reinterpret_cast<uint16_t*>(srcPixel);
                     r = Unorm16ToByte(un[0]);
                     g = Unorm16ToByte(un[1]);
                     b = Unorm16ToByte(un[2]);
@@ -165,7 +165,7 @@ std::vector<uint8_t> ConvertToRGBA(const InGameOverlay::ScreenshotCallbackParame
                     break;
                 }
                 case InGameOverlay::ScreenshotDataFormat_t::R32G32B32A32_FLOAT: {
-                    float* fl = reinterpret_cast<float*>(srcPixel);
+                    auto* fl = reinterpret_cast<float*>(srcPixel);
                     r = FloatToByte(fl[0]);
                     g = FloatToByte(fl[1]);
                     b = FloatToByte(fl[2]);

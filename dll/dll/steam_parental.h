@@ -24,14 +24,14 @@ class Steam_Parental :
 public ISteamParentalSettings
 {
 public:
-	bool BIsParentalLockEnabled();
-	bool BIsParentalLockLocked();
+	bool BIsParentalLockEnabled() override;
+	bool BIsParentalLockLocked() override;
 
-	bool BIsAppBlocked( AppId_t nAppID );
-	bool BIsAppInBlockList( AppId_t nAppID );
+	bool BIsAppBlocked( AppId_t nAppID ) override;
+	bool BIsAppInBlockList( AppId_t nAppID ) override;
 
-	bool BIsFeatureBlocked( EParentalFeature eFeature );
-	bool BIsFeatureInBlockList( EParentalFeature eFeature );
+	bool BIsFeatureBlocked( EParentalFeature eFeature ) override;
+	bool BIsFeatureInBlockList( EParentalFeature eFeature ) override;
 };
 
 #endif // __INCLUDED_STEAM_PARENTAL_H__

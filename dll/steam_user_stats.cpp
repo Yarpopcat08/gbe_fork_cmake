@@ -459,7 +459,7 @@ void Steam_User_Stats::steam_run_callback()
 // only triggered when we have a message
 
 // user connect/disconnect
-void Steam_User_Stats::network_callback_low_level(Common_Message *msg)
+void Steam_User_Stats::network_callback_low_level(const Common_Message *msg)
 {
     CSteamID steamid((uint64)msg->source_id());
     // this should never happen, but just in case

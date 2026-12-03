@@ -116,21 +116,21 @@ public:
   Steam_GameStats(class Settings *settings, class Networking *network, class SteamCallResults *callback_results, class SteamCallBacks *callbacks, class RunEveryRunCB *run_every_runcb);
   ~Steam_GameStats();
   
-  SteamAPICall_t GetNewSession( int8 nAccountType, uint64 ulAccountID, int32 nAppID, RTime32 rtTimeStarted );
-  SteamAPICall_t EndSession( uint64 ulSessionID, RTime32 rtTimeEnded, int nReasonCode );
-  EResult AddSessionAttributeInt( uint64 ulSessionID, const char* pstrName, int32 nData );
-  EResult AddSessionAttributeString( uint64 ulSessionID, const char* pstrName, const char *pstrData );
-  EResult AddSessionAttributeFloat( uint64 ulSessionID, const char* pstrName, float fData );
+  SteamAPICall_t GetNewSession( int8 nAccountType, uint64 ulAccountID, int32 nAppID, RTime32 rtTimeStarted ) override;
+  SteamAPICall_t EndSession( uint64 ulSessionID, RTime32 rtTimeEnded, int nReasonCode ) override;
+  EResult AddSessionAttributeInt( uint64 ulSessionID, const char* pstrName, int32 nData ) override;
+  EResult AddSessionAttributeString( uint64 ulSessionID, const char* pstrName, const char *pstrData ) override;
+  EResult AddSessionAttributeFloat( uint64 ulSessionID, const char* pstrName, float fData ) override;
 
-  EResult AddNewRow( uint64 *pulRowID, uint64 ulSessionID, const char *pstrTableName );
-  EResult CommitRow( uint64 ulRowID );
-  EResult CommitOutstandingRows( uint64 ulSessionID );
-  EResult AddRowAttributeInt( uint64 ulRowID, const char *pstrName, int32 nData );
-  EResult AddRowAtributeString( uint64 ulRowID, const char *pstrName, const char *pstrData );
-  EResult AddRowAttributeFloat( uint64 ulRowID, const char *pstrName, float fData );
+  EResult AddNewRow( uint64 *pulRowID, uint64 ulSessionID, const char *pstrTableName ) override;
+  EResult CommitRow( uint64 ulRowID ) override;
+  EResult CommitOutstandingRows( uint64 ulSessionID ) override;
+  EResult AddRowAttributeInt( uint64 ulRowID, const char *pstrName, int32 nData ) override;
+  EResult AddRowAtributeString( uint64 ulRowID, const char *pstrName, const char *pstrData ) override;
+  EResult AddRowAttributeFloat( uint64 ulRowID, const char *pstrName, float fData ) override;
 
-  EResult AddSessionAttributeInt64( uint64 ulSessionID, const char *pstrName, int64 llData );
-  EResult AddRowAttributeInt64( uint64 ulRowID, const char *pstrName, int64 llData );
+  EResult AddSessionAttributeInt64( uint64 ulSessionID, const char *pstrName, int64 llData ) override;
+  EResult AddRowAttributeInt64( uint64 ulRowID, const char *pstrName, int64 llData ) override;
 
 };
 

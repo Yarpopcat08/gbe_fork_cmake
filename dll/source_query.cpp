@@ -98,7 +98,7 @@ static constexpr const size_t a2s_query_challenge_size = source_query_header_siz
 
 void serialize_response(std::vector<uint8_t>& buffer, const void* _data, size_t len)
 {
-    const uint8_t* data = reinterpret_cast<const uint8_t*>(_data);
+    const auto* data = reinterpret_cast<const uint8_t*>(_data);
 
     buffer.insert(buffer.end(), data, data + len);
 }
@@ -106,14 +106,14 @@ void serialize_response(std::vector<uint8_t>& buffer, const void* _data, size_t 
 template<typename T>
 void serialize_response(std::vector<uint8_t>& buffer, T const& v)
 {
-    uint8_t const* data = reinterpret_cast<uint8_t const*>(&v);
+    auto const* data = reinterpret_cast<uint8_t const*>(&v);
     serialize_response(buffer, data, sizeof(T));
 }
 
 template<>
 void serialize_response<std::string>(std::vector<uint8_t>& buffer, std::string const& v)
 {
-    uint8_t const* str = reinterpret_cast<uint8_t const*>(v.c_str());
+    auto const* str = reinterpret_cast<uint8_t const*>(v.c_str());
     serialize_response(buffer, str, v.length()+1);
 }
 
@@ -161,7 +161,7 @@ std::vector<uint8_t> Source_Query::handle_source_query(const void* buffer, size_
             serialize_response(output_buffer, static_cast<uint8_t>(players.size()));
             serialize_response(output_buffer, static_cast<uint8_t>(gs.max_player_count()));
             serialize_response(output_buffer, static_cast<uint8_t>(gs.bot_player_count()));
-            serialize_response(output_buffer, (gs.dedicated_server() ? source_server_type::dedicated : source_server_type::non_dedicated));;
+            serialize_response(output_buffer, (gs.dedicated_server() ? source_server_type::dedicated : source_server_type::non_dedicated));
             serialize_response(output_buffer, my_server_env);
             serialize_response(output_buffer, (gs.password_protected() ? source_server_visibility::_private : source_server_visibility::_public));
             serialize_response(output_buffer, (gs.secure() ? source_server_vac::secured : source_server_vac::unsecured));

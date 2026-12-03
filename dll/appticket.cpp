@@ -128,7 +128,7 @@ void AppTicketV4::Reset()
 std::vector<uint8_t> AppTicketV4::Serialize()
 {
     std::vector<uint32_t> appids = AppIDs;
-    if (appids.size() == 0) {
+    if (appids.empty()) {
         appids.emplace_back(0);
     }
 

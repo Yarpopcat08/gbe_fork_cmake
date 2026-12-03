@@ -146,7 +146,7 @@ public:
     void Run();
 
     // send to a specific user, set_dest_id() must be called
-    bool sendTo(Common_Message *msg, bool reliable, Connection *conn = NULL);
+    bool sendTo(Common_Message *msg, bool reliable, Connection *conn = nullptr);
     
     // send to all users whose account type is Individual, no need to call set_dest_id(), this is done automatically
     bool sendToAllIndividuals(Common_Message *msg, bool reliable);

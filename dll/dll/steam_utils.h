@@ -47,48 +47,48 @@ public:
     Steam_Utils(Settings *settings, class SteamCallResults *callback_results, class SteamCallBacks *callbacks, Steam_Overlay *overlay);
 
     // return the number of seconds since the user
-    uint32 GetSecondsSinceAppActive();
+    uint32 GetSecondsSinceAppActive() override;
 
-    uint32 GetSecondsSinceComputerActive();
+    uint32 GetSecondsSinceComputerActive() override;
 
     // the universe this client is connecting to
-    EUniverse GetConnectedUniverse();
+    EUniverse GetConnectedUniverse() override;
 
     // Steam server time.  Number of seconds since January 1, 1970, GMT (i.e unix time)
-    uint32 GetServerRealTime();
+    uint32 GetServerRealTime() override;
 
     // returns the 2 digit ISO 3166-1-alpha-2 format country code this client is running in (as looked up via an IP-to-location database)
     // e.g "US" or "UK".
-    const char *GetIPCountry();
+    const char *GetIPCountry() override;
 
     // returns true if the image exists, and valid sizes were filled out
-    bool GetImageSize( int iImage, uint32 *pnWidth, uint32 *pnHeight );
+    bool GetImageSize( int iImage, uint32 *pnWidth, uint32 *pnHeight ) override;
 
     // returns true if the image exists, and the buffer was successfully filled out
     // results are returned in RGBA format
     // the destination buffer size should be 4 * height * width * sizeof(char)
-    bool GetImageRGBA( int iImage, uint8 *pubDest, int nDestBufferSize );
+    bool GetImageRGBA( int iImage, uint8 *pubDest, int nDestBufferSize ) override;
 
     // returns the IP of the reporting server for valve - currently only used in Source engine games
-    bool GetCSERIPPort( uint32 *unIP, uint16 *usPort );
+    bool GetCSERIPPort( uint32 *unIP, uint16 *usPort ) override;
 
     // return the amount of battery power left in the current system in % [0..100], 255 for being on AC power
-    uint8 GetCurrentBatteryPower();
+    uint8 GetCurrentBatteryPower() override;
 
     // returns the appID of the current process
-    uint32 GetAppID();
+    uint32 GetAppID() override;
 
     // Sets the position where the overlay instance for the currently calling game should show notifications.
     // This position is per-game and if this function is called from outside of a game context it will do nothing.
-    void SetOverlayNotificationPosition( ENotificationPosition eNotificationPosition );
+    void SetOverlayNotificationPosition( ENotificationPosition eNotificationPosition ) override;
 
     // API asynchronous call results
     // can be used directly, but more commonly used via the callback dispatch API (see steam_api.h)
-    bool IsAPICallCompleted( SteamAPICall_t hSteamAPICall, bool *pbFailed );
+    bool IsAPICallCompleted( SteamAPICall_t hSteamAPICall, bool *pbFailed ) override;
 
-    ESteamAPICallFailure GetAPICallFailureReason( SteamAPICall_t hSteamAPICall );
+    ESteamAPICallFailure GetAPICallFailureReason( SteamAPICall_t hSteamAPICall ) override;
 
-    bool GetAPICallResult( SteamAPICall_t hSteamAPICall, void *pCallback, int cubCallback, int iCallbackExpected, bool *pbFailed );
+    bool GetAPICallResult( SteamAPICall_t hSteamAPICall, void *pCallback, int cubCallback, int iCallbackExpected, bool *pbFailed ) override;
 
     // Deprecated. Applications should use SteamAPI_RunCallbacks() instead. Game servers do not need to call this function.
     STEAM_PRIVATE_API(
@@ -99,17 +99,17 @@ public:
     // Used for perf debugging so you can understand how many IPC calls your game makes per frame
     // Every IPC call is at minimum a thread context switch if not a process one so you want to rate
     // control how often you do them.
-    uint32 GetIPCCallCount();
+    uint32 GetIPCCallCount() override;
 
     // API warning handling
     // 'int' is the severity; 0 for msg, 1 for warning
     // 'const char *' is the text of the message
     // callbacks will occur directly after the API function is called that generated the warning or message
-    void SetWarningMessageHook( SteamAPIWarningMessageHook_t pFunction );
+    void SetWarningMessageHook( SteamAPIWarningMessageHook_t pFunction ) override;
 
     // Returns true if the overlay is running & the user can access it. The overlay process could take a few seconds to
     // start & hook the game process, so this function will initially return false while the overlay is loading.
-    bool IsOverlayEnabled();
+    bool IsOverlayEnabled() override;
 
     // Normally this call is unneeded if your game has a constantly running frame loop that calls the
     // D3D Present API, or OGL SwapBuffers API every frame.
@@ -120,7 +120,7 @@ public:
     // brought up over the game by a user.  You can use this API to ask the overlay if it currently need a present
     // in that case, and then you can check for this periodically (roughly 33hz is desirable) and make sure you
     // refresh the screen with Present or SwapBuffers to allow the overlay to do it's work.
-    bool BOverlayNeedsPresent();
+    bool BOverlayNeedsPresent() override;
 
     // Asynchronous call to check if an executable file has been signed using the public key set on the signing tab
     // of the partner site, for example to refuse to load modified executable files.
@@ -131,56 +131,56 @@ public:
     //   k_ECheckFileSignatureInvalidSignature - The file exists, and the signing tab has been set for this file, but the file is either not signed or the signature does not match.
     //   k_ECheckFileSignatureValidSignature - The file is signed and the signature is valid.
     STEAM_CALL_RESULT( CheckFileSignature_t )
-    SteamAPICall_t CheckFileSignature( const char *szFileName );
+    SteamAPICall_t CheckFileSignature( const char *szFileName ) override;
 
     // Activates the Big Picture text input dialog which only supports gamepad input
-    bool ShowGamepadTextInput( EGamepadTextInputMode eInputMode, EGamepadTextInputLineMode eLineInputMode, const char *pchDescription, uint32 unCharMax, const char *pchExistingText );
+    bool ShowGamepadTextInput( EGamepadTextInputMode eInputMode, EGamepadTextInputLineMode eLineInputMode, const char *pchDescription, uint32 unCharMax, const char *pchExistingText ) override;
 
-    bool ShowGamepadTextInput( EGamepadTextInputMode eInputMode, EGamepadTextInputLineMode eLineInputMode, const char *pchDescription, uint32 unCharMax );
+    bool ShowGamepadTextInput( EGamepadTextInputMode eInputMode, EGamepadTextInputLineMode eLineInputMode, const char *pchDescription, uint32 unCharMax ) override;
 
     // Returns previously entered text & length
-    uint32 GetEnteredGamepadTextLength();
+    uint32 GetEnteredGamepadTextLength() override;
 
-    bool GetEnteredGamepadTextInput( char *pchText, uint32 cchText );
+    bool GetEnteredGamepadTextInput( char *pchText, uint32 cchText ) override;
 
     // returns the language the steam client is running in, you probably want ISteamApps::GetCurrentGameLanguage instead, this is for very special usage cases
-    const char *GetSteamUILanguage();
+    const char *GetSteamUILanguage() override;
 
     // returns true if Steam itself is running in VR mode
-    bool IsSteamRunningInVR();
+    bool IsSteamRunningInVR() override;
 
     // Sets the inset of the overlay notification from the corner specified by SetOverlayNotificationPosition.
-    void SetOverlayNotificationInset( int nHorizontalInset, int nVerticalInset );
+    void SetOverlayNotificationInset( int nHorizontalInset, int nVerticalInset ) override;
 
     // returns true if Steam & the Steam Overlay are running in Big Picture mode
     // Games much be launched through the Steam client to enable the Big Picture overlay. During development,
     // a game can be added as a non-steam game to the developers library to test this feature
-    bool IsSteamInBigPictureMode();
+    bool IsSteamInBigPictureMode() override;
 
     // ask SteamUI to create and render its OpenVR dashboard
-    void StartVRDashboard();
+    void StartVRDashboard() override;
 
     // Returns true if the HMD content will be streamed via Steam In-Home Streaming
-    bool IsVRHeadsetStreamingEnabled();
+    bool IsVRHeadsetStreamingEnabled() override;
 
     // Set whether the HMD content will be streamed via Steam In-Home Streaming
     // If this is set to true, then the scene in the HMD headset will be streamed, and remote input will not be allowed.
     // If this is set to false, then the application window will be streamed instead, and remote input will be allowed.
     // The default is true unless "VRHeadsetStreaming" "0" is in the extended appinfo for a game.
     // (this is useful for games that have asymmetric multiplayer gameplay)
-    void SetVRHeadsetStreamingEnabled( bool bEnabled );
+    void SetVRHeadsetStreamingEnabled( bool bEnabled ) override;
 
     // Returns whether this steam client is a Steam China specific client, vs the global client.
-    bool IsSteamChinaLauncher();
+    bool IsSteamChinaLauncher() override;
 
     // Initializes text filtering.
     //   Returns false if filtering is unavailable for the language the user is currently running in.
-    bool InitFilterText();
+    bool InitFilterText() override;
 
     // Initializes text filtering.
     //   unFilterOptions are reserved for future use and should be set to 0
     // Returns false if filtering is unavailable for the language the user is currently running in.
-    bool InitFilterText( uint32 unFilterOptions );
+    bool InitFilterText( uint32 unFilterOptions ) override;
 
     // Filters the provided input message and places the filtered result into pchOutFilteredText.
     //   pchOutFilteredText is where the output will be placed, even if no filtering or censoring is performed
@@ -188,7 +188,7 @@ public:
     //   pchInputText is the input string that should be filtered, which can be ASCII or UTF-8
     //   bLegalOnly should be false if you want profanity and legally required filtering (where required) and true if you want legally required filtering only
     //   Returns the number of characters (not bytes) filtered.
-    int FilterText( char* pchOutFilteredText, uint32 nByteSizeOutFilteredText, const char * pchInputMessage, bool bLegalOnly );
+    int FilterText( char* pchOutFilteredText, uint32 nByteSizeOutFilteredText, const char * pchInputMessage, bool bLegalOnly ) override;
 
     // Filters the provided input message and places the filtered result into pchOutFilteredText, using legally required filtering and additional filtering based on the context and user settings
     //   eContext is the type of content in the input string
@@ -197,27 +197,27 @@ public:
     //   pchOutFilteredText is where the output will be placed, even if no filtering is performed
     //   nByteSizeOutFilteredText is the size (in bytes) of pchOutFilteredText, should be at least strlen(pchInputText)+1
     // Returns the number of characters (not bytes) filtered
-    int FilterText( ETextFilteringContext eContext, CSteamID sourceSteamID, const char *pchInputMessage, char *pchOutFilteredText, uint32 nByteSizeOutFilteredText );
+    int FilterText( ETextFilteringContext eContext, CSteamID sourceSteamID, const char *pchInputMessage, char *pchOutFilteredText, uint32 nByteSizeOutFilteredText ) override;
 
     // Return what we believe your current ipv6 connectivity to "the internet" is on the specified protocol.
     // This does NOT tell you if the Steam client is currently connected to Steam via ipv6.
-    ESteamIPv6ConnectivityState GetIPv6ConnectivityState( ESteamIPv6ConnectivityProtocol eProtocol );
+    ESteamIPv6ConnectivityState GetIPv6ConnectivityState( ESteamIPv6ConnectivityProtocol eProtocol ) override;
 
     // returns true if currently running on the Steam Deck device
-    bool IsSteamRunningOnSteamDeck();
+    bool IsSteamRunningOnSteamDeck() override;
 
     // Opens a floating keyboard over the game content and sends OS keyboard keys directly to the game.
     // The text field position is specified in pixels relative the origin of the game window and is used to position the floating keyboard in a way that doesn't cover the text field
-    bool ShowFloatingGamepadTextInput( EFloatingGamepadTextInputMode eKeyboardMode, int nTextFieldXPosition, int nTextFieldYPosition, int nTextFieldWidth, int nTextFieldHeight );
+    bool ShowFloatingGamepadTextInput( EFloatingGamepadTextInputMode eKeyboardMode, int nTextFieldXPosition, int nTextFieldYPosition, int nTextFieldWidth, int nTextFieldHeight ) override;
 
     // In game launchers that don't have controller support you can call this to have Steam Input translate the controller input into mouse/kb to navigate the launcher
-    void SetGameLauncherMode( bool bLauncherMode );
+    void SetGameLauncherMode( bool bLauncherMode ) override;
 
     // Dismisses the floating keyboard.
-    bool DismissFloatingGamepadTextInput();
+    bool DismissFloatingGamepadTextInput() override;
 
     // Dismisses the full-screen text input dialog.
-    bool DismissGamepadTextInput();
+    bool DismissGamepadTextInput() override;
 
     // Returns if your process is running on a Steam Deck, Machine, Frame or other hardware.
 	//
@@ -233,7 +233,7 @@ public:
 	// - ISteamUtils::IsSteamRunningInVR()
 	// - ISteamUtils::GetCurrentBatteryPower()
 	// - ISteamUtils::GetConnectedControllers()
-	ESteamHardwareType IsRunningOnSteamHardware();
+	ESteamHardwareType IsRunningOnSteamHardware() override;
 
 	// Use this method to help choose default game settings (video and other) that you have tuned for specific Steam hardware. It also enables
 	// changing your default game settings on future Steam hardware without needing to recompile your game.
@@ -262,10 +262,10 @@ public:
 	// 2. If the returned value is for hardware that you have a known configuration for, use a tuned matching configuration
 	// 3. If the returned value is low, medium, high or max, use a matching user preset
 	// 4. If the returned value had no match, fall back to your default setting heuristics
-	ESteamHardwareDefaultConfig GetSteamHardwareDefaultConfig();
+	ESteamHardwareDefaultConfig GetSteamHardwareDefaultConfig() override;
 
 	// Returns true if running under the Proton compatibility layer
-	bool IsRunningUnderProton();
+	bool IsRunningUnderProton() override;
 
 };
 

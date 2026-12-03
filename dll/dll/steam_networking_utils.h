@@ -76,7 +76,7 @@ public:
     /// bookkeeping object and any associated buffer.  See
     /// ISteamNetworkingSockets::SendMessages for details on reference
     /// counting and ownership.
-    SteamNetworkingMessage_t *AllocateMessage( int cbAllocateBuffer );
+    SteamNetworkingMessage_t *AllocateMessage( int cbAllocateBuffer ) override;
 
     bool InitializeRelayAccess();
 
@@ -90,38 +90,38 @@ public:
     ///
     /// SteamRelayNetworkStatus_t::m_eAvail is returned.  If you want
     /// more details, you can pass a non-NULL value.
-    ESteamNetworkingAvailability GetRelayNetworkStatus( SteamRelayNetworkStatus_t *pDetails );
+    ESteamNetworkingAvailability GetRelayNetworkStatus( SteamRelayNetworkStatus_t *pDetails ) override;
 
-    float GetLocalPingLocation( SteamNetworkPingLocation_t &result );
+    float GetLocalPingLocation( SteamNetworkPingLocation_t &result ) override;
 
-    int EstimatePingTimeBetweenTwoLocations( const SteamNetworkPingLocation_t &location1, const SteamNetworkPingLocation_t &location2 );
-
-
-    int EstimatePingTimeFromLocalHost( const SteamNetworkPingLocation_t &remoteLocation );
+    int EstimatePingTimeBetweenTwoLocations( const SteamNetworkPingLocation_t &location1, const SteamNetworkPingLocation_t &location2 ) override;
 
 
-    void ConvertPingLocationToString( const SteamNetworkPingLocation_t &location, char *pszBuf, int cchBufSize );
+    int EstimatePingTimeFromLocalHost( const SteamNetworkPingLocation_t &remoteLocation ) override;
 
 
-    bool ParsePingLocationString( const char *pszString, SteamNetworkPingLocation_t &result );
+    void ConvertPingLocationToString( const SteamNetworkPingLocation_t &location, char *pszBuf, int cchBufSize ) override;
 
 
-    bool CheckPingDataUpToDate( float flMaxAgeSeconds );
+    bool ParsePingLocationString( const char *pszString, SteamNetworkPingLocation_t &result ) override;
 
 
-    bool IsPingMeasurementInProgress();
+    bool CheckPingDataUpToDate( float flMaxAgeSeconds ) override;
 
 
-    int GetPingToDataCenter( SteamNetworkingPOPID popID, SteamNetworkingPOPID *pViaRelayPoP );
+    bool IsPingMeasurementInProgress() override;
 
 
-    int GetDirectPingToPOP( SteamNetworkingPOPID popID );
+    int GetPingToDataCenter( SteamNetworkingPOPID popID, SteamNetworkingPOPID *pViaRelayPoP ) override;
 
 
-    int GetPOPCount();
+    int GetDirectPingToPOP( SteamNetworkingPOPID popID ) override;
 
 
-    int GetPOPList( SteamNetworkingPOPID *list, int nListSz );
+    int GetPOPCount() override;
+
+
+    int GetPOPList( SteamNetworkingPOPID *list, int nListSz ) override;
 
 
     //
@@ -145,7 +145,7 @@ public:
     ///
     /// The value is only meaningful for this run of the process.  Don't compare
     /// it to values obtained on another computer, or other runs of the same process.
-    SteamNetworkingMicroseconds GetLocalTimestamp();
+    SteamNetworkingMicroseconds GetLocalTimestamp() override;
 
 
     /// Set a function to receive network-related information that is useful for debugging.
@@ -166,7 +166,7 @@ public:
     /// IMPORTANT: This may be called from a service thread, while we own a mutex, etc.
     /// Your output function must be threadsafe and fast!  Do not make any other
     /// Steamworks calls from within the handler.
-    void SetDebugOutputFunction( ESteamNetworkingSocketsDebugOutputType eDetailLevel, FSteamNetworkingSocketsDebugOutput pfnFunc );
+    void SetDebugOutputFunction( ESteamNetworkingSocketsDebugOutputType eDetailLevel, FSteamNetworkingSocketsDebugOutput pfnFunc ) override;
 
     //
     // Fake IP
@@ -178,7 +178,7 @@ public:
     /// This function is fast; it just does some logical tests on the IP and does
     /// not need to do any lookup operations.
     // inline bool IsFakeIPv4( uint32 nIPv4 ) { return GetIPv4FakeIPType( nIPv4 ) > k_ESteamNetworkingFakeIPType_NotFake; }
-    ESteamNetworkingFakeIPType GetIPv4FakeIPType( uint32 nIPv4 );
+    ESteamNetworkingFakeIPType GetIPv4FakeIPType( uint32 nIPv4 ) override;
 
     /// Get the real identity associated with a given FakeIP.
     ///
@@ -192,7 +192,7 @@ public:
     /// FakeIPs to save space.  It's reasonably safe to assume that you can read back the
     /// real identity of a connection very soon after it is destroyed.  But do not wait
     /// indefinitely.
-    EResult GetRealIdentityForFakeIP( const SteamNetworkingIPAddr &fakeIP, SteamNetworkingIdentity *pOutRealIdentity );
+    EResult GetRealIdentityForFakeIP( const SteamNetworkingIPAddr &fakeIP, SteamNetworkingIdentity *pOutRealIdentity ) override;
 
 
     //
@@ -219,7 +219,7 @@ public:
     ///   NOTE: When setting callback functions, do not pass the function pointer directly.
     ///   Your argument should be a pointer to a function pointer.
     bool SetConfigValue( ESteamNetworkingConfigValue eValue, ESteamNetworkingConfigScope eScopeType, intptr_t scopeObj,
-        ESteamNetworkingConfigDataType eDataType, const void *pArg );
+        ESteamNetworkingConfigDataType eDataType, const void *pArg ) override;
 
 
     /// Get a configuration value.
@@ -230,22 +230,22 @@ public:
     /// - pResult: Where to put the result.  Pass NULL to query the required buffer size.  (k_ESteamNetworkingGetConfigValue_BufferTooSmall will be returned.)
     /// - cbResult: IN: the size of your buffer.  OUT: the number of bytes filled in or required.
     ESteamNetworkingGetConfigValueResult GetConfigValue( ESteamNetworkingConfigValue eValue, ESteamNetworkingConfigScope eScopeType, intptr_t scopeObj,
-        ESteamNetworkingConfigDataType *pOutDataType, void *pResult, size_t *cbResult );
+        ESteamNetworkingConfigDataType *pOutDataType, void *pResult, size_t *cbResult ) override;
 
 
     /// Returns info about a configuration value.  Returns false if the value does not exist.
     /// pOutNextValue can be used to iterate through all of the known configuration values.
     /// (Use GetFirstConfigValue() to begin the iteration, will be k_ESteamNetworkingConfig_Invalid on the last value)
     /// Any of the output parameters can be NULL if you do not need that information.
-    bool GetConfigValueInfo( ESteamNetworkingConfigValue eValue, const char **pOutName, ESteamNetworkingConfigDataType *pOutDataType, ESteamNetworkingConfigScope *pOutScope, ESteamNetworkingConfigValue *pOutNextValue );
+    bool GetConfigValueInfo( ESteamNetworkingConfigValue eValue, const char **pOutName, ESteamNetworkingConfigDataType *pOutDataType, ESteamNetworkingConfigScope *pOutScope, ESteamNetworkingConfigValue *pOutNextValue ) override;
 
     /// Get info about a configuration value.  Returns the name of the value,
     /// or NULL if the value doesn't exist.  Other output parameters can be NULL
     /// if you do not need them.
-    const char *GetConfigValueInfo( ESteamNetworkingConfigValue eValue, ESteamNetworkingConfigDataType *pOutDataType, ESteamNetworkingConfigScope *pOutScope );
+    const char *GetConfigValueInfo( ESteamNetworkingConfigValue eValue, ESteamNetworkingConfigDataType *pOutDataType, ESteamNetworkingConfigScope *pOutScope ) override;
 
     /// Return the lowest numbered configuration value available in the current environment.
-    ESteamNetworkingConfigValue GetFirstConfigValue();
+    ESteamNetworkingConfigValue GetFirstConfigValue() override;
 
     /// Iterate the list of all configuration values in the current environment that it might
     /// be possible to display or edit using a generic UI.  To get the first iterable value,
@@ -255,21 +255,21 @@ public:
     /// The bEnumerateDevVars argument can be used to include "dev" vars.  These are vars that
     /// are recommended to only be editable in "debug" or "dev" mode and typically should not be
     /// shown in a retail environment where a malicious local user might use this to cheat.
-    ESteamNetworkingConfigValue IterateGenericEditableConfigValues( ESteamNetworkingConfigValue eCurrent, bool bEnumerateDevVars );
+    ESteamNetworkingConfigValue IterateGenericEditableConfigValues( ESteamNetworkingConfigValue eCurrent, bool bEnumerateDevVars ) override;
 
 
     // String conversions.  You'll usually access these using the respective
     // inline methods.
-    void SteamNetworkingIPAddr_ToString( const SteamNetworkingIPAddr &addr, char *buf, size_t cbBuf, bool bWithPort );
+    void SteamNetworkingIPAddr_ToString( const SteamNetworkingIPAddr &addr, char *buf, size_t cbBuf, bool bWithPort ) override;
 
-    bool SteamNetworkingIPAddr_ParseString( SteamNetworkingIPAddr *pAddr, const char *pszStr );
+    bool SteamNetworkingIPAddr_ParseString( SteamNetworkingIPAddr *pAddr, const char *pszStr ) override;
 
-    ESteamNetworkingFakeIPType SteamNetworkingIPAddr_GetFakeIPType( const SteamNetworkingIPAddr &addr );
+    ESteamNetworkingFakeIPType SteamNetworkingIPAddr_GetFakeIPType( const SteamNetworkingIPAddr &addr ) override;
 
 
-    void SteamNetworkingIdentity_ToString( const SteamNetworkingIdentity &identity, char *buf, size_t cbBuf );
+    void SteamNetworkingIdentity_ToString( const SteamNetworkingIdentity &identity, char *buf, size_t cbBuf ) override;
 
-    bool SteamNetworkingIdentity_ParseString( SteamNetworkingIdentity *pIdentity, const char *pszStr );
+    bool SteamNetworkingIdentity_ParseString( SteamNetworkingIdentity *pIdentity, const char *pszStr ) override;
 
 
     void RunCallbacks();

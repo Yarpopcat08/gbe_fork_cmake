@@ -238,69 +238,69 @@ public:
 
     // Creates a communication pipe to the Steam client.
     // NOT THREADSAFE - ensure that no other threads are accessing Steamworks API when calling
-    HSteamPipe CreateSteamPipe();
+    HSteamPipe CreateSteamPipe() override;
 
     // Releases a previously created communications pipe
     // NOT THREADSAFE - ensure that no other threads are accessing Steamworks API when calling
-    bool BReleaseSteamPipe( HSteamPipe hSteamPipe );
+    bool BReleaseSteamPipe( HSteamPipe hSteamPipe ) override;
 
     // connects to an existing global user, failing if none exists
     // used by the game to coordinate with the steamUI
     // NOT THREADSAFE - ensure that no other threads are accessing Steamworks API when calling
-    HSteamUser ConnectToGlobalUser( HSteamPipe hSteamPipe );
+    HSteamUser ConnectToGlobalUser( HSteamPipe hSteamPipe ) override;
 
     // used by game servers, create a steam user that won't be shared with anyone else
     // NOT THREADSAFE - ensure that no other threads are accessing Steamworks API when calling
-    HSteamUser CreateLocalUser( HSteamPipe *phSteamPipe, EAccountType eAccountType );
-    HSteamUser CreateLocalUser( HSteamPipe *phSteamPipe );
+    HSteamUser CreateLocalUser( HSteamPipe *phSteamPipe, EAccountType eAccountType ) override;
+    HSteamUser CreateLocalUser( HSteamPipe *phSteamPipe ) override;
 
     // removes an allocated user
     // NOT THREADSAFE - ensure that no other threads are accessing Steamworks API when calling
-    void ReleaseUser( HSteamPipe hSteamPipe, HSteamUser hUser );
+    void ReleaseUser( HSteamPipe hSteamPipe, HSteamUser hUser ) override;
 
     // retrieves the ISteamUser interface associated with the handle
-    ISteamUser *GetISteamUser( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamUser *GetISteamUser( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
     // retrieves the ISteamGameServer interface associated with the handle
-    ISteamGameServer *GetISteamGameServer( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamGameServer *GetISteamGameServer( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
     // set the local IP and Port to bind to
     // this must be set before CreateLocalUser()
-    void SetLocalIPBinding( uint32 unIP, uint16 usPort ); 
-    void SetLocalIPBinding( const SteamIPAddress_t &unIP, uint16 usPort );
+    void SetLocalIPBinding( uint32 unIP, uint16 usPort ) override;
+    void SetLocalIPBinding( const SteamIPAddress_t &unIP, uint16 usPort ) override;
 
     // returns the ISteamFriends interface
-    ISteamFriends *GetISteamFriends( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamFriends *GetISteamFriends( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
     // returns the ISteamUtils interface
-    ISteamUtils *GetISteamUtils( HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamUtils *GetISteamUtils( HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
     // returns the ISteamMatchmaking interface
-    ISteamMatchmaking *GetISteamMatchmaking( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamMatchmaking *GetISteamMatchmaking( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
     // returns the ISteamMatchmakingServers interface
-    ISteamMatchmakingServers *GetISteamMatchmakingServers( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamMatchmakingServers *GetISteamMatchmakingServers( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
     // returns the a generic interface
-    void *GetISteamGenericInterface( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion );
+    void *GetISteamGenericInterface( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
     // returns the ISteamUserStats interface
-    ISteamUserStats *GetISteamUserStats( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamUserStats *GetISteamUserStats( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
     // returns the ISteamGameServerStats interface
-    ISteamGameServerStats *GetISteamGameServerStats( HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamGameServerStats *GetISteamGameServerStats( HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
     // returns apps interface
-    ISteamApps *GetISteamApps( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamApps *GetISteamApps( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
     // networking
-    ISteamNetworking *GetISteamNetworking( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamNetworking *GetISteamNetworking( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
     // remote storage
-    ISteamRemoteStorage *GetISteamRemoteStorage( HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamRemoteStorage *GetISteamRemoteStorage( HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
     // user screenshots
-    ISteamScreenshots *GetISteamScreenshots( HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamScreenshots *GetISteamScreenshots( HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
     // game stats
     ISteamGameStats *GetISteamGameStats( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion );
@@ -321,73 +321,73 @@ public:
     // Used for perf debugging so you can understand how many IPC calls your game makes per frame
     // Every IPC call is at minimum a thread context switch if not a process one so you want to rate
     // control how often you do them.
-    uint32 GetIPCCallCount();
+    uint32 GetIPCCallCount() override;
 
     // API warning handling
     // 'int' is the severity; 0 for msg, 1 for warning
     // 'const char *' is the text of the message
     // callbacks will occur directly after the API function is called that generated the warning or message.
-    void SetWarningMessageHook( SteamAPIWarningMessageHook_t pFunction );
+    void SetWarningMessageHook( SteamAPIWarningMessageHook_t pFunction ) override;
 
     // Trigger global shutdown for the DLL
-    bool BShutdownIfAllPipesClosed();
+    bool BShutdownIfAllPipesClosed() override;
 
     // Expose HTTP interface
-    ISteamHTTP *GetISteamHTTP( HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamHTTP *GetISteamHTTP( HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
     // Deprecated - the ISteamUnifiedMessages interface is no longer intended for public consumption.
     STEAM_PRIVATE_API( void *DEPRECATED_GetISteamUnifiedMessages( HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion ) ; )
-    ISteamUnifiedMessages *GetISteamUnifiedMessages( HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamUnifiedMessages *GetISteamUnifiedMessages( HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
     // Exposes the ISteamController interface
-    ISteamController *GetISteamController( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamController *GetISteamController( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
     // Exposes the ISteamUGC interface
-    ISteamUGC *GetISteamUGC( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamUGC *GetISteamUGC( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
     // returns app list interface, only available on specially registered apps
-    ISteamAppList *GetISteamAppList( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamAppList *GetISteamAppList( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
     
     // Music Player
-    ISteamMusic *GetISteamMusic( HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamMusic *GetISteamMusic( HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
     // Music Player Remote
-    ISteamMusicRemote *GetISteamMusicRemote(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion);
+    ISteamMusicRemote *GetISteamMusicRemote(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion) override;
 
     // html page display
-    ISteamHTMLSurface *GetISteamHTMLSurface(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion);
+    ISteamHTMLSurface *GetISteamHTMLSurface(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion) override;
 
     // Helper functions for internal Steam usage
     STEAM_PRIVATE_API( void DEPRECATED_Set_SteamAPI_CPostAPIResultInProcess( void (*)() ); )
     STEAM_PRIVATE_API( void DEPRECATED_Remove_SteamAPI_CPostAPIResultInProcess( void (*)() ); )
     STEAM_PRIVATE_API( void Set_SteamAPI_CCheckCallbackRegisteredInProcess( SteamAPI_CheckCallbackRegistered_t func ); )
-    void Set_SteamAPI_CPostAPIResultInProcess( SteamAPI_PostAPIResultInProcess_t func );
-    void Remove_SteamAPI_CPostAPIResultInProcess( SteamAPI_PostAPIResultInProcess_t func );
+    void Set_SteamAPI_CPostAPIResultInProcess( SteamAPI_PostAPIResultInProcess_t func ) override;
+    void Remove_SteamAPI_CPostAPIResultInProcess( SteamAPI_PostAPIResultInProcess_t func ) override;
 
     // inventory
-    ISteamInventory *GetISteamInventory( HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamInventory *GetISteamInventory( HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
     // Video
-    ISteamVideo *GetISteamVideo( HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamVideo *GetISteamVideo( HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
     // Parental controls
-    ISteamParentalSettings *GetISteamParentalSettings( HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamParentalSettings *GetISteamParentalSettings( HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
     //
-    ISteamMasterServerUpdater *GetISteamMasterServerUpdater( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamMasterServerUpdater *GetISteamMasterServerUpdater( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
-    ISteamContentServer *GetISteamContentServer( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamContentServer *GetISteamContentServer( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
     // game search
-    ISteamGameSearch *GetISteamGameSearch( HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamGameSearch *GetISteamGameSearch( HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
     // Exposes the Steam Input interface for controller support
-    ISteamInput *GetISteamInput( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamInput *GetISteamInput( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
     // Steam Parties interface
-    ISteamParties *GetISteamParties( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamParties *GetISteamParties( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
 
     // Steam Remote Play interface
-    ISteamRemotePlay *GetISteamRemotePlay( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion );
+    ISteamRemotePlay *GetISteamRemotePlay( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
     
     ISteamAppTicket *GetAppTicket( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion );
 
@@ -406,57 +406,57 @@ public:
     bool IsServerInit();
     bool IsUserLogIn();
 
-    void DestroyAllInterfaces();
+    void DestroyAllInterfaces() override;
 
     // older sdk ----------------------------------------------------------
     // https://github.com/ValveSoftware/Proton/blob/proton_9.0/lsteamclient/steamworks_sdk_099v/isteamclient.h
     // https://workshop.perforce.com/files/guest/knut_wikstrom/ValveSDKCode/public/steam/isteamclient.h
 
     // SteamClient001 -----------------------------------------------------
-    HSteamUser CreateGlobalInstance();
-    HSteamUser ConnectToGlobalInstance();
-    HSteamUser CreateLocalInstance();
-    void ReleaseInstance( HSteamUser hSteamUser );
-    ISteamUser *GetISteamUser( HSteamUser hSteamUser, const char *pchVersion );
+    HSteamUser CreateGlobalInstance() override;
+    HSteamUser ConnectToGlobalInstance() override;
+    HSteamUser CreateLocalInstance() override;
+    void ReleaseInstance( HSteamUser hSteamUser ) override;
+    ISteamUser *GetISteamUser( HSteamUser hSteamUser, const char *pchVersion ) override;
     // retrieves the IVac interface associated with the handle
     // there is normally only one instance of VAC running, but using this connects it to the right user/account
-    void *GetIVAC( HSteamUser hSteamUser );
-    bool BMainLoop( uint64 time, bool unk );
-    void Test_SetSpew( const char *unk1, int unk2 ) {}
-    void Test_SetSpewFunc( void *unk ) {}
-    void Test_OverrideIPs( uint32 unIPPublic, uint32 unIPPrivate ) {}
-    void Test_SetServerLoadState( bool unk1, bool unk2 ) {}
-    void Test_SetStressMode( bool unk ) {}
-    int Test_GetStatsVConn() { return 0; }
+    void *GetIVAC( HSteamUser hSteamUser ) override;
+    bool BMainLoop( uint64 time, bool unk ) override;
+    void Test_SetSpew( const char *unk1, int unk2 ) override {}
+    void Test_SetSpewFunc( void *unk ) override {}
+    void Test_OverrideIPs( uint32 unIPPublic, uint32 unIPPrivate ) override {}
+    void Test_SetServerLoadState( bool unk1, bool unk2 ) override {}
+    void Test_SetStressMode( bool unk ) override {}
+    int Test_GetStatsVConn() override { return 0; }
     // SteamClient001 -----------------------------------------------------
 
     // SteamClient002 -----------------------------------------------------
-    void Test_RemoveAllClients() {}
+    void Test_RemoveAllClients() override {}
     // SteamClient002 -----------------------------------------------------
 
     // SteamClient003 -----------------------------------------------------
-    bool BMainLoop( uint64 time );
+    bool BMainLoop( uint64 time ) override;
     // SteamClient003 -----------------------------------------------------
 
     // SteamClient004 -----------------------------------------------------
-    ISteamGameServer *GetISteamGameServer( HSteamUser hSteamUser, const char *pchVersion );
+    ISteamGameServer *GetISteamGameServer( HSteamUser hSteamUser, const char *pchVersion ) override;
     // SteamClient004 -----------------------------------------------------
 
     // SteamClient005 -----------------------------------------------------
     // creates a global instance of a steam user, so that other processes can share it
     // used by the steam UI, to share it's account info/connection with any games it launches
     // fails (returns NULL) if an existing instance already exists
-    HSteamUser CreateGlobalUser( HSteamPipe *phSteamPipe );
-    EUniverse GetConnectedUniverse();
+    HSteamUser CreateGlobalUser( HSteamPipe *phSteamPipe ) override;
+    EUniverse GetConnectedUniverse() override;
     // returns the name of a universe
-    const char *GetUniverseName( EUniverse eUniverse );
-    bool BGetCallback( HSteamPipe hSteamPipe, CallbackMsg_t *pCallbackMsg, int *unk );
-    void FreeLastCallback( HSteamPipe hSteamPipe );
-    void SetEUniverse( EUniverse universe );
+    const char *GetUniverseName( EUniverse eUniverse ) override;
+    bool BGetCallback( HSteamPipe hSteamPipe, CallbackMsg_t *pCallbackMsg, int *unk ) override;
+    void FreeLastCallback( HSteamPipe hSteamPipe ) override;
+    void SetEUniverse( EUniverse universe ) override;
     // SteamClient005 -----------------------------------------------------
 
     // SteamClient006 -----------------------------------------------------
-    void *GetISteamBilling_old( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion );
+    void *GetISteamBilling_old( HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char *pchVersion ) override;
     // SteamClient006 -----------------------------------------------------
     // older sdk ----------------------------------------------------------
 

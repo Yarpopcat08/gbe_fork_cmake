@@ -40,57 +40,57 @@ public:
     Steam_Billing(class Settings *settings, class Networking *network, class SteamCallResults *callback_results, class SteamCallBacks *callbacks, class RunEveryRunCB *run_every_runcb);
     ~Steam_Billing();
 
-    bool _unknown_fn_1( );
-    bool _unknown_fn_2( );
-    bool _unknown_fn_3( );
-    bool _unknown_fn_4( );
-    bool _unknown_fn_5( );
-    bool _unknown_fn_6( );
-    bool _unknown_fn_7( );
-    bool _unknown_fn_8( );
-    bool _unknown_fn_9( );
-    bool _unknown_fn_10( );
-    bool _unknown_fn_11( );
-    bool _unknown_fn_12( );
-    bool _unknown_fn_13( );
-    bool _unknown_fn_14( );
-    bool _unknown_fn_15( );
-    bool _unknown_fn_16( );
-    bool _unknown_fn_17( );
-    bool _unknown_fn_18( );
-    bool _unknown_fn_19( );
+    bool _unknown_fn_1( ) override;
+    bool _unknown_fn_2( ) override;
+    bool _unknown_fn_3( ) override;
+    bool _unknown_fn_4( ) override;
+    bool _unknown_fn_5( ) override;
+    bool _unknown_fn_6( ) override;
+    bool _unknown_fn_7( ) override;
+    bool _unknown_fn_8( ) override;
+    bool _unknown_fn_9( ) override;
+    bool _unknown_fn_10( ) override;
+    bool _unknown_fn_11( ) override;
+    bool _unknown_fn_12( ) override;
+    bool _unknown_fn_13( ) override;
+    bool _unknown_fn_14( ) override;
+    bool _unknown_fn_15( ) override;
+    bool _unknown_fn_16( ) override;
+    bool _unknown_fn_17( ) override;
+    bool _unknown_fn_18( ) override;
+    bool _unknown_fn_19( ) override;
 
-    int _unknown_fn_20( );
-    int _unknown_fn_21( );
-    int _unknown_fn_22( );
-    int _unknown_fn_23( );
-    int _unknown_fn_24( );
-    int _unknown_fn_25( );
-    int _unknown_fn_26( );
+    int _unknown_fn_20( ) override;
+    int _unknown_fn_21( ) override;
+    int _unknown_fn_22( ) override;
+    int _unknown_fn_23( ) override;
+    int _unknown_fn_24( ) override;
+    int _unknown_fn_25( ) override;
+    int _unknown_fn_26( ) override;
 
-    const char* _unknown_fn_27( ); // returns null string (str address is inside .rdata so it can't change at runtime)
+    const char* _unknown_fn_27( ) override; // returns null string (str address is inside .rdata so it can't change at runtime)
 
-    int _unknown_fn_28( );
+    int _unknown_fn_28( ) override;
 
-    int _unknown_fn_29( ); // mov eax, 2
+    int _unknown_fn_29( ) override; // mov eax, 2
 
-    int _unknown_fn_30( );
-    int _unknown_fn_31( );
-    int _unknown_fn_32( );
-    int _unknown_fn_33( );
-    int _unknown_fn_34( );
-    int _unknown_fn_35( );
-    int _unknown_fn_36( );
-    int _unknown_fn_37( );
+    int _unknown_fn_30( ) override;
+    int _unknown_fn_31( ) override;
+    int _unknown_fn_32( ) override;
+    int _unknown_fn_33( ) override;
+    int _unknown_fn_34( ) override;
+    int _unknown_fn_35( ) override;
+    int _unknown_fn_36( ) override;
+    int _unknown_fn_37( ) override;
 
-    const char* _unknown_fn_38( ); // returns null string (str address is inside .rdata so it can't change at runtime)
+    const char* _unknown_fn_38( ) override; // returns null string (str address is inside .rdata so it can't change at runtime)
 
-    int _unknown_fn_39( );
-    int _unknown_fn_40( );
+    int _unknown_fn_39( ) override;
+    int _unknown_fn_40( ) override;
 
-    bool _unknown_fn_41( );
-    bool _unknown_fn_42( );
-    bool _unknown_fn_43( );
+    bool _unknown_fn_41( ) override;
+    bool _unknown_fn_42( ) override;
+    bool _unknown_fn_43( ) override;
 
 };
 

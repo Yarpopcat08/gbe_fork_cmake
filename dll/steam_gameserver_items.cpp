@@ -31,8 +31,7 @@ Steam_GameServer_Items::Steam_GameServer_Items(class Settings *settings, class S
 }
 
 Steam_GameServer_Items::~Steam_GameServer_Items()
-{
-}
+= default;
 
 void Steam_GameServer_Items::callback_items_received(CSteamID steam_id, size_t num_items, SteamAPICall_t api_call, bool success)
 {

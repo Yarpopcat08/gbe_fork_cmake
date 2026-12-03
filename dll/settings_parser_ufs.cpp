@@ -74,7 +74,7 @@ static std::string iden_factory_EmuSteamInstall(CSimpleIniA *ini, class Settings
     }
 
     if (steam_path.size() > 1 && PATH_SEPARATOR[0] == steam_path.back()) {
-        steam_path = steam_path.substr(0, steam_path.find_last_not_of(PATH_SEPARATOR) + 1);
+        steam_path = steam_path.substr(0, steam_path.find_last_not_of('/') + 1);
     }
     return steam_path;
 }
@@ -155,7 +155,7 @@ static std::string get_nix_home()
 
     if (!str.empty()) {
         if (str.size() > 1 && PATH_SEPARATOR[0] == str.back()) {
-            str = str.substr(0, str.find_last_not_of(PATH_SEPARATOR) + 1);
+            str = str.substr(0, str.find_last_not_of('/') + 1);
         }
         return str;
     }
@@ -181,7 +181,7 @@ static std::string iden_factory_SteamCloudDocuments(CSimpleIniA *ini, class Sett
 
     std::string game_folder = iden_factory_gameinstall(ini, settings_client, settings_server, local_storage);
     {
-        auto last_sep = game_folder.rfind(PATH_SEPARATOR);
+        auto last_sep = game_folder.rfind('/');
         if (last_sep != std::string::npos) {
             game_folder = game_folder.substr(last_sep + 1);
         }
@@ -202,7 +202,7 @@ static std::string iden_factory_LinuxXdgDataHome(CSimpleIniA *ini, class Setting
     }
 
     if (datadir.size() > 1 && PATH_SEPARATOR[0] == datadir.back()) {
-        datadir = datadir.substr(0, datadir.find_last_not_of(PATH_SEPARATOR) + 1);
+        datadir = datadir.substr(0, datadir.find_last_not_of('/') + 1);
     }
     return datadir;
 }

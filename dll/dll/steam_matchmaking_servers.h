@@ -91,23 +91,23 @@ public:
 	// Request a new list of servers of a particular type.  These calls each correspond to one of the EMatchMakingType values.
 	// Each call allocates a new asynchronous request object.
 	// Request object must be released by calling ReleaseRequest( hServerListRequest )
-	HServerListRequest RequestInternetServerList( AppId_t iApp, STEAM_ARRAY_COUNT(nFilters) MatchMakingKeyValuePair_t **ppchFilters, uint32 nFilters, ISteamMatchmakingServerListResponse *pRequestServersResponse );
-	HServerListRequest RequestLANServerList( AppId_t iApp, ISteamMatchmakingServerListResponse *pRequestServersResponse );
-	HServerListRequest RequestFriendsServerList( AppId_t iApp, STEAM_ARRAY_COUNT(nFilters) MatchMakingKeyValuePair_t **ppchFilters, uint32 nFilters, ISteamMatchmakingServerListResponse *pRequestServersResponse );
-	HServerListRequest RequestFavoritesServerList( AppId_t iApp, STEAM_ARRAY_COUNT(nFilters) MatchMakingKeyValuePair_t **ppchFilters, uint32 nFilters, ISteamMatchmakingServerListResponse *pRequestServersResponse );
-	HServerListRequest RequestHistoryServerList( AppId_t iApp, STEAM_ARRAY_COUNT(nFilters) MatchMakingKeyValuePair_t **ppchFilters, uint32 nFilters, ISteamMatchmakingServerListResponse *pRequestServersResponse );
-	HServerListRequest RequestSpectatorServerList( AppId_t iApp, STEAM_ARRAY_COUNT(nFilters) MatchMakingKeyValuePair_t **ppchFilters, uint32 nFilters, ISteamMatchmakingServerListResponse *pRequestServersResponse );
+	HServerListRequest RequestInternetServerList( AppId_t iApp, STEAM_ARRAY_COUNT(nFilters) MatchMakingKeyValuePair_t **ppchFilters, uint32 nFilters, ISteamMatchmakingServerListResponse *pRequestServersResponse ) override;
+	HServerListRequest RequestLANServerList( AppId_t iApp, ISteamMatchmakingServerListResponse *pRequestServersResponse ) override;
+	HServerListRequest RequestFriendsServerList( AppId_t iApp, STEAM_ARRAY_COUNT(nFilters) MatchMakingKeyValuePair_t **ppchFilters, uint32 nFilters, ISteamMatchmakingServerListResponse *pRequestServersResponse ) override;
+	HServerListRequest RequestFavoritesServerList( AppId_t iApp, STEAM_ARRAY_COUNT(nFilters) MatchMakingKeyValuePair_t **ppchFilters, uint32 nFilters, ISteamMatchmakingServerListResponse *pRequestServersResponse ) override;
+	HServerListRequest RequestHistoryServerList( AppId_t iApp, STEAM_ARRAY_COUNT(nFilters) MatchMakingKeyValuePair_t **ppchFilters, uint32 nFilters, ISteamMatchmakingServerListResponse *pRequestServersResponse ) override;
+	HServerListRequest RequestSpectatorServerList( AppId_t iApp, STEAM_ARRAY_COUNT(nFilters) MatchMakingKeyValuePair_t **ppchFilters, uint32 nFilters, ISteamMatchmakingServerListResponse *pRequestServersResponse ) override;
 
-	void RequestInternetServerList( AppId_t iApp, MatchMakingKeyValuePair_t **ppchFilters, uint32 nFilters, ISteamMatchmakingServerListResponse001 *pRequestServersResponse );
-	void RequestLANServerList( AppId_t iApp, ISteamMatchmakingServerListResponse001 *pRequestServersResponse );
-	void RequestFriendsServerList( AppId_t iApp, MatchMakingKeyValuePair_t **ppchFilters, uint32 nFilters, ISteamMatchmakingServerListResponse001 *pRequestServersResponse );
-	void RequestFavoritesServerList( AppId_t iApp, MatchMakingKeyValuePair_t **ppchFilters, uint32 nFilters, ISteamMatchmakingServerListResponse001 *pRequestServersResponse );
-	void RequestHistoryServerList( AppId_t iApp, MatchMakingKeyValuePair_t **ppchFilters, uint32 nFilters, ISteamMatchmakingServerListResponse001 *pRequestServersResponse );
-	void RequestSpectatorServerList( AppId_t iApp, MatchMakingKeyValuePair_t **ppchFilters, uint32 nFilters, ISteamMatchmakingServerListResponse001 *pRequestServersResponse );
+	void RequestInternetServerList( AppId_t iApp, MatchMakingKeyValuePair_t **ppchFilters, uint32 nFilters, ISteamMatchmakingServerListResponse001 *pRequestServersResponse ) override;
+	void RequestLANServerList( AppId_t iApp, ISteamMatchmakingServerListResponse001 *pRequestServersResponse ) override;
+	void RequestFriendsServerList( AppId_t iApp, MatchMakingKeyValuePair_t **ppchFilters, uint32 nFilters, ISteamMatchmakingServerListResponse001 *pRequestServersResponse ) override;
+	void RequestFavoritesServerList( AppId_t iApp, MatchMakingKeyValuePair_t **ppchFilters, uint32 nFilters, ISteamMatchmakingServerListResponse001 *pRequestServersResponse ) override;
+	void RequestHistoryServerList( AppId_t iApp, MatchMakingKeyValuePair_t **ppchFilters, uint32 nFilters, ISteamMatchmakingServerListResponse001 *pRequestServersResponse ) override;
+	void RequestSpectatorServerList( AppId_t iApp, MatchMakingKeyValuePair_t **ppchFilters, uint32 nFilters, ISteamMatchmakingServerListResponse001 *pRequestServersResponse ) override;
 
 	// Releases the asynchronous request object and cancels any pending query on it if there's a pending query in progress.
 	// RefreshComplete callback is not posted when request is released.
-	void ReleaseRequest( HServerListRequest hServerListRequest );
+	void ReleaseRequest( HServerListRequest hServerListRequest ) override;
 
 	/* the filter operation codes that go in the key part of MatchMakingKeyValuePair_t should be one of these:
 
@@ -182,7 +182,7 @@ public:
 	// Get details on a given server in the list, you can get the valid range of index
 	// values by calling GetServerCount().  You will also receive index values in
 	// ISteamMatchmakingServerListResponse::ServerResponded() callbacks
-	gameserveritem_t *GetServerDetails( HServerListRequest hRequest, int iServer );
+	gameserveritem_t *GetServerDetails( HServerListRequest hRequest, int iServer ) override;
 
 	// Cancel an request which is operation on the given list type.  You should call this to cancel
 	// any in-progress requests before destructing a callback object that may have been passed
@@ -190,67 +190,67 @@ public:
 	// occurs on the destructed object.
 	// Canceling a query does not release the allocated request handle.
 	// The request handle must be released using ReleaseRequest( hRequest )
-	void CancelQuery( HServerListRequest hRequest );
+	void CancelQuery( HServerListRequest hRequest ) override;
 
 	// Ping every server in your list again but don't update the list of servers
 	// Query callback installed when the server list was requested will be used
 	// again to post notifications and RefreshComplete, so the callback must remain
 	// valid until another RefreshComplete is called on it or the request
 	// is released with ReleaseRequest( hRequest )
-	void RefreshQuery( HServerListRequest hRequest );
+	void RefreshQuery( HServerListRequest hRequest ) override;
 
 	// Returns true if the list is currently refreshing its server list
-	bool IsRefreshing( HServerListRequest hRequest );
+	bool IsRefreshing( HServerListRequest hRequest ) override;
 
 	// How many servers in the given list, GetServerDetails above takes 0... GetServerCount() - 1
-	int GetServerCount( HServerListRequest hRequest );
+	int GetServerCount( HServerListRequest hRequest ) override;
 
 	// Refresh a single server inside of a query (rather than all the servers )
-	void RefreshServer( HServerListRequest hRequest, int iServer );
+	void RefreshServer( HServerListRequest hRequest, int iServer ) override;
 
 	// Get details on a given server in the list, you can get the valid range of index
 	// values by calling GetServerCount().  You will also receive index values in
 	// ISteamMatchmakingServerListResponse::ServerResponded() callbacks
-	gameserveritem_t *GetServerDetails( EMatchMakingType eType, int iServer );
+	gameserveritem_t *GetServerDetails( EMatchMakingType eType, int iServer ) override;
 
 	// Cancel an request which is operation on the given list type.  You should call this to cancel
 	// any in-progress requests before destructing a callback object that may have been passed
 	// to one of the above list request calls.  Not doing so may result in a crash when a callback
 	// occurs on the destructed object.
-	void CancelQuery( EMatchMakingType eType );
+	void CancelQuery( EMatchMakingType eType ) override;
 
 	// Ping every server in your list again but don't update the list of servers
-	void RefreshQuery( EMatchMakingType eType );
+	void RefreshQuery( EMatchMakingType eType ) override;
 
 	// Returns true if the list is currently refreshing its server list
-	bool IsRefreshing( EMatchMakingType eType );
+	bool IsRefreshing( EMatchMakingType eType ) override;
 
 	// How many servers in the given list, GetServerDetails above takes 0... GetServerCount() - 1
-	int GetServerCount( EMatchMakingType eType );
+	int GetServerCount( EMatchMakingType eType ) override;
 
 	// Refresh a single server inside of a query (rather than all the servers )
-	void RefreshServer( EMatchMakingType eType, int iServer );
+	void RefreshServer( EMatchMakingType eType, int iServer ) override;
 
 	//-----------------------------------------------------------------------------
 	// Queries to individual servers directly via IP/Port
 	//-----------------------------------------------------------------------------
 
 	// Request updated ping time and other details from a single server
-	HServerQuery PingServer( uint32 unIP, uint16 usPort, ISteamMatchmakingPingResponse *pRequestServersResponse );
+	HServerQuery PingServer( uint32 unIP, uint16 usPort, ISteamMatchmakingPingResponse *pRequestServersResponse ) override;
 
 	// Request the list of players currently playing on a server
-	HServerQuery PlayerDetails( uint32 unIP, uint16 usPort, ISteamMatchmakingPlayersResponse *pRequestServersResponse );
+	HServerQuery PlayerDetails( uint32 unIP, uint16 usPort, ISteamMatchmakingPlayersResponse *pRequestServersResponse ) override;
 
 	// Request the list of rules that the server is running (See ISteamGameServer::SetKeyValue() to set the rules server side)
-	HServerQuery ServerRules( uint32 unIP, uint16 usPort, ISteamMatchmakingRulesResponse *pRequestServersResponse );
+	HServerQuery ServerRules( uint32 unIP, uint16 usPort, ISteamMatchmakingRulesResponse *pRequestServersResponse ) override;
 
 	// Request the list of friends that have played on this server
-	HServerQuery ServerFriends( uint32 unIP, uint16 usPort, ISteamMatchmakingServerFriendsResponse *pRequestServersResponse );
+	HServerQuery ServerFriends( uint32 unIP, uint16 usPort, ISteamMatchmakingServerFriendsResponse *pRequestServersResponse ) override;
 
 	// Cancel an outstanding Ping/Players/Rules query from above.  You should call this to cancel
 	// any in-progress requests before destructing a callback object that may have been passed
 	// to one of the above calls to avoid crashing when callbacks occur.
-	void CancelServerQuery( HServerQuery hServerQuery );
+	void CancelServerQuery( HServerQuery hServerQuery ) override;
 
 	// called by steam_client::runcallbacks
     void RunCallbacks();

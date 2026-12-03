@@ -158,7 +158,7 @@ public:
     /// If nPort is zero, then nIP must also be zero.
     ///
     /// A SocketStatusCallback_t callback when another client attempts a connection.
-    HSteamListenSocket CreateListenSocket( int nSteamConnectVirtualPort, uint32 nIP, uint16 nPort );
+    HSteamListenSocket CreateListenSocket( int nSteamConnectVirtualPort, uint32 nIP, uint16 nPort ) override;
 
     /// Creates a "server" socket that listens for clients to connect to by 
     /// calling ConnectByIPAddress, over ordinary UDP (IPv4 or IPv6)
@@ -174,11 +174,11 @@ public:
     ///
     /// When a client attempts to connect, a SteamNetConnectionStatusChangedCallback_t
     /// will be posted.  The connection will be in the connecting state.
-    HSteamListenSocket CreateListenSocketIP( const SteamNetworkingIPAddr &localAddress );
+    HSteamListenSocket CreateListenSocketIP( const SteamNetworkingIPAddr &localAddress ) override;
 
-    HSteamListenSocket CreateListenSocketIP( const SteamNetworkingIPAddr *localAddress );
+    HSteamListenSocket CreateListenSocketIP( const SteamNetworkingIPAddr *localAddress ) override;
 
-    HSteamListenSocket CreateListenSocketIP( const SteamNetworkingIPAddr &localAddress, int nOptions, const SteamNetworkingConfigValue_t *pOptions );
+    HSteamListenSocket CreateListenSocketIP( const SteamNetworkingIPAddr &localAddress, int nOptions, const SteamNetworkingConfigValue_t *pOptions ) override;
 
     /// Creates a connection and begins talking to a "server" over UDP at the
     /// given IPv4 or IPv6 address.  The remote host must be listening with a
@@ -198,11 +198,11 @@ public:
     /// distributed through some other out-of-band mechanism), you don't have any
     /// way of knowing who is actually on the other end, and thus are vulnerable to
     /// man-in-the-middle attacks.
-    HSteamNetConnection ConnectByIPAddress( const SteamNetworkingIPAddr &address );
+    HSteamNetConnection ConnectByIPAddress( const SteamNetworkingIPAddr &address ) override;
 
-    HSteamNetConnection ConnectByIPAddress( const SteamNetworkingIPAddr *address );
+    HSteamNetConnection ConnectByIPAddress( const SteamNetworkingIPAddr *address ) override;
 
-    HSteamNetConnection ConnectByIPAddress( const SteamNetworkingIPAddr &address, int nOptions, const SteamNetworkingConfigValue_t *pOptions );
+    HSteamNetConnection ConnectByIPAddress( const SteamNetworkingIPAddr &address, int nOptions, const SteamNetworkingConfigValue_t *pOptions ) override;
 
     /// Like CreateListenSocketIP, but clients will connect using ConnectP2P
     ///
@@ -214,9 +214,9 @@ public:
     ///
     /// If you use this, you probably want to call ISteamNetworkingUtils::InitializeRelayNetworkAccess()
     /// when your app initializes
-    HSteamListenSocket CreateListenSocketP2P( int nVirtualPort );
+    HSteamListenSocket CreateListenSocketP2P( int nVirtualPort ) override;
 
-    HSteamListenSocket CreateListenSocketP2P( int nVirtualPort, int nOptions, const SteamNetworkingConfigValue_t *pOptions );
+    HSteamListenSocket CreateListenSocketP2P( int nVirtualPort, int nOptions, const SteamNetworkingConfigValue_t *pOptions ) override;
 
     /// Begin connecting to a server that is identified using a platform-specific identifier.
     /// This requires some sort of third party rendezvous service, and will depend on the
@@ -229,11 +229,11 @@ public:
     ///
     /// If you use this, you probably want to call ISteamNetworkingUtils::InitializeRelayNetworkAccess()
     /// when your app initializes
-    HSteamNetConnection ConnectP2P( const SteamNetworkingIdentity &identityRemote, int nVirtualPort );
+    HSteamNetConnection ConnectP2P( const SteamNetworkingIdentity &identityRemote, int nVirtualPort ) override;
 
-    HSteamNetConnection ConnectP2P( const SteamNetworkingIdentity *identityRemote, int nVirtualPort );
+    HSteamNetConnection ConnectP2P( const SteamNetworkingIdentity *identityRemote, int nVirtualPort ) override;
 
-    HSteamNetConnection ConnectP2P( const SteamNetworkingIdentity &identityRemote, int nVirtualPort, int nOptions, const SteamNetworkingConfigValue_t *pOptions );
+    HSteamNetConnection ConnectP2P( const SteamNetworkingIdentity &identityRemote, int nVirtualPort, int nOptions, const SteamNetworkingConfigValue_t *pOptions ) override;
 
     /// Creates a connection and begins talking to a remote destination.  The remote host
     /// must be listening with a matching call to CreateListenSocket.
@@ -244,10 +244,10 @@ public:
     /// A SteamNetConnectionStatusChangedCallback_t callback will be triggered when we start connecting,
     /// and then another one on timeout or successful connection
     //#ifndef STEAMNETWORKINGSOCKETS_OPENSOURCE
-    HSteamNetConnection ConnectBySteamID( CSteamID steamIDTarget, int nVirtualPort );
+    HSteamNetConnection ConnectBySteamID( CSteamID steamIDTarget, int nVirtualPort ) override;
 
     //#endif
-    HSteamNetConnection ConnectByIPv4Address( uint32 nIP, uint16 nPort );
+    HSteamNetConnection ConnectByIPv4Address( uint32 nIP, uint16 nPort ) override;
 
 
     /// Accept an incoming connection that has been received on a listen socket.
@@ -283,7 +283,7 @@ public:
     /// Returns k_EResultInvalidState if the connection is not in the appropriate state.
     /// (Remember that the connection state could change in between the time that the
     /// notification being posted to the queue and when it is received by the application.)
-    EResult AcceptConnection( HSteamNetConnection hConn );
+    EResult AcceptConnection( HSteamNetConnection hConn ) override;
 
 
     /// Disconnects from the remote host and invalidates the connection handle.
@@ -307,7 +307,7 @@ public:
     /// If the connection has already ended and you are just freeing up the
     /// connection interface, the reason code, debug string, and linger flag are
     /// ignored.
-    bool CloseConnection( HSteamNetConnection hPeer, int nReason, const char *pszDebug, bool bEnableLinger );
+    bool CloseConnection( HSteamNetConnection hPeer, int nReason, const char *pszDebug, bool bEnableLinger ) override;
 
 
     /// Destroy a listen socket, and all the client sockets generated by accepting connections
@@ -319,27 +319,27 @@ public:
     /// Note that if cleanup is requested and you have requested the listen socket bound to a
     /// particular local port to facilitate direct UDP/IPv4 connections, then the underlying UDP
     /// socket must remain open until all clients have been cleaned up.
-    bool CloseListenSocket( HSteamListenSocket hSocket, const char *pszNotifyRemoteReason );
+    bool CloseListenSocket( HSteamListenSocket hSocket, const char *pszNotifyRemoteReason ) override;
 
     /// Destroy a listen socket.  All the connections that were accepting on the listen
     /// socket are closed ungracefully.
-    bool CloseListenSocket( HSteamListenSocket hSocket );
+    bool CloseListenSocket( HSteamListenSocket hSocket ) override;
 
     /// Set connection user data.  Returns false if the handle is invalid.
-    bool SetConnectionUserData( HSteamNetConnection hPeer, int64 nUserData );
+    bool SetConnectionUserData( HSteamNetConnection hPeer, int64 nUserData ) override;
 
 
     /// Fetch connection user data.  Returns -1 if handle is invalid
     /// or if you haven't set any userdata on the connection.
-    int64 GetConnectionUserData( HSteamNetConnection hPeer );
+    int64 GetConnectionUserData( HSteamNetConnection hPeer ) override;
 
 
     /// Set a name for the connection, used mostly for debugging
-    void SetConnectionName( HSteamNetConnection hPeer, const char *pszName );
+    void SetConnectionName( HSteamNetConnection hPeer, const char *pszName ) override;
 
 
     /// Fetch connection name.  Returns false if handle is invalid
-    bool GetConnectionName( HSteamNetConnection hPeer, char *pszName, int nMaxLen );
+    bool GetConnectionName( HSteamNetConnection hPeer, char *pszName, int nMaxLen ) override;
 
 
     /// Send a message to the remote host on the connected socket.
@@ -366,7 +366,7 @@ public:
     /// of data, performance will suffer. Any code based on stream 
     /// sockets that does not write excessively small chunks will 
     /// work without any changes. 
-    EResult SendMessageToConnection( HSteamNetConnection hConn, const void *pData, uint32 cbData, ESteamNetworkingSendType eSendType );
+    EResult SendMessageToConnection( HSteamNetConnection hConn, const void *pData, uint32 cbData, ESteamNetworkingSendType eSendType ) override;
 
     /// Send a message to the remote host on the specified connection.
     ///
@@ -405,9 +405,9 @@ public:
     ///   we were not ready to send it.
     /// - k_EResultLimitExceeded: there was already too much data queued to be sent.
     ///   (See k_ESteamNetworkingConfig_SendBufferSize)
-    EResult SendMessageToConnection( HSteamNetConnection hConn, const void *pData, uint32 cbData, int nSendFlags, int64 *pOutMessageNumber );
+    EResult SendMessageToConnection( HSteamNetConnection hConn, const void *pData, uint32 cbData, int nSendFlags, int64 *pOutMessageNumber ) override;
 
-    EResult SendMessageToConnection( HSteamNetConnection hConn, const void *pData, uint32 cbData, int nSendFlags );
+    EResult SendMessageToConnection( HSteamNetConnection hConn, const void *pData, uint32 cbData, int nSendFlags ) override;
 
     /// Send one or more messages without copying the message payload.
     /// This is the most efficient way to send messages. To use this
@@ -441,8 +441,8 @@ public:
     /// -k_EResultInvalidState if the connection was in an invalid state.
     /// See ISteamNetworkingSockets::SendMessageToConnection for possible
     /// failure codes.
-    void SendMessages( int nMessages, SteamNetworkingMessage_t *const *pMessages, int64 *pOutMessageNumberOrResult );
-    void SendMessages( int nMessages, SteamNetworkingMessage_t **pMessages, int64 *pOutMessageNumberOrResult, bool bDeleteFailedMessages );
+    void SendMessages( int nMessages, SteamNetworkingMessage_t *const *pMessages, int64 *pOutMessageNumberOrResult ) override;
+    void SendMessages( int nMessages, SteamNetworkingMessage_t **pMessages, int64 *pOutMessageNumberOrResult, bool bDeleteFailedMessages ) override;
 
 
     /// If Nagle is enabled (its on by default) then when calling 
@@ -451,7 +451,7 @@ public:
     ///
     /// Call this function to flush any queued messages and send them immediately
     /// on the next transmission time (often that means right now).
-    EResult FlushMessagesOnConnection( HSteamNetConnection hConn );
+    EResult FlushMessagesOnConnection( HSteamNetConnection hConn ) override;
 
     /// Fetch the next available message(s) from the connection, if any.
     /// Returns the number of messages returned into your array, up to nMaxMessages.
@@ -468,7 +468,7 @@ public:
     /// If any messages are returned, you MUST call SteamNetworkingMessage_t::Release() on each
     /// of them free up resources after you are done.  It is safe to keep the object alive for
     /// a little while (put it into some queue, etc), and you may call Release() from any thread.
-    int ReceiveMessagesOnConnection( HSteamNetConnection hConn, SteamNetworkingMessage_t **ppOutMessages, int nMaxMessages );
+    int ReceiveMessagesOnConnection( HSteamNetConnection hConn, SteamNetworkingMessage_t **ppOutMessages, int nMaxMessages ) override;
 
     /// Same as ReceiveMessagesOnConnection, but will return the next message available
     /// on any connection that was accepted through the specified listen socket.  Examine
@@ -478,10 +478,10 @@ public:
     /// be returned in an order different from what they were actually received.  (Delivery
     /// order of messages from the same client is well defined, and thus the order of the
     /// messages is relevant!)
-    int ReceiveMessagesOnListenSocket( HSteamListenSocket hSocket, SteamNetworkingMessage_t **ppOutMessages, int nMaxMessages );
+    int ReceiveMessagesOnListenSocket( HSteamListenSocket hSocket, SteamNetworkingMessage_t **ppOutMessages, int nMaxMessages ) override;
 
     /// Returns basic information about the high-level state of the connection.
-    bool GetConnectionInfo( HSteamNetConnection hConn, SteamNetConnectionInfo_t *pInfo );
+    bool GetConnectionInfo( HSteamNetConnection hConn, SteamNetConnectionInfo_t *pInfo ) override;
 
     /// Returns a small set of information about the real-time state of the connection
     /// and the queue status of each lane.
@@ -497,7 +497,7 @@ public:
     /// Return value:
     /// - k_EResultNoConnection - connection handle is invalid or connection has been closed.
     /// - k_EResultInvalidParam - nLanes is bad
-    EResult GetConnectionRealTimeStatus( HSteamNetConnection hConn, SteamNetConnectionRealTimeStatus_t *pStatus, int nLanes, SteamNetConnectionRealTimeLaneStatus_t *pLanes );
+    EResult GetConnectionRealTimeStatus( HSteamNetConnection hConn, SteamNetConnectionRealTimeStatus_t *pStatus, int nLanes, SteamNetConnectionRealTimeLaneStatus_t *pLanes ) override;
 
     /// Fetch the next available message(s) from the socket, if any.
     /// Returns the number of messages returned into your array, up to nMaxMessages.
@@ -515,7 +515,7 @@ public:
     /// If any messages are returned, you MUST call Release() to each of them free up resources
     /// after you are done.  It is safe to keep the object alive for a little while (put it
     /// into some queue, etc), and you may call Release() from any thread.
-    int ReceiveMessagesOnConnection( HSteamNetConnection hConn, SteamNetworkingMessage001_t **ppOutMessages, int nMaxMessages );
+    int ReceiveMessagesOnConnection( HSteamNetConnection hConn, SteamNetworkingMessage001_t **ppOutMessages, int nMaxMessages ) override;
     
 
     /// Same as ReceiveMessagesOnConnection, but will return the next message available
@@ -526,16 +526,16 @@ public:
     /// be returned in an order different from what they were actually received.  (Delivery
     /// order of messages from the same client is well defined, and thus the order of the
     /// messages is relevant!)
-    int ReceiveMessagesOnListenSocket( HSteamListenSocket hSocket, SteamNetworkingMessage001_t **ppOutMessages, int nMaxMessages );
+    int ReceiveMessagesOnListenSocket( HSteamListenSocket hSocket, SteamNetworkingMessage001_t **ppOutMessages, int nMaxMessages ) override;
     
 
     /// Returns information about the specified connection.
-    bool GetConnectionInfo( HSteamNetConnection hConn, SteamNetConnectionInfo001_t *pInfo );
+    bool GetConnectionInfo( HSteamNetConnection hConn, SteamNetConnectionInfo001_t *pInfo ) override;
 
 
     /// Returns brief set of connection status that you might want to display
     /// to the user in game.
-    bool GetQuickConnectionStatus( HSteamNetConnection hConn, SteamNetworkingQuickConnectionStatus *pStats );
+    bool GetQuickConnectionStatus( HSteamNetConnection hConn, SteamNetworkingQuickConnectionStatus *pStats ) override;
 
 
     /// Returns detailed connection stats in text format.  Useful
@@ -545,13 +545,13 @@ public:
     /// -1 failure (bad connection handle)
     /// 0 OK, your buffer was filled in and '\0'-terminated
     /// >0 Your buffer was either nullptr, or it was too small and the text got truncated.  Try again with a buffer of at least N bytes.
-    int GetDetailedConnectionStatus( HSteamNetConnection hConn, char *pszBuf, int cbBuf );
+    int GetDetailedConnectionStatus( HSteamNetConnection hConn, char *pszBuf, int cbBuf ) override;
 
     /// Returns local IP and port that a listen socket created using CreateListenSocketIP is bound to.
     ///
     /// An IPv6 address of ::0 means "any IPv4 or IPv6"
     /// An IPv6 address of ::ffff:0000:0000 means "any IPv4"
-    bool GetListenSocketAddress( HSteamListenSocket hSocket, SteamNetworkingIPAddr *address );
+    bool GetListenSocketAddress( HSteamListenSocket hSocket, SteamNetworkingIPAddr *address ) override;
 
     /// Returns information about the listen socket.
     ///
@@ -560,7 +560,7 @@ public:
     /// fields will return nonzero, even if you originally passed a zero IP.  However,
     /// note that the address returned may be a private address (e.g. 10.0.0.x or 192.168.x.x),
     /// and may not be reachable by a general host on the Internet.
-    bool GetListenSocketInfo( HSteamListenSocket hSocket, uint32 *pnIP, uint16 *pnPort );
+    bool GetListenSocketInfo( HSteamListenSocket hSocket, uint32 *pnIP, uint16 *pnPort ) override;
 
 
     /// Create a pair of connections that are talking to each other, e.g. a loopback connection.
@@ -580,7 +580,7 @@ public:
     /// to encrypt and decrypt.
     ///
     /// The SteamID assigned to both ends of the connection will be the SteamID of this interface.
-    bool CreateSocketPair( HSteamNetConnection *pOutConnection1, HSteamNetConnection *pOutConnection2, bool bUseNetworkLoopback );
+    bool CreateSocketPair( HSteamNetConnection *pOutConnection1, HSteamNetConnection *pOutConnection2, bool bUseNetworkLoopback ) override;
 
     /// Create a pair of connections that are talking to each other, e.g. a loopback connection.
     /// This is very useful for testing, or so that your client/server code can work the same
@@ -602,7 +602,7 @@ public:
     /// identity.  Otherwise, if you pass nullptr, the respective connection will assume a generic
     /// "localhost" identity.  If you use real network loopback, this might be translated to the
     /// actual bound loopback port.  Otherwise, the port will be zero.
-    bool CreateSocketPair( HSteamNetConnection *pOutConnection1, HSteamNetConnection *pOutConnection2, bool bUseNetworkLoopback, const SteamNetworkingIdentity *pPeerIdentity1, const SteamNetworkingIdentity *pPeerIdentity2 );
+    bool CreateSocketPair( HSteamNetConnection *pOutConnection1, HSteamNetConnection *pOutConnection2, bool bUseNetworkLoopback, const SteamNetworkingIdentity *pPeerIdentity1, const SteamNetworkingIdentity *pPeerIdentity2 ) override;
 
     /// Configure multiple outbound messages streams ("lanes") on a connection, and
     /// control head-of-line blocking between them.  Messages within a given lane
@@ -672,7 +672,7 @@ public:
     /// 
     /// See also:
     /// SteamNetworkingMessage_t::m_idxLane
-    EResult ConfigureConnectionLanes( HSteamNetConnection hConn, int nNumLanes, const int *pLanePriorities, const uint16 *pLaneWeights );
+    EResult ConfigureConnectionLanes( HSteamNetConnection hConn, int nNumLanes, const int *pLanePriorities, const uint16 *pLaneWeights ) override;
 
 
     /// Get the identity assigned to this interface.
@@ -680,7 +680,7 @@ public:
     /// to the gameserver.  Returns false and sets the result to an invalid identity if we don't know
     /// our identity yet.  (E.g. GameServer has not logged in.  On Steam, the user will know their SteamID
     /// even if they are not signed into Steam.)
-    bool GetIdentity( SteamNetworkingIdentity *pIdentity );
+    bool GetIdentity( SteamNetworkingIdentity *pIdentity ) override;
 
     /// Indicate our desire to be ready participate in authenticated communications.
     /// If we are currently not ready, then steps will be taken to obtain the necessary
@@ -705,7 +705,7 @@ public:
     /// to monitor the status.
     ///
     /// Returns the current value that would be returned from GetAuthenticationStatus.
-    ESteamNetworkingAvailability InitAuthentication();
+    ESteamNetworkingAvailability InitAuthentication() override;
 
     /// Query our readiness to participate in authenticated communications.  A
     /// SteamNetAuthenticationStatus_t callback is posted any time this status changes,
@@ -714,19 +714,19 @@ public:
     /// The value of SteamNetAuthenticationStatus_t::m_eAvail is returned.  If you only
     /// want this high level status, you can pass NULL for pDetails.  If you want further
     /// details, pass non-NULL to receive them.
-    ESteamNetworkingAvailability GetAuthenticationStatus( SteamNetAuthenticationStatus_t *pDetails );
+    ESteamNetworkingAvailability GetAuthenticationStatus( SteamNetAuthenticationStatus_t *pDetails ) override;
 
     /// Create a new poll group.
     ///
     /// You should destroy the poll group when you are done using DestroyPollGroup
-    HSteamNetPollGroup CreatePollGroup();
+    HSteamNetPollGroup CreatePollGroup() override;
 
     /// Destroy a poll group created with CreatePollGroup().
     ///
     /// If there are any connections in the poll group, they are removed from the group,
     /// and left in a state where they are not part of any poll group.
     /// Returns false if passed an invalid poll group handle.
-    bool DestroyPollGroup( HSteamNetPollGroup hPollGroup );
+    bool DestroyPollGroup( HSteamNetPollGroup hPollGroup ) override;
 
     /// Assign a connection to a poll group.  Note that a connection may only belong to a
     /// single poll group.  Adding a connection to a poll group implicitly removes it from
@@ -742,7 +742,7 @@ public:
     ///
     /// Returns false if the connection handle is invalid, or if the poll group handle
     /// is invalid (and not k_HSteamNetPollGroup_Invalid).
-    bool SetConnectionPollGroup( HSteamNetConnection hConn, HSteamNetPollGroup hPollGroup );
+    bool SetConnectionPollGroup( HSteamNetConnection hConn, HSteamNetPollGroup hPollGroup ) override;
 
     /// Same as ReceiveMessagesOnConnection, but will return the next messages available
     /// on any connection in the poll group.  Examine SteamNetworkingMessage_t::m_conn
@@ -759,7 +759,7 @@ public:
     /// (But the messages are not grouped by connection, so they will not necessarily
     /// appear consecutively in the list; they may be interleaved with messages for
     /// other connections.)
-    int ReceiveMessagesOnPollGroup( HSteamNetPollGroup hPollGroup, SteamNetworkingMessage_t **ppOutMessages, int nMaxMessages );
+    int ReceiveMessagesOnPollGroup( HSteamNetPollGroup hPollGroup, SteamNetworkingMessage_t **ppOutMessages, int nMaxMessages ) override;
 
 
     //#ifndef STEAMNETWORKINGSOCKETS_OPENSOURCE
@@ -773,7 +773,7 @@ public:
     /// ticket into a persistent cache, and optionally returns the parsed ticket.
     ///
     /// See stamdatagram_ticketgen.h for more details.
-    bool ReceivedRelayAuthTicket( const void *pvTicket, int cbTicket, SteamDatagramRelayAuthTicket *pOutParsedTicket );
+    bool ReceivedRelayAuthTicket( const void *pvTicket, int cbTicket, SteamDatagramRelayAuthTicket *pOutParsedTicket ) override;
 
 
     /// Search cache for a ticket to talk to the server on the specified virtual port.
@@ -782,7 +782,7 @@ public:
     ///
     /// Typically this is useful just to confirm that you have a ticket, before you
     /// call ConnectToHostedDedicatedServer to connect to the server.
-    int FindRelayAuthTicketForServer( CSteamID steamID, int nVirtualPort, SteamDatagramRelayAuthTicket *pOutParsedTicket );
+    int FindRelayAuthTicketForServer( CSteamID steamID, int nVirtualPort, SteamDatagramRelayAuthTicket *pOutParsedTicket ) override;
 
     /// Search cache for a ticket to talk to the server on the specified virtual port.
     /// If found, returns the number of seconds until the ticket expires, and optionally
@@ -790,9 +790,9 @@ public:
     ///
     /// Typically this is useful just to confirm that you have a ticket, before you
     /// call ConnectToHostedDedicatedServer to connect to the server.
-    int FindRelayAuthTicketForServer( const SteamNetworkingIdentity *identityGameServer, int nVirtualPort, SteamDatagramRelayAuthTicket *pOutParsedTicket );
+    int FindRelayAuthTicketForServer( const SteamNetworkingIdentity *identityGameServer, int nVirtualPort, SteamDatagramRelayAuthTicket *pOutParsedTicket ) override;
 
-    int FindRelayAuthTicketForServer( const SteamNetworkingIdentity &identityGameServer, int nVirtualPort, SteamDatagramRelayAuthTicket *pOutParsedTicket );
+    int FindRelayAuthTicketForServer( const SteamNetworkingIdentity &identityGameServer, int nVirtualPort, SteamDatagramRelayAuthTicket *pOutParsedTicket ) override;
 
     /// Client call to connect to a server hosted in a Valve data center, on the specified virtual
     /// port.  You must have placed a ticket for this server into the cache, or else this connect attempt will fail!
@@ -803,9 +803,9 @@ public:
     ///
     /// If you use this, you probably want to call ISteamNetworkingUtils::InitializeRelayNetworkAccess()
     /// when your app initializes
-    HSteamNetConnection ConnectToHostedDedicatedServer( const SteamNetworkingIdentity &identityTarget, int nVirtualPort );
+    HSteamNetConnection ConnectToHostedDedicatedServer( const SteamNetworkingIdentity &identityTarget, int nVirtualPort ) override;
 
-    HSteamNetConnection ConnectToHostedDedicatedServer( const SteamNetworkingIdentity *identityTarget, int nVirtualPort );
+    HSteamNetConnection ConnectToHostedDedicatedServer( const SteamNetworkingIdentity *identityTarget, int nVirtualPort ) override;
 
     /// Client call to connect to a server hosted in a Valve data center, on the specified virtual
     /// port.  You should have received a ticket for this server, or else this connect call will fail!
@@ -813,21 +813,21 @@ public:
     /// You may wonder why tickets are stored in a cache, instead of simply being passed as an argument
     /// here.  The reason is to make reconnection to a gameserver robust, even if the client computer loses
     /// connection to Steam or the central backend, or the app is restarted or crashes, etc.
-    HSteamNetConnection ConnectToHostedDedicatedServer( CSteamID steamIDTarget, int nVirtualPort );
+    HSteamNetConnection ConnectToHostedDedicatedServer( CSteamID steamIDTarget, int nVirtualPort ) override;
 
-    HSteamNetConnection ConnectToHostedDedicatedServer( const SteamNetworkingIdentity &identityTarget, int nVirtualPort, int nOptions, const SteamNetworkingConfigValue_t *pOptions );
+    HSteamNetConnection ConnectToHostedDedicatedServer( const SteamNetworkingIdentity &identityTarget, int nVirtualPort, int nOptions, const SteamNetworkingConfigValue_t *pOptions ) override;
 
     //
     // Servers hosted in Valve data centers
     //
 
     /// Returns the value of the SDR_LISTEN_PORT environment variable.
-    uint16 GetHostedDedicatedServerPort();
+    uint16 GetHostedDedicatedServerPort() override;
 
 
     /// If you are running in a production data center, this will return the data
     /// center code.  Returns 0 otherwise.
-    SteamNetworkingPOPID GetHostedDedicatedServerPOPID();
+    SteamNetworkingPOPID GetHostedDedicatedServerPOPID() override;
 
 
     /// Return info about the hosted server.  You will need to send this information to your
@@ -848,7 +848,7 @@ public:
     /// This function will fail if SteamDatagramServer_Init has not been called.
     ///
     /// Returns false if the SDR_LISTEN_PORT environment variable is not set.
-    bool GetHostedDedicatedServerAddress001( SteamDatagramHostedAddress *pRouting );
+    bool GetHostedDedicatedServerAddress001( SteamDatagramHostedAddress *pRouting ) override;
 
     /// Return info about the hosted server.  This contains the PoPID of the server,
     /// and opaque routing information that can be used by the relays to send traffic
@@ -876,14 +876,14 @@ public:
     ///
     /// NOTE: The returned blob is not encrypted.  Send it to your backend, but don't
     ///       directly share it with clients.
-    virtual EResult GetHostedDedicatedServerAddress( SteamDatagramHostedAddress *pRouting );
+    EResult GetHostedDedicatedServerAddress( SteamDatagramHostedAddress *pRouting ) override;
 
     /// Create a listen socket on the specified virtual port.  The physical UDP port to use
     /// will be determined by the SDR_LISTEN_PORT environment variable.  If a UDP port is not
     /// configured, this call will fail.
     ///
     /// Note that this call MUST be made through the SteamNetworkingSocketsGameServer() interface
-    HSteamListenSocket CreateHostedDedicatedServerListenSocket( int nVirtualPort );
+    HSteamListenSocket CreateHostedDedicatedServerListenSocket( int nVirtualPort ) override;
 
     /// Create a listen socket on the specified virtual port.  The physical UDP port to use
     /// will be determined by the SDR_LISTEN_PORT environment variable.  If a UDP port is not
@@ -894,7 +894,7 @@ public:
     /// If you need to set any initial config options, pass them here.  See
     /// SteamNetworkingConfigValue_t for more about why this is preferable to
     /// setting the options "immediately" after creation.
-    HSteamListenSocket CreateHostedDedicatedServerListenSocket( int nVirtualPort, int nOptions, const SteamNetworkingConfigValue_t *pOptions );
+    HSteamListenSocket CreateHostedDedicatedServerListenSocket( int nVirtualPort, int nOptions, const SteamNetworkingConfigValue_t *pOptions ) override;
 
 
     //#endif // #ifndef STEAMNETWORKINGSOCKETS_OPENSOURCE
@@ -902,21 +902,21 @@ public:
     //
     // Gets some debug text from the connection
     //
-    bool GetConnectionDebugText( HSteamNetConnection hConn, char *pOut, int nOutCCH );
+    bool GetConnectionDebugText( HSteamNetConnection hConn, char *pOut, int nOutCCH ) override;
 
 
     //
     // Set and get configuration values, see ESteamNetworkingConfigurationValue for individual descriptions.
     //
     // Returns the value or -1 is eConfigValue is invalid
-    int32 GetConfigurationValue( ESteamNetworkingConfigurationValue eConfigValue );
+    int32 GetConfigurationValue( ESteamNetworkingConfigurationValue eConfigValue ) override;
 
     // Returns true if successfully set
-    bool SetConfigurationValue( ESteamNetworkingConfigurationValue eConfigValue, int32 nValue );
+    bool SetConfigurationValue( ESteamNetworkingConfigurationValue eConfigValue, int32 nValue ) override;
 
 
     // Return the name of an int configuration value, or NULL if config value isn't known
-    const char *GetConfigurationValueName( ESteamNetworkingConfigurationValue eConfigValue );
+    const char *GetConfigurationValueName( ESteamNetworkingConfigurationValue eConfigValue ) override;
 
 
     //
@@ -924,23 +924,23 @@ public:
     //
     // Get the configuration string, returns length of string needed if pDest is nullpr or destSize is 0
     // returns -1 if the eConfigValue is invalid
-    int32 GetConfigurationString( ESteamNetworkingConfigurationString eConfigString, char *pDest, int32 destSize );
+    int32 GetConfigurationString( ESteamNetworkingConfigurationString eConfigString, char *pDest, int32 destSize ) override;
 
-    bool SetConfigurationString( ESteamNetworkingConfigurationString eConfigString, const char *pString );
+    bool SetConfigurationString( ESteamNetworkingConfigurationString eConfigString, const char *pString ) override;
 
 
     // Return the name of a string configuration value, or NULL if config value isn't known
-    const char *GetConfigurationStringName( ESteamNetworkingConfigurationString eConfigString );
+    const char *GetConfigurationStringName( ESteamNetworkingConfigurationString eConfigString ) override;
 
 
     //
     // Set and get configuration values, see ESteamNetworkingConnectionConfigurationValue for individual descriptions.
     //
     // Returns the value or -1 is eConfigValue is invalid
-    int32 GetConnectionConfigurationValue( HSteamNetConnection hConn, ESteamNetworkingConnectionConfigurationValue eConfigValue );
+    int32 GetConnectionConfigurationValue( HSteamNetConnection hConn, ESteamNetworkingConnectionConfigurationValue eConfigValue ) override;
 
     // Returns true if successfully set
-    bool SetConnectionConfigurationValue( HSteamNetConnection hConn, ESteamNetworkingConnectionConfigurationValue eConfigValue, int32 nValue );
+    bool SetConnectionConfigurationValue( HSteamNetConnection hConn, ESteamNetworkingConnectionConfigurationValue eConfigValue, int32 nValue ) override;
 
     /// Generate an authentication blob that can be used to securely login with
     /// your backend, using SteamDatagram_ParseHostedServerLogin.  (See
@@ -972,7 +972,7 @@ public:
     ///
     /// NOTE: The routing blob returned here is not encrypted.  Send it to your backend
     ///       and don't share it directly with clients.
-    EResult GetGameCoordinatorServerLogin( SteamDatagramGameCoordinatorServerLogin *pLoginInfo, int *pcbSignedBlob, void *pBlob );
+    EResult GetGameCoordinatorServerLogin( SteamDatagramGameCoordinatorServerLogin *pLoginInfo, int *pcbSignedBlob, void *pBlob ) override;
 
     //
     // Relayed connections using custom signaling protocol
@@ -1014,10 +1014,10 @@ public:
     /// If you need to set any initial config options, pass them here.  See
     /// SteamNetworkingConfigValue_t for more about why this is preferable to
     /// setting the options "immediately" after creation.
-    HSteamNetConnection ConnectP2PCustomSignaling( ISteamNetworkingConnectionCustomSignaling *pSignaling, const SteamNetworkingIdentity *pPeerIdentity, int nOptions, const SteamNetworkingConfigValue_t *pOptions );
+    HSteamNetConnection ConnectP2PCustomSignaling( ISteamNetworkingConnectionCustomSignaling *pSignaling, const SteamNetworkingIdentity *pPeerIdentity, int nOptions, const SteamNetworkingConfigValue_t *pOptions ) override;
 
     //HSteamNetConnection ConnectP2PCustomSignaling( ISteamNetworkingConnectionCustomSignaling *pSignaling, const SteamNetworkingIdentity *pPeerIdentity, int nRemoteVirtualPort, int nOptions, const SteamNetworkingConfigValue_t *pOptions )
-    HSteamNetConnection ConnectP2PCustomSignaling( ISteamNetworkingConnectionSignaling *pSignaling, const SteamNetworkingIdentity *pPeerIdentity, int nRemoteVirtualPort, int nOptions, const SteamNetworkingConfigValue_t *pOptions );
+    HSteamNetConnection ConnectP2PCustomSignaling( ISteamNetworkingConnectionSignaling *pSignaling, const SteamNetworkingIdentity *pPeerIdentity, int nRemoteVirtualPort, int nOptions, const SteamNetworkingConfigValue_t *pOptions ) override;
 
     /// Called when custom signaling has received a message.  When your
     /// signaling channel receives a message, it should save off whatever
@@ -1048,9 +1048,9 @@ public:
     ///
     /// If you expect to be using relayed connections, then you probably want
     /// to call ISteamNetworkingUtils::InitRelayNetworkAccess() when your app initializes
-    bool ReceivedP2PCustomSignal( const void *pMsg, int cbMsg, ISteamNetworkingCustomSignalingRecvContext *pContext );
+    bool ReceivedP2PCustomSignal( const void *pMsg, int cbMsg, ISteamNetworkingCustomSignalingRecvContext *pContext ) override;
 
-    bool ReceivedP2PCustomSignal( const void *pMsg, int cbMsg, ISteamNetworkingSignalingRecvContext *pContext );
+    bool ReceivedP2PCustomSignal( const void *pMsg, int cbMsg, ISteamNetworkingSignalingRecvContext *pContext ) override;
 
     //
     // Certificate provision by the application.  On Steam, we normally handle all this automatically
@@ -1063,11 +1063,11 @@ public:
     /// size.  (256 bytes is a very conservative estimate.)
     ///
     /// Pass this blob to your game coordinator and call SteamDatagram_CreateCert.
-    bool GetCertificateRequest( int *pcbBlob, void *pBlob, SteamNetworkingErrMsg &errMsg );
+    bool GetCertificateRequest( int *pcbBlob, void *pBlob, SteamNetworkingErrMsg &errMsg ) override;
 
     /// Set the certificate.  The certificate blob should be the output of
     /// SteamDatagram_CreateCert.
-    bool SetCertificate( const void *pCertificate, int cbCertificate, SteamNetworkingErrMsg &errMsg );
+    bool SetCertificate( const void *pCertificate, int cbCertificate, SteamNetworkingErrMsg &errMsg ) override;
 
     /// Reset the identity associated with this instance.
     /// Any open connections are closed.  Any previous certificates, etc are discarded.
@@ -1077,7 +1077,7 @@ public:
     /// NOTE: This function is not actually supported on Steam!  It is included
     ///       for use on other platforms where the active user can sign out and
     ///       a new user can sign in.
-    void ResetIdentity( const SteamNetworkingIdentity *pIdentity );
+    void ResetIdentity( const SteamNetworkingIdentity *pIdentity ) override;
 
     //
     // "FakeIP" system.
@@ -1139,12 +1139,12 @@ public:
     /// 
     /// To communicate using an ad-hoc sendto/recv from (UDP-style) API,
     /// use CreateFakeUDPPort.
-    bool BeginAsyncRequestFakeIP( int nNumPorts );
+    bool BeginAsyncRequestFakeIP( int nNumPorts ) override;
 
     /// Return info about the FakeIP and port(s) that we have been assigned,
     /// if any.  idxFirstPort is currently reserved and must be zero.
     /// Make sure and check SteamNetworkingFakeIPResult_t::m_eResult
-    void GetFakeIP( int idxFirstPort, SteamNetworkingFakeIPResult_t *pInfo );
+    void GetFakeIP( int idxFirstPort, SteamNetworkingFakeIPResult_t *pInfo ) override;
 
     /// Create a listen socket that will listen for P2P connections sent
     /// to our FakeIP.  A peer can initiate connections to this listen
@@ -1155,7 +1155,7 @@ public:
     /// first port in the reservation.  You must call this only after calling
     /// BeginAsyncRequestFakeIP.  However, you do not need to wait for the
     /// request to complete before creating the listen socket.
-    HSteamListenSocket CreateListenSocketP2PFakeIP( int idxFakePort, int nOptions, const SteamNetworkingConfigValue_t *pOptions );
+    HSteamListenSocket CreateListenSocketP2PFakeIP( int idxFakePort, int nOptions, const SteamNetworkingConfigValue_t *pOptions ) override;
 
     /// If the connection was initiated using the "FakeIP" system, then we
     /// we can get an IP address for the remote host.  If the remote host had
@@ -1172,7 +1172,7 @@ public:
     /// On failure, returns:
     /// - k_EResultInvalidParam: invalid connection handle
     /// - k_EResultIPNotFound: This connection wasn't made using FakeIP system
-    EResult GetRemoteFakeIPForConnection( HSteamNetConnection hConn, SteamNetworkingIPAddr *pOutAddr );
+    EResult GetRemoteFakeIPForConnection( HSteamNetConnection hConn, SteamNetworkingIPAddr *pOutAddr ) override;
 
     /// Get an interface that can be used like a UDP port to send/receive
     /// datagrams to a FakeIP address.  This is intended to make it easy
@@ -1191,16 +1191,16 @@ public:
     /// pass -1.  In this case, a distinct object will be returned for each call.
     /// When the peer receives packets sent from this interface, the peer will
     /// assign a FakeIP from its own locally-controlled namespace.
-    ISteamNetworkingFakeUDPPort *CreateFakeUDPPort( int idxFakeServerPort );
+    ISteamNetworkingFakeUDPPort *CreateFakeUDPPort( int idxFakeServerPort ) override;
 
     // TEMP KLUDGE Call to invoke all queued callbacks.
     // Eventually this function will go away, and callwacks will be ordinary Steamworks callbacks.
     // You should call this at the same time you call SteamAPI_RunCallbacks and SteamGameServer_RunCallbacks
     // to minimize potential changes in timing when that change happens.
-    void RunCallbacks( ISteamNetworkingSocketsCallbacks *pCallbacks );
+    void RunCallbacks( ISteamNetworkingSocketsCallbacks *pCallbacks ) override;
 
 
-    void RunCallbacks();
+    void RunCallbacks() override;
 
 };
 

@@ -28,15 +28,15 @@ public ISteamVideo
 public:
 
 	// Get a URL suitable for streaming the given Video app ID's video
-	void GetVideoURL( AppId_t unVideoAppID );
+	void GetVideoURL( AppId_t unVideoAppID ) override;
 
 	// returns true if user is uploading a live broadcast
-	bool IsBroadcasting( int *pnNumViewers );
+	bool IsBroadcasting( int *pnNumViewers ) override;
 
 	// Get the OPF Details for 360 Video Playback
 	STEAM_CALL_BACK( GetOPFSettingsResult_t )
-	void GetOPFSettings( AppId_t unVideoAppID );
-	bool GetOPFStringForApp( AppId_t unVideoAppID, char *pchBuffer, int32 *pnBufferSize );
+	void GetOPFSettings( AppId_t unVideoAppID ) override;
+	bool GetOPFStringForApp( AppId_t unVideoAppID, char *pchBuffer, int32 *pnBufferSize ) override;
 };
 
 #endif // __INCLUDED_STEAM_VIDEO_H__

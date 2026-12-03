@@ -32,19 +32,19 @@ public ISteamMusic
 public:
     Steam_Music(class SteamCallBacks *callbacks);
 
-	bool BIsEnabled();
-	bool BIsPlaying();
+	bool BIsEnabled() override;
+	bool BIsPlaying() override;
 	
-	AudioPlayback_Status GetPlaybackStatus(); 
+	AudioPlayback_Status GetPlaybackStatus() override;
 
-	void Play();
-	void Pause();
-	void PlayPrevious();
-	void PlayNext();
+	void Play() override;
+	void Pause() override;
+	void PlayPrevious() override;
+	void PlayNext() override;
 
 	// volume is between 0.0 and 1.0
-	void SetVolume( float flVolume );
-	float GetVolume();
+	void SetVolume( float flVolume ) override;
+	float GetVolume() override;
 };
 
 #endif // __INCLUDED_STEAM_MUSIC_H__

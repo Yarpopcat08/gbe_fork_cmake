@@ -40,7 +40,7 @@ struct DLC {
     uint32_t AppId{};
     std::vector<uint32_t> Licenses{};
 
-    std::vector<uint8_t> Serialize() const;
+    [[nodiscard]] std::vector<uint8_t> Serialize() const;
 };
 
 struct AppTicketGC {
@@ -49,7 +49,7 @@ struct AppTicketGC {
     uint32_t ticketGenDate{}; //epoch
 
 public:
-    std::vector<uint8_t> Serialize() const;
+    [[nodiscard]] std::vector<uint8_t> Serialize() const;
 };
 
 struct AppTicketSession {
@@ -63,7 +63,7 @@ private:
     uint32_t two = 2;
 
 public:
-    std::vector<uint8_t> Serialize() const;
+    [[nodiscard]] std::vector<uint8_t> Serialize() const;
 };
 
 struct AppTicket {
@@ -78,7 +78,7 @@ struct AppTicket {
     std::vector<uint32_t> Licenses{};
     std::vector<DLC> DLCs{};
 
-    std::vector<uint8_t> Serialize() const;
+    [[nodiscard]] std::vector<uint8_t> Serialize() const;
 };
 
 struct Auth_Data {
@@ -92,7 +92,7 @@ struct Auth_Data {
     uint64_t number{};
     std::chrono::high_resolution_clock::time_point created{};
 
-    std::vector<uint8_t> Serialize() const;
+    [[nodiscard]] std::vector<uint8_t> Serialize() const;
 };
 
 

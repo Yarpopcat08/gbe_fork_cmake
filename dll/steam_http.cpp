@@ -255,7 +255,7 @@ bool Steam_HTTP::SetHTTPRequestGetOrPostParameter( HTTPRequestHandle hRequest, c
         request->request_method != EHTTPMethod::k_EHTTPMethodPOST) {
         return false;
     }
-    if (request->post_raw.size()) return false;
+    if (!request->post_raw.empty()) return false;
 
     request->get_or_post_params[pchParamName] = pchParamValue;
     return true;
@@ -424,7 +424,7 @@ void Steam_HTTP::online_http_request(Steam_Http_Request *request, SteamAPICall_t
 
     // post data, or get params
     std::string post_data{};
-    if (request->get_or_post_params.size()) {
+    if (!request->get_or_post_params.empty()) {
         for (const auto &pdata : request->get_or_post_params) {
             char *form_encoded_key = curl_easy_escape(chttp, pdata.first.c_str(), (int)pdata.first.size());
             char *form_encoded_val = curl_easy_escape(chttp, pdata.second.c_str(), (int)pdata.second.size());
@@ -434,7 +434,7 @@ void Steam_HTTP::online_http_request(Steam_Http_Request *request, SteamAPICall_t
             if (form_encoded_key) curl_free(form_encoded_key);
             if (form_encoded_val) curl_free(form_encoded_val);
         }
-        if (post_data.size()) post_data = post_data.substr(0, post_data.size() - 1); // remove the last "&"
+        if (!post_data.empty()) post_data = post_data.substr(0, post_data.size() - 1); // remove the last "&"
         if (request->request_method == EHTTPMethod::k_EHTTPMethodGET) {
             request->url += "?" + post_data;
             PRINT_DEBUG("GET URL with params (url-encoded): '%s'", request->url.c_str());
@@ -442,7 +442,7 @@ void Steam_HTTP::online_http_request(Steam_Http_Request *request, SteamAPICall_t
             PRINT_DEBUG("POST form data (url-encoded): '%s'", post_data.c_str());
             curl_easy_setopt(chttp, CURLOPT_POSTFIELDS, post_data.c_str());
         }
-    } else if (request->post_raw.size()) {
+    } else if (!request->post_raw.empty()) {
         PRINT_DEBUG("POST form data (raw): '%s'", request->post_raw.c_str());
         curl_easy_setopt(chttp, CURLOPT_POSTFIELDS, request->post_raw.c_str());
     }
@@ -780,7 +780,7 @@ bool Steam_HTTP::SetHTTPRequestRawPostBody( HTTPRequestHandle hRequest, const ch
         request->request_method != EHTTPMethod::k_EHTTPMethodPATCH) {
         return false;
     }
-    if (request->get_or_post_params.size()) return false;
+    if (!request->get_or_post_params.empty()) return false;
 
     request->post_raw = std::string((char *)pubBody, unBodyLen);
     return true;

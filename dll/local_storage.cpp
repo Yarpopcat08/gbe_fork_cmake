@@ -658,12 +658,12 @@ std::vector<std::string> Local_Storage::get_folders_path(std::string path)
 
 void Local_Storage::set_saves_folder_name(std::string_view str)
 {
-    Local_Storage::saves_folder_name = str;
+    saves_folder_name = str;
 }
 
 const std::string& Local_Storage::get_saves_folder_name()
 {
-    return Local_Storage::saves_folder_name;
+    return saves_folder_name;
 }
 
 int Local_Storage::store_data(std::string folder, std::string file, char *data, unsigned int length)

@@ -124,12 +124,12 @@ static void merge_ini(const CSimpleIniA &new_ini, bool overwrite = false) {
 
 Overlay_Appearance::NotificationPosition Overlay_Appearance::translate_notification_position(const std::string &str)
 {
-    if (str == "top_left") return NotificationPosition::top_left;
-    else if (str == "top_center") return NotificationPosition::top_center;
-    else if (str == "top_right") return NotificationPosition::top_right;
-    else if (str == "bot_left") return NotificationPosition::bot_left;
-    else if (str == "bot_center") return NotificationPosition::bot_center;
-    else if (str == "bot_right") return NotificationPosition::bot_right;
+    if (str == "top_left") return top_left;
+    else if (str == "top_center") return top_center;
+    else if (str == "top_right") return top_right;
+    else if (str == "bot_left") return bot_left;
+    else if (str == "bot_center") return bot_center;
+    else if (str == "bot_right") return bot_right;
 
     PRINT_DEBUG("Invalid position '%s'", str.c_str());
     return default_pos;
@@ -1546,9 +1546,9 @@ static bool parse_branches_file(
         new_banch.build_id = branch_data.value("build_id", new_banch.build_id);
         new_banch.time_updated_epoch = branch_data.value("time_updated", new_banch.time_updated_epoch);
         
-        new_banch.flags = EBetaBranchFlags::k_EBetaBranch_Available;
+        new_banch.flags = k_EBetaBranch_Available;
         if (new_banch.branch_protected) {
-            new_banch.flags = static_cast<EBetaBranchFlags>(new_banch.flags | EBetaBranchFlags::k_EBetaBranch_Private);
+            new_banch.flags = static_cast<EBetaBranchFlags>(new_banch.flags | k_EBetaBranch_Private);
         }
         if (public_branch_idx < 0 && common_helpers::str_cmp_insensitive("public", new_banch.name)) {
             public_branch_idx = static_cast<long>(result.size() - 1);
@@ -1561,14 +1561,14 @@ static bool parse_branches_file(
 
         PRINT_DEBUG("added branch '%s'", new_banch.name.c_str());
         PRINT_DEBUG("    description '%s'", new_banch.description.c_str());
-        PRINT_DEBUG("    branch_protected %i", (int)new_banch.branch_protected);
+        PRINT_DEBUG("    branch_protected %i", new_banch.branch_protected);
         PRINT_DEBUG("    build_id %u", new_banch.build_id);
         PRINT_DEBUG("    time_updated_epoch %u", new_banch.time_updated_epoch);
     }
 
     if (public_branch_idx < 0) {
         PRINT_DEBUG("[?] 'public' branch not found, adding it");
-        auto &public_branch = result.emplace_back(Branch_Info{});
+        result.emplace_back(Branch_Info{});
         public_branch_idx = static_cast<long>(result.size() - 1);
     }
 
@@ -1580,13 +1580,13 @@ static bool parse_branches_file(
     {
         auto& public_branch = result[public_branch_idx];
         public_branch.name = "public";
-        public_branch.flags = static_cast<EBetaBranchFlags>(public_branch.flags | EBetaBranchFlags::k_EBetaBranch_Default | EBetaBranchFlags::k_EBetaBranch_Available);
+        public_branch.flags = static_cast<EBetaBranchFlags>(public_branch.flags | k_EBetaBranch_Default | k_EBetaBranch_Available);
     }
 
     {
         auto& user_branch = result[user_branch_idx];
         user_branch.active = true;
-        user_branch.flags = static_cast<EBetaBranchFlags>(user_branch.flags | EBetaBranchFlags::k_EBetaBranch_Available | EBetaBranchFlags::k_EBetaBranch_Installed | EBetaBranchFlags::k_EBetaBranch_Selected);
+        user_branch.flags = static_cast<EBetaBranchFlags>(user_branch.flags | k_EBetaBranch_Available | k_EBetaBranch_Installed | k_EBetaBranch_Selected);
     }
 
     settings_client->branches = result;

@@ -850,7 +850,7 @@ HAuthTicket Auth_Manager::getTicket( void *pTicket, int cbMaxTicket, uint32 *pcb
 
     GetAuthSessionTicketResponse_t data{};
     data.m_hAuthTicket = (HAuthTicket)ticket_data.number;
-    data.m_eResult = EResult::k_EResultOK;
+    data.m_eResult = k_EResultOK;
     
     callbacks->addCBResult(data.k_iCallback, &data, sizeof(data), STEAM_TICKET_PROCESS_TIME);
     outbound.push_back(ticket_data);
@@ -871,7 +871,7 @@ HAuthTicket Auth_Manager::getWebApiTicket( const char* pchIdentity )
 
     data.m_cubTicket = (int)cbTicket;
     data.m_hAuthTicket = (HAuthTicket)ticket_data.number;
-    data.m_eResult = EResult::k_EResultOK;
+    data.m_eResult = k_EResultOK;
     callbacks->addCBResult(data.k_iCallback, &data, sizeof(data), STEAM_TICKET_PROCESS_TIME);
     outbound.push_back(ticket_data);
 
@@ -1053,7 +1053,7 @@ bool Auth_Manager::endAuth(CSteamID id)
 
 
 
-void Auth_Manager::Callback(Common_Message *msg)
+void Auth_Manager::Callback(const Common_Message *msg)
 {
     if (msg->has_low_level()) {
         if (msg->low_level().type() == Low_Level::CONNECT) {

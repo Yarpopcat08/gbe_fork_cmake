@@ -121,213 +121,213 @@ public:
     ~Steam_Controller();
 
     // Init and Shutdown must be called when starting/ending use of this interface
-    bool Init(bool bExplicitlyCallRunFrame);
+    bool Init(bool bExplicitlyCallRunFrame) override;
 
-    bool Init( const char *pchAbsolutePathToControllerConfigVDF );
+    bool Init( const char *pchAbsolutePathToControllerConfigVDF ) override;
 
-    bool Init();
+    bool Init() override;
 
-    bool Shutdown();
+    bool Shutdown() override;
 
-    void SetOverrideMode( const char *pchMode );
+    void SetOverrideMode( const char *pchMode ) override;
 
     // Set the absolute path to the Input Action Manifest file containing the in-game actions
     // and file paths to the official configurations. Used in games that bundle Steam Input
     // configurations inside of the game depot instead of using the Steam Workshop
-    bool SetInputActionManifestFilePath( const char *pchInputActionManifestAbsolutePath );
+    bool SetInputActionManifestFilePath( const char *pchInputActionManifestAbsolutePath ) override;
 
-    bool BWaitForData( bool bWaitForever, uint32 unTimeout );
+    bool BWaitForData( bool bWaitForever, uint32 unTimeout ) override;
 
     // Returns true if new data has been received since the last time action data was accessed
     // via GetDigitalActionData or GetAnalogActionData. The game will still need to call
     // SteamInput()->RunFrame() or SteamAPI_RunCallbacks() before this to update the data stream
-    bool BNewDataAvailable();
+    bool BNewDataAvailable() override;
 
     // Enable SteamInputDeviceConnected_t and SteamInputDeviceDisconnected_t callbacks.
     // Each controller that is already connected will generate a device connected
     // callback when you enable them
-    void EnableDeviceCallbacks();
+    void EnableDeviceCallbacks() override;
 
     // Enable SteamInputActionEvent_t callbacks. Directly calls your callback function
     // for lower latency than standard Steam callbacks. Supports one callback at a time.
     // Note: this is called within either SteamInput()->RunFrame or by SteamAPI_RunCallbacks
-    void EnableActionEventCallbacks( SteamInputActionEventCallbackPointer pCallback );
+    void EnableActionEventCallbacks( SteamInputActionEventCallbackPointer pCallback ) override;
 
     // Synchronize API state with the latest Steam Controller inputs available. This
     // is performed automatically by SteamAPI_RunCallbacks, but for the absolute lowest
     // possible latency, you call this directly before reading controller state.
-    void RunFrame(bool bReservedValue);
+    void RunFrame(bool bReservedValue) override;
 
-    void RunFrame();
+    void RunFrame() override;
 
-    bool GetControllerState( uint32 unControllerIndex, SteamControllerState001_t *pState );
+    bool GetControllerState( uint32 unControllerIndex, SteamControllerState001_t *pState ) override;
 
     // Enumerate currently connected controllers
     // handlesOut should point to a STEAM_CONTROLLER_MAX_COUNT sized array of ControllerHandle_t handles
     // Returns the number of handles written to handlesOut
-    int GetConnectedControllers( ControllerHandle_t *handlesOut );
+    int GetConnectedControllers( ControllerHandle_t *handlesOut ) override;
 
 
     // Invokes the Steam overlay and brings up the binding screen
     // Returns false is overlay is disabled / unavailable, or the user is not in Big Picture mode
-    bool ShowBindingPanel( ControllerHandle_t controllerHandle );
+    bool ShowBindingPanel( ControllerHandle_t controllerHandle ) override;
 
 
     // ACTION SETS
     // Lookup the handle for an Action Set. Best to do this once on startup, and store the handles for all future API calls.
-    ControllerActionSetHandle_t GetActionSetHandle( const char *pszActionSetName );
+    ControllerActionSetHandle_t GetActionSetHandle( const char *pszActionSetName ) override;
 
 
     // Reconfigure the controller to use the specified action set (ie 'Menu', 'Walk' or 'Drive')
     // This is cheap, and can be safely called repeatedly. It's often easier to repeatedly call it in
     // your state loops, instead of trying to place it in all of your state transitions.
-    void ActivateActionSet( ControllerHandle_t controllerHandle, ControllerActionSetHandle_t actionSetHandle );
+    void ActivateActionSet( ControllerHandle_t controllerHandle, ControllerActionSetHandle_t actionSetHandle ) override;
 
-    ControllerActionSetHandle_t GetCurrentActionSet( ControllerHandle_t controllerHandle );
+    ControllerActionSetHandle_t GetCurrentActionSet( ControllerHandle_t controllerHandle ) override;
 
 
-    void ActivateActionSetLayer( ControllerHandle_t controllerHandle, ControllerActionSetHandle_t actionSetLayerHandle );
+    void ActivateActionSetLayer( ControllerHandle_t controllerHandle, ControllerActionSetHandle_t actionSetLayerHandle ) override;
 
-    void DeactivateActionSetLayer( ControllerHandle_t controllerHandle, ControllerActionSetHandle_t actionSetLayerHandle );
+    void DeactivateActionSetLayer( ControllerHandle_t controllerHandle, ControllerActionSetHandle_t actionSetLayerHandle ) override;
 
-    void DeactivateAllActionSetLayers( ControllerHandle_t controllerHandle );
+    void DeactivateAllActionSetLayers( ControllerHandle_t controllerHandle ) override;
 
-    int GetActiveActionSetLayers( ControllerHandle_t controllerHandle, ControllerActionSetHandle_t *handlesOut );
+    int GetActiveActionSetLayers( ControllerHandle_t controllerHandle, ControllerActionSetHandle_t *handlesOut ) override;
 
 
 
     // ACTIONS
     // Lookup the handle for a digital action. Best to do this once on startup, and store the handles for all future API calls.
-    ControllerDigitalActionHandle_t GetDigitalActionHandle( const char *pszActionName );
+    ControllerDigitalActionHandle_t GetDigitalActionHandle( const char *pszActionName ) override;
 
 
     // Returns the current state of the supplied digital game action
-    ControllerDigitalActionData_t GetDigitalActionData( ControllerHandle_t controllerHandle, ControllerDigitalActionHandle_t digitalActionHandle );
+    ControllerDigitalActionData_t GetDigitalActionData( ControllerHandle_t controllerHandle, ControllerDigitalActionHandle_t digitalActionHandle ) override;
 
 
     // Get the origin(s) for a digital action within an action set. Returns the number of origins supplied in originsOut. Use this to display the appropriate on-screen prompt for the action.
     // originsOut should point to a STEAM_CONTROLLER_MAX_ORIGINS sized array of EControllerActionOrigin handles
-    int GetDigitalActionOrigins( ControllerHandle_t controllerHandle, ControllerActionSetHandle_t actionSetHandle, ControllerDigitalActionHandle_t digitalActionHandle, EControllerActionOrigin *originsOut );
+    int GetDigitalActionOrigins( ControllerHandle_t controllerHandle, ControllerActionSetHandle_t actionSetHandle, ControllerDigitalActionHandle_t digitalActionHandle, EControllerActionOrigin *originsOut ) override;
 
-    int GetDigitalActionOrigins( InputHandle_t inputHandle, InputActionSetHandle_t actionSetHandle, InputDigitalActionHandle_t digitalActionHandle, EInputActionOrigin *originsOut );
+    int GetDigitalActionOrigins( InputHandle_t inputHandle, InputActionSetHandle_t actionSetHandle, InputDigitalActionHandle_t digitalActionHandle, EInputActionOrigin *originsOut ) override;
 
     // Returns a localized string (from Steam's language setting) for the user-facing action name corresponding to the specified handle
-    const char *GetStringForDigitalActionName( InputDigitalActionHandle_t eActionHandle );
+    const char *GetStringForDigitalActionName( InputDigitalActionHandle_t eActionHandle ) override;
 
     // Lookup the handle for an analog action. Best to do this once on startup, and store the handles for all future API calls.
-    ControllerAnalogActionHandle_t GetAnalogActionHandle( const char *pszActionName );
+    ControllerAnalogActionHandle_t GetAnalogActionHandle( const char *pszActionName ) override;
 
 
     // Returns the current state of these supplied analog game action
-    ControllerAnalogActionData_t GetAnalogActionData( ControllerHandle_t controllerHandle, ControllerAnalogActionHandle_t analogActionHandle );
+    ControllerAnalogActionData_t GetAnalogActionData( ControllerHandle_t controllerHandle, ControllerAnalogActionHandle_t analogActionHandle ) override;
 
 
     // Get the origin(s) for an analog action within an action set. Returns the number of origins supplied in originsOut. Use this to display the appropriate on-screen prompt for the action.
     // originsOut should point to a STEAM_CONTROLLER_MAX_ORIGINS sized array of EControllerActionOrigin handles
-    int GetAnalogActionOrigins( ControllerHandle_t controllerHandle, ControllerActionSetHandle_t actionSetHandle, ControllerAnalogActionHandle_t analogActionHandle, EControllerActionOrigin *originsOut );
+    int GetAnalogActionOrigins( ControllerHandle_t controllerHandle, ControllerActionSetHandle_t actionSetHandle, ControllerAnalogActionHandle_t analogActionHandle, EControllerActionOrigin *originsOut ) override;
 
-    int GetAnalogActionOrigins( InputHandle_t inputHandle, InputActionSetHandle_t actionSetHandle, InputAnalogActionHandle_t analogActionHandle, EInputActionOrigin *originsOut );
-
-
-    void StopAnalogActionMomentum( ControllerHandle_t controllerHandle, ControllerAnalogActionHandle_t eAction );
+    int GetAnalogActionOrigins( InputHandle_t inputHandle, InputActionSetHandle_t actionSetHandle, InputAnalogActionHandle_t analogActionHandle, EInputActionOrigin *originsOut ) override;
 
 
-    // Trigger a haptic pulse on a controller
-    void TriggerHapticPulse( ControllerHandle_t controllerHandle, ESteamControllerPad eTargetPad, unsigned short usDurationMicroSec );
+    void StopAnalogActionMomentum( ControllerHandle_t controllerHandle, ControllerAnalogActionHandle_t eAction ) override;
+
 
     // Trigger a haptic pulse on a controller
-    void Legacy_TriggerHapticPulse( InputHandle_t inputHandle, ESteamControllerPad eTargetPad, unsigned short usDurationMicroSec );
+    void TriggerHapticPulse( ControllerHandle_t controllerHandle, ESteamControllerPad eTargetPad, unsigned short usDurationMicroSec ) override;
 
-    void TriggerHapticPulse( uint32 unControllerIndex, ESteamControllerPad eTargetPad, unsigned short usDurationMicroSec );
+    // Trigger a haptic pulse on a controller
+    void Legacy_TriggerHapticPulse( InputHandle_t inputHandle, ESteamControllerPad eTargetPad, unsigned short usDurationMicroSec ) override;
+
+    void TriggerHapticPulse( uint32 unControllerIndex, ESteamControllerPad eTargetPad, unsigned short usDurationMicroSec ) override;
 
     // Trigger a pulse with a duty cycle of usDurationMicroSec / usOffMicroSec, unRepeat times.
     // nFlags is currently unused and reserved for future use.
-    void TriggerRepeatedHapticPulse( ControllerHandle_t controllerHandle, ESteamControllerPad eTargetPad, unsigned short usDurationMicroSec, unsigned short usOffMicroSec, unsigned short unRepeat, unsigned int nFlags );
+    void TriggerRepeatedHapticPulse( ControllerHandle_t controllerHandle, ESteamControllerPad eTargetPad, unsigned short usDurationMicroSec, unsigned short usOffMicroSec, unsigned short unRepeat, unsigned int nFlags ) override;
 
-    void Legacy_TriggerRepeatedHapticPulse( InputHandle_t inputHandle, ESteamControllerPad eTargetPad, unsigned short usDurationMicroSec, unsigned short usOffMicroSec, unsigned short unRepeat, unsigned int nFlags );
+    void Legacy_TriggerRepeatedHapticPulse( InputHandle_t inputHandle, ESteamControllerPad eTargetPad, unsigned short usDurationMicroSec, unsigned short usOffMicroSec, unsigned short unRepeat, unsigned int nFlags ) override;
 
 
     // Send a haptic pulse, works on Steam Deck and Steam Controller devices
-    void TriggerSimpleHapticEvent( InputHandle_t inputHandle, EControllerHapticLocation eHapticLocation, uint8 nIntensity, char nGainDB, uint8 nOtherIntensity, char nOtherGainDB );
+    void TriggerSimpleHapticEvent( InputHandle_t inputHandle, EControllerHapticLocation eHapticLocation, uint8 nIntensity, char nGainDB, uint8 nOtherIntensity, char nOtherGainDB ) override;
 
     // Tigger a vibration event on supported controllers.
-    void TriggerVibration( ControllerHandle_t controllerHandle, unsigned short usLeftSpeed, unsigned short usRightSpeed );
+    void TriggerVibration( ControllerHandle_t controllerHandle, unsigned short usLeftSpeed, unsigned short usRightSpeed ) override;
 
     // Trigger a vibration event on supported controllers including Xbox trigger impulse rumble - Steam will translate these commands into haptic pulses for Steam Controllers
-    void TriggerVibrationExtended( InputHandle_t inputHandle, unsigned short usLeftSpeed, unsigned short usRightSpeed, unsigned short usLeftTriggerSpeed, unsigned short usRightTriggerSpeed );
+    void TriggerVibrationExtended( InputHandle_t inputHandle, unsigned short usLeftSpeed, unsigned short usRightSpeed, unsigned short usLeftTriggerSpeed, unsigned short usRightTriggerSpeed ) override;
 
     // Set the controller LED color on supported controllers.
-    void SetLEDColor( ControllerHandle_t controllerHandle, uint8 nColorR, uint8 nColorG, uint8 nColorB, unsigned int nFlags );
+    void SetLEDColor( ControllerHandle_t controllerHandle, uint8 nColorR, uint8 nColorG, uint8 nColorB, unsigned int nFlags ) override;
 
 
     // Returns the associated gamepad index for the specified controller, if emulating a gamepad
-    int GetGamepadIndexForController( ControllerHandle_t ulControllerHandle );
+    int GetGamepadIndexForController( ControllerHandle_t ulControllerHandle ) override;
 
 
     // Returns the associated controller handle for the specified emulated gamepad
-    ControllerHandle_t GetControllerForGamepadIndex( int nIndex );
+    ControllerHandle_t GetControllerForGamepadIndex( int nIndex ) override;
 
 
     // Returns raw motion data from the specified controller
-    ControllerMotionData_t GetMotionData( ControllerHandle_t controllerHandle );
+    ControllerMotionData_t GetMotionData( ControllerHandle_t controllerHandle ) override;
 
 
     // Attempt to display origins of given action in the controller HUD, for the currently active action set
     // Returns false is overlay is disabled / unavailable, or the user is not in Big Picture mode
-    bool ShowDigitalActionOrigins( ControllerHandle_t controllerHandle, ControllerDigitalActionHandle_t digitalActionHandle, float flScale, float flXPosition, float flYPosition );
+    bool ShowDigitalActionOrigins( ControllerHandle_t controllerHandle, ControllerDigitalActionHandle_t digitalActionHandle, float flScale, float flXPosition, float flYPosition ) override;
 
-    bool ShowAnalogActionOrigins( ControllerHandle_t controllerHandle, ControllerAnalogActionHandle_t analogActionHandle, float flScale, float flXPosition, float flYPosition );
+    bool ShowAnalogActionOrigins( ControllerHandle_t controllerHandle, ControllerAnalogActionHandle_t analogActionHandle, float flScale, float flXPosition, float flYPosition ) override;
 
 
     // Returns a localized string (from Steam's language setting) for the specified origin
-    const char *GetStringForActionOrigin( EControllerActionOrigin eOrigin );
+    const char *GetStringForActionOrigin( EControllerActionOrigin eOrigin ) override;
 
-    const char *GetStringForActionOrigin( EInputActionOrigin eOrigin );
+    const char *GetStringForActionOrigin( EInputActionOrigin eOrigin ) override;
 
     // Returns a localized string (from Steam's language setting) for the user-facing action name corresponding to the specified handle
-    const char *GetStringForAnalogActionName( InputAnalogActionHandle_t eActionHandle );
+    const char *GetStringForAnalogActionName( InputAnalogActionHandle_t eActionHandle ) override;
 
     // Get a local path to art for on-screen glyph for a particular origin
-    const char *GetGlyphForActionOrigin( EControllerActionOrigin eOrigin );
+    const char *GetGlyphForActionOrigin( EControllerActionOrigin eOrigin ) override;
 
-    const char *GetGlyphForActionOrigin( EInputActionOrigin eOrigin );
+    const char *GetGlyphForActionOrigin( EInputActionOrigin eOrigin ) override;
 
     // Get a local path to a PNG file for the provided origin's glyph.
-    const char *GetGlyphPNGForActionOrigin( EInputActionOrigin eOrigin, ESteamInputGlyphSize eSize, uint32 unFlags );
+    const char *GetGlyphPNGForActionOrigin( EInputActionOrigin eOrigin, ESteamInputGlyphSize eSize, uint32 unFlags ) override;
 
     // Get a local path to a SVG file for the provided origin's glyph.
-    const char *GetGlyphSVGForActionOrigin( EInputActionOrigin eOrigin, uint32 unFlags );
+    const char *GetGlyphSVGForActionOrigin( EInputActionOrigin eOrigin, uint32 unFlags ) override;
 
     // Get a local path to an older, Big Picture Mode-style PNG file for a particular origin
-    const char *GetGlyphForActionOrigin_Legacy( EInputActionOrigin eOrigin );
+    const char *GetGlyphForActionOrigin_Legacy( EInputActionOrigin eOrigin ) override;
 
     // Returns the input type for a particular handle
-    ESteamInputType GetInputTypeForHandle( ControllerHandle_t controllerHandle );
+    ESteamInputType GetInputTypeForHandle( ControllerHandle_t controllerHandle ) override;
 
-    const char *GetStringForXboxOrigin( EXboxOrigin eOrigin );
+    const char *GetStringForXboxOrigin( EXboxOrigin eOrigin ) override;
 
-    const char *GetGlyphForXboxOrigin( EXboxOrigin eOrigin );
+    const char *GetGlyphForXboxOrigin( EXboxOrigin eOrigin ) override;
 
-    EControllerActionOrigin GetActionOriginFromXboxOrigin_( ControllerHandle_t controllerHandle, EXboxOrigin eOrigin );
+    EControllerActionOrigin GetActionOriginFromXboxOrigin_( ControllerHandle_t controllerHandle, EXboxOrigin eOrigin ) override;
 
-    EInputActionOrigin GetActionOriginFromXboxOrigin( InputHandle_t inputHandle, EXboxOrigin eOrigin );
+    EInputActionOrigin GetActionOriginFromXboxOrigin( InputHandle_t inputHandle, EXboxOrigin eOrigin ) override;
 
-    EControllerActionOrigin TranslateActionOrigin( ESteamInputType eDestinationInputType, EControllerActionOrigin eSourceOrigin );
+    EControllerActionOrigin TranslateActionOrigin( ESteamInputType eDestinationInputType, EControllerActionOrigin eSourceOrigin ) override;
 
-    EInputActionOrigin TranslateActionOrigin( ESteamInputType eDestinationInputType, EInputActionOrigin eSourceOrigin );
+    EInputActionOrigin TranslateActionOrigin( ESteamInputType eDestinationInputType, EInputActionOrigin eSourceOrigin ) override;
 
-    bool GetControllerBindingRevision( ControllerHandle_t controllerHandle, int *pMajor, int *pMinor );
+    bool GetControllerBindingRevision( ControllerHandle_t controllerHandle, int *pMajor, int *pMinor ) override;
 
-    bool GetDeviceBindingRevision( InputHandle_t inputHandle, int *pMajor, int *pMinor );
+    bool GetDeviceBindingRevision( InputHandle_t inputHandle, int *pMajor, int *pMinor ) override;
 
-    uint32 GetRemotePlaySessionID( InputHandle_t inputHandle );
+    uint32 GetRemotePlaySessionID( InputHandle_t inputHandle ) override;
 
     // Get a bitmask of the Steam Input Configuration types opted in for the current session. Returns ESteamInputConfigurationEnableType values.?
     // Note: user can override the settings from the Steamworks Partner site so the returned values may not exactly match your default configuration
-    uint16 GetSessionInputConfigurationSettings();
+    uint16 GetSessionInputConfigurationSettings() override;
 
     // Set the trigger effect for a DualSense controller
-    void SetDualSenseTriggerEffect( InputHandle_t inputHandle, const ScePadTriggerEffectParam *pParam );
+    void SetDualSenseTriggerEffect( InputHandle_t inputHandle, const ScePadTriggerEffectParam *pParam ) override;
 
 };
 

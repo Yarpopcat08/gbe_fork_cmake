@@ -38,19 +38,19 @@ public:
     Steam_TV(class Settings *settings, class Networking *network, class SteamCallResults *callback_results, class SteamCallBacks *callbacks, class RunEveryRunCB *run_every_runcb);
     ~Steam_TV();
 
-    bool IsBroadcasting(int *pnNumViewers);
+    bool IsBroadcasting(int *pnNumViewers) override;
 
-    void AddBroadcastGameData(const char * pchKey, const char * pchValue);
+    void AddBroadcastGameData(const char * pchKey, const char * pchValue) override;
 
-    void RemoveBroadcastGameData(const char * pchKey);
+    void RemoveBroadcastGameData(const char * pchKey) override;
 
-    void AddTimelineMarker(const char * pchTemplateName, bool bPersistent, uint8 nColorR, uint8 nColorG, uint8 nColorB);
+    void AddTimelineMarker(const char * pchTemplateName, bool bPersistent, uint8 nColorR, uint8 nColorG, uint8 nColorB) override;
 
-    void RemoveTimelineMarker();
+    void RemoveTimelineMarker() override;
 
-    uint32 AddRegion(const char * pchElementName, const char * pchTimelineDataSection, const SteamTVRegion_t * pSteamTVRegion, ESteamTVRegionBehavior eSteamTVRegionBehavior);
+    uint32 AddRegion(const char * pchElementName, const char * pchTimelineDataSection, const SteamTVRegion_t * pSteamTVRegion, ESteamTVRegionBehavior eSteamTVRegionBehavior) override;
 
-    void RemoveRegion(uint32 unRegionHandle);
+    void RemoveRegion(uint32 unRegionHandle) override;
 
     void RunCallbacks();
 

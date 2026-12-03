@@ -413,7 +413,7 @@ void Steam_Billing::steam_run_callback()
 
 
 
-void Steam_Billing::network_callback(Common_Message *msg)
+void Steam_Billing::network_callback(const Common_Message *msg)
 {
     if (msg->has_low_level()) {
         if (msg->low_level().type() == Low_Level::CONNECT) {

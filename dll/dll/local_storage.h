@@ -74,7 +74,7 @@ private:
 public:
     Local_Storage(const std::string &save_directory);
 
-    const std::string& get_current_save_directory() const;
+    [[nodiscard]] const std::string& get_current_save_directory() const;
     void setAppId(uint32 appid);
     int store_data(std::string folder, std::string file, char *data, unsigned int length);
     int store_data_settings(std::string file, const char *data, unsigned int length);

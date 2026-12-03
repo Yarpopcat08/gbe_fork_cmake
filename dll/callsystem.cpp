@@ -41,7 +41,7 @@ Steam_Call_Result::Steam_Call_Result(SteamAPICall_t a, int icb, void *r, unsigne
 {
     api_call = a;
     result.resize(s);
-    if (s > 0 && r != NULL) {
+    if (s > 0 && r != nullptr) {
         memcpy(&(result[0]), r, s);
     }
     run_in = r_in;
@@ -204,7 +204,7 @@ SteamAPICall_t SteamCallResults::addCallResult(SteamAPICall_t api_call, int iCal
 
 SteamAPICall_t SteamCallResults::reserveCallResult()
 {
-    struct Steam_Call_Result res = Steam_Call_Result(generate_steam_api_call_id(), 0, NULL, 0, 0.0, true);
+    struct Steam_Call_Result res = Steam_Call_Result(generate_steam_api_call_id(), 0, nullptr, 0, 0.0, true);
     res.reserved = true;
     callresults.push_back(res);
     return callresults.back().api_call;

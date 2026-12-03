@@ -25,49 +25,49 @@ public ISteamMusicRemote
 {
 public:
 	// Service Definition
- 	bool RegisterSteamMusicRemote( const char *pchName );
- 	bool DeregisterSteamMusicRemote();
-	bool BIsCurrentMusicRemote();
-	bool BActivationSuccess( bool bValue );
+ 	bool RegisterSteamMusicRemote( const char *pchName ) override;
+ 	bool DeregisterSteamMusicRemote() override;
+	bool BIsCurrentMusicRemote() override;
+	bool BActivationSuccess( bool bValue ) override;
 
-	bool SetDisplayName( const char *pchDisplayName );
-	bool SetPNGIcon_64x64( void *pvBuffer, uint32 cbBufferLength );
+	bool SetDisplayName( const char *pchDisplayName ) override;
+	bool SetPNGIcon_64x64( void *pvBuffer, uint32 cbBufferLength ) override;
 	
 	// Abilities for the user interface
-	bool EnablePlayPrevious(bool bValue);
-	bool EnablePlayNext( bool bValue );
-	bool EnableShuffled( bool bValue );
-	bool EnableLooped( bool bValue );
-	bool EnableQueue( bool bValue );
-	bool EnablePlaylists( bool bValue );
+	bool EnablePlayPrevious(bool bValue) override;
+	bool EnablePlayNext( bool bValue ) override;
+	bool EnableShuffled( bool bValue ) override;
+	bool EnableLooped( bool bValue ) override;
+	bool EnableQueue( bool bValue ) override;
+	bool EnablePlaylists( bool bValue ) override;
 
 	// Status
- 	bool UpdatePlaybackStatus( AudioPlayback_Status nStatus );
-	bool UpdateShuffled( bool bValue );
-	bool UpdateLooped( bool bValue );
-	bool UpdateVolume( float flValue ); // volume is between 0.0 and 1.0
+ 	bool UpdatePlaybackStatus( AudioPlayback_Status nStatus ) override;
+	bool UpdateShuffled( bool bValue ) override;
+	bool UpdateLooped( bool bValue ) override;
+	bool UpdateVolume( float flValue ) override; // volume is between 0.0 and 1.0
 
 	// Current Entry
-	bool CurrentEntryWillChange();
-	bool CurrentEntryIsAvailable( bool bAvailable );
-	bool UpdateCurrentEntryText( const char *pchText );
-	bool UpdateCurrentEntryElapsedSeconds( int nValue );
-	bool UpdateCurrentEntryCoverArt( void *pvBuffer, uint32 cbBufferLength );
-	bool CurrentEntryDidChange();
+	bool CurrentEntryWillChange() override;
+	bool CurrentEntryIsAvailable( bool bAvailable ) override;
+	bool UpdateCurrentEntryText( const char *pchText ) override;
+	bool UpdateCurrentEntryElapsedSeconds( int nValue ) override;
+	bool UpdateCurrentEntryCoverArt( void *pvBuffer, uint32 cbBufferLength ) override;
+	bool CurrentEntryDidChange() override;
 
 	// Queue
-	bool QueueWillChange();
-	bool ResetQueueEntries();
-	bool SetQueueEntry( int nID, int nPosition, const char *pchEntryText );
-	bool SetCurrentQueueEntry( int nID );
-	bool QueueDidChange();
+	bool QueueWillChange() override;
+	bool ResetQueueEntries() override;
+	bool SetQueueEntry( int nID, int nPosition, const char *pchEntryText ) override;
+	bool SetCurrentQueueEntry( int nID ) override;
+	bool QueueDidChange() override;
 
 	// Playlist
-	bool PlaylistWillChange();
-	bool ResetPlaylistEntries();
-	bool SetPlaylistEntry( int nID, int nPosition, const char *pchEntryText );
-	bool SetCurrentPlaylistEntry( int nID );
-	bool PlaylistDidChange();
+	bool PlaylistWillChange() override;
+	bool ResetPlaylistEntries() override;
+	bool SetPlaylistEntry( int nID, int nPosition, const char *pchEntryText ) override;
+	bool SetCurrentPlaylistEntry( int nID ) override;
+	bool PlaylistDidChange() override;
 };
 
 #endif // __INCLUDED_STEAM_MUSICREMOTE_H__

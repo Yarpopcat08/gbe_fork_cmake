@@ -73,7 +73,7 @@ Settings::Settings(CSteamID steam_id, CGameID game_id, const std::string &name, 
     this->steam_id = steam_id;
     this->game_id = game_id;
     this->name = sanitize(name);
-    if (this->name.size() == 0) {
+    if (this->name.empty()) {
         this->name = "  ";
     }
 
@@ -82,7 +82,7 @@ Settings::Settings(CSteamID steam_id, CGameID game_id, const std::string &name, 
     }
 
     auto lang = sanitize(language);
-    std::transform(lang.begin(), lang.end(), lang.begin(), ::tolower);
+    std::transform(lang.begin(), lang.end(), lang.begin(), tolower);
     lang.erase(std::remove(lang.begin(), lang.end(), ' '), lang.end());
     this->language = lang;
     this->overlay_language = lang;

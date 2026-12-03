@@ -143,7 +143,7 @@ void Steam_Networking_Sockets_Serialized::RunCallbacks()
     
 }
 
-void Steam_Networking_Sockets_Serialized::Callback(Common_Message *msg)
+void Steam_Networking_Sockets_Serialized::Callback(const Common_Message *msg)
 {
     if (msg->has_low_level()) {
         if (msg->low_level().type() == Low_Level::CONNECT) {

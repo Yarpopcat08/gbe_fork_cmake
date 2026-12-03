@@ -50,15 +50,15 @@ public:
         m_iCallback = old_callback->m_iCallback;
     }
 
-    void Run( void *pvParam )
+    void Run( void *pvParam ) override
     {
         old_callback->Run( pvParam );
     }
-    void Run( void *pvParam, bool bIOFailure, SteamAPICall_t hSteamAPICall )
+    void Run( void *pvParam, bool bIOFailure, SteamAPICall_t hSteamAPICall ) override
     {
         old_callback->Run( pvParam );
     }
-    int GetCallbackSizeBytes()
+    int GetCallbackSizeBytes() override
     {
         return 0;
     }

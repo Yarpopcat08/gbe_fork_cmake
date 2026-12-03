@@ -53,7 +53,7 @@ struct Steam_Inventory_Requests* Steam_Inventory::get_inventory_result(SteamInve
 {
     auto request = std::find_if(inventory_requests.begin(), inventory_requests.end(), [&resultHandle](struct Steam_Inventory_Requests const& item) { return item.inventory_result == resultHandle; });
     if (inventory_requests.end() == request)
-        return NULL;
+        return nullptr;
 
     return &(*request);
 }
@@ -95,11 +95,7 @@ Steam_Inventory::Steam_Inventory(class Settings *settings, class SteamCallResult
     local_storage(local_storage),
 
     defined_items(nlohmann::json::object()),
-    user_items(nlohmann::json::object()),
-
-    inventory_loaded(false),
-    call_definition_update(false),
-    item_definitions_loaded(false)
+    user_items(nlohmann::json::object())
 {
     this->run_every_runcb->add(&Steam_Inventory::run_every_runcb_cb, this);
 }
@@ -828,7 +824,7 @@ bool Steam_Inventory::GetItemsWithPrices( STEAM_ARRAY_COUNT(unArrayLength) STEAM
 {
     PRINT_DEBUG_TODO();
     std::lock_guard<std::recursive_mutex> lock(global_mutex);
-    return GetItemsWithPrices(pArrayItemDefs, pPrices, NULL, unArrayLength);
+    return GetItemsWithPrices(pArrayItemDefs, pPrices, nullptr, unArrayLength);
 }
 
 bool Steam_Inventory::GetItemPrice( SteamItemDef_t iDefinition, uint64 *pCurrentPrice, uint64 *pBasePrice )
@@ -844,7 +840,7 @@ bool Steam_Inventory::GetItemPrice( SteamItemDef_t iDefinition, uint64 *pPrice )
 {
     PRINT_DEBUG_TODO();
     std::lock_guard<std::recursive_mutex> lock(global_mutex);
-    return GetItemPrice(iDefinition, pPrice, NULL);
+    return GetItemPrice(iDefinition, pPrice, nullptr);
 }
 
 

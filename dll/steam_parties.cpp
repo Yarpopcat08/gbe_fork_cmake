@@ -177,7 +177,7 @@ void Steam_Parties::RunCallbacks()
 
 }
 
-void Steam_Parties::Callback(Common_Message *msg)
+void Steam_Parties::Callback(const Common_Message *msg)
 {
     if (msg->has_low_level()) {
         if (msg->low_level().type() == Low_Level::CONNECT) {

@@ -42,14 +42,14 @@ public:
     // called from Steam_UGC::SendQueryUGCRequest() after a successful query
     void add_ugc_query_result(UGCHandle_t file_handle, PublishedFileId_t fileid, bool handle_of_primary_file);
     bool remove_ugc_query_result(UGCHandle_t file_handle);
-    std::optional<QueryInfo> get_ugc_query_result(UGCHandle_t file_handle) const;
+    [[nodiscard]] std::optional<QueryInfo> get_ugc_query_result(UGCHandle_t file_handle) const;
 
     void add_subbed_mod(PublishedFileId_t id);
     void remove_subbed_mod(PublishedFileId_t id);
-    size_t subbed_mods_count() const;
-    bool has_subbed_mod(PublishedFileId_t id) const;
-    std::set<PublishedFileId_t>::iterator subbed_mods_itr_begin() const;
-    std::set<PublishedFileId_t>::iterator subbed_mods_itr_end() const;
+    [[nodiscard]] size_t subbed_mods_count() const;
+    [[nodiscard]] bool has_subbed_mod(PublishedFileId_t id) const;
+    [[nodiscard]] std::set<PublishedFileId_t>::iterator subbed_mods_itr_begin() const;
+    [[nodiscard]] std::set<PublishedFileId_t>::iterator subbed_mods_itr_end() const;
 
 };
 

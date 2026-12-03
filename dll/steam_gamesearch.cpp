@@ -197,7 +197,7 @@ void Steam_Game_Search::RunCallbacks()
 {
 }
 
-void Steam_Game_Search::Callback(Common_Message *msg)
+void Steam_Game_Search::Callback(const Common_Message *msg)
 {
     if (msg->has_low_level()) {
         if (msg->low_level().type() == Low_Level::CONNECT) {

@@ -49,13 +49,13 @@ struct Steam_Call_Result {
 
     bool operator==(const struct Steam_Call_Result& other) const;
 
-    bool timed_out() const;
+    [[nodiscard]] bool timed_out() const;
 
-    bool call_completed() const;
+    [[nodiscard]] bool call_completed() const;
 
-    bool can_execute() const;
+    [[nodiscard]] bool can_execute() const;
 
-    bool has_cb() const;
+    [[nodiscard]] bool has_cb() const;
 
 };
 
@@ -71,7 +71,7 @@ public:
 
     void addCallBack(SteamAPICall_t api_call, class CCallbackBase *cb);
 
-    bool exists(SteamAPICall_t api_call) const;
+    [[nodiscard]] bool exists(SteamAPICall_t api_call) const;
 
     bool callback_result(SteamAPICall_t api_call, void *copy_to, unsigned int size);
 

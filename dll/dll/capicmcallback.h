@@ -59,19 +59,19 @@ public:
         GSHandleClientKick_ptr = func7;
         GetValue_ptr = func8;
     }
-    ~CAPI_CMCallback() {}
+    ~CAPI_CMCallback() override {}
 
-    void OnLogonSuccess() { OnLogonSuccess_ptr(); }
-    void OnLogonFailure(EResult eResult) { OnLogonFailure_ptr(eResult); }
-    void OnLoggedOff(EResult eResult) { OnLoggedOff_ptr(eResult); }
-    void OnBeginLogonRetry() { OnBeginLogonRetry_ptr(); }
-    void HandleVACChallenge(int nClientGameID, uint8 *pubChallenge, int cubChallenge) {}
-    void GSHandleClientApprove(CSteamID &steamID) { GSHandleClientApprove_ptr(steamID.ConvertToUint64()); }
-    void GSHandleClientDeny(CSteamID &steamID, EDenyReason eDenyReason) { GSHandleClientDeny_ptr(steamID.ConvertToUint64(), eDenyReason); }
-    void GSHandleClientKick(CSteamID &steamID, EDenyReason eDenyReason) { GSHandleClientKick_ptr(steamID.ConvertToUint64(), eDenyReason); }
+    void OnLogonSuccess() override { OnLogonSuccess_ptr(); }
+    void OnLogonFailure(EResult eResult) override { OnLogonFailure_ptr(eResult); }
+    void OnLoggedOff(EResult eResult) override { OnLoggedOff_ptr(eResult); }
+    void OnBeginLogonRetry() override { OnBeginLogonRetry_ptr(); }
+    void HandleVACChallenge(int nClientGameID, uint8 *pubChallenge, int cubChallenge) override {}
+    void GSHandleClientApprove(CSteamID &steamID) override { GSHandleClientApprove_ptr(steamID.ConvertToUint64()); }
+    void GSHandleClientDeny(CSteamID &steamID, EDenyReason eDenyReason) override { GSHandleClientDeny_ptr(steamID.ConvertToUint64(), eDenyReason); }
+    void GSHandleClientKick(CSteamID &steamID, EDenyReason eDenyReason) override { GSHandleClientKick_ptr(steamID.ConvertToUint64(), eDenyReason); }
 
-    int GetValue(const char *var, char *buf, int bufsize) { return GetValue_ptr(var, buf, bufsize); }
-    int GetServerReadableTicket(uint32 unk1, uint32 unk2, void *unk3, uint32 unk4, uint32 *unk5) { return 0; }
+    int GetValue(const char *var, char *buf, int bufsize) override { return GetValue_ptr(var, buf, bufsize); }
+    int GetServerReadableTicket(uint32 unk1, uint32 unk2, void *unk3, uint32 unk4, uint32 *unk5) override { return 0; }
 };
 
 #endif // __INCLUDED_CAPICMCALLBACK_H__

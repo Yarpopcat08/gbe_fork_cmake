@@ -125,7 +125,7 @@ const char* Steam_RemotePlay::GetSessionClientName( uint32 unSessionID )
 {
     PRINT_DEBUG_TODO();
     std::lock_guard<std::recursive_mutex> lock(global_mutex);
-    return NULL;
+    return nullptr;
 }
 
 // Get the form factor of the session client device

@@ -16,7 +16,7 @@
    <http://www.gnu.org/licenses/>.  */
 
 #ifndef _STEAM_APP_IDS_H_
-#define _STEAM_APP_IDS_H_
+#define STEAM_APP_IDS_H_
 
 #include "common_includes.h"
 

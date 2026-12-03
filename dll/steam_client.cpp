@@ -760,7 +760,7 @@ void Steam_Client::RegisterCallback( class CCallbackBase *pCallback, int iCallba
         
         default:
             PRINT_DEBUG("Unknown callback base %i", base_callback);
-    };
+    }
 
     if (isGameServer) {
         callbacks_server->addCallBack(iCallback, callback_to_add);
@@ -992,7 +992,7 @@ void Steam_Client::UnregisterCallback( class CCallbackBase *pCallback )
         
         default:
             PRINT_DEBUG("Unknown callback base %i", base_callback);
-    };
+    }
 
     if (isGameServer) {
         callbacks_server->rmCallBack(iCallback, callback_to_rm);

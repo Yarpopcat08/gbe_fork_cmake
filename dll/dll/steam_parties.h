@@ -44,26 +44,26 @@ public:
     // Party Client APIs
 
     // Enumerate any active beacons for parties you may wish to join
-    uint32 GetNumActiveBeacons();
+    uint32 GetNumActiveBeacons() override;
 
-    PartyBeaconID_t GetBeaconByIndex( uint32 unIndex );
+    PartyBeaconID_t GetBeaconByIndex( uint32 unIndex ) override;
 
-    bool GetBeaconDetails( PartyBeaconID_t ulBeaconID, CSteamID *pSteamIDBeaconOwner, STEAM_OUT_STRUCT() SteamPartyBeaconLocation_t *pLocation, STEAM_OUT_STRING_COUNT(cchMetadata) char *pchMetadata, int cchMetadata );
+    bool GetBeaconDetails( PartyBeaconID_t ulBeaconID, CSteamID *pSteamIDBeaconOwner, STEAM_OUT_STRUCT() SteamPartyBeaconLocation_t *pLocation, STEAM_OUT_STRING_COUNT(cchMetadata) char *pchMetadata, int cchMetadata ) override;
 
 
     // Join an open party. Steam will reserve one beacon slot for your SteamID,
     // and return the necessary JoinGame string for you to use to connect
     STEAM_CALL_RESULT( JoinPartyCallback_t )
-    SteamAPICall_t JoinParty( PartyBeaconID_t ulBeaconID );
+    SteamAPICall_t JoinParty( PartyBeaconID_t ulBeaconID ) override;
 
 
     // =============================================================================================
     // Party Host APIs
 
     // Get a list of possible beacon locations
-    bool GetNumAvailableBeaconLocations( uint32 *puNumLocations );
+    bool GetNumAvailableBeaconLocations( uint32 *puNumLocations ) override;
 
-    bool GetAvailableBeaconLocations( SteamPartyBeaconLocation_t *pLocationList, uint32 uMaxNumLocations );
+    bool GetAvailableBeaconLocations( SteamPartyBeaconLocation_t *pLocationList, uint32 uMaxNumLocations ) override;
 
 
     // Create a new party beacon and activate it in the selected location.
@@ -71,33 +71,33 @@ public:
     // When people begin responding to your beacon, Steam will send you
     // PartyReservationCallback_t callbacks to let you know who is on the way.
     STEAM_CALL_RESULT( CreateBeaconCallback_t )
-    SteamAPICall_t CreateBeacon( uint32 unOpenSlots, SteamPartyBeaconLocation_t *pBeaconLocation, const char *pchConnectString, const char *pchMetadata );
+    SteamAPICall_t CreateBeacon( uint32 unOpenSlots, SteamPartyBeaconLocation_t *pBeaconLocation, const char *pchConnectString, const char *pchMetadata ) override;
 
 
     // Call this function when a user that had a reservation (see callback below) 
     // has successfully joined your party.
     // Steam will manage the remaining open slots automatically.
-    void OnReservationCompleted( PartyBeaconID_t ulBeacon, CSteamID steamIDUser );
+    void OnReservationCompleted( PartyBeaconID_t ulBeacon, CSteamID steamIDUser ) override;
 
 
     // To cancel a reservation (due to timeout or user input), call this.
     // Steam will open a new reservation slot.
     // Note: The user may already be in-flight to your game, so it's possible they will still connect and try to join your party.
-    void CancelReservation( PartyBeaconID_t ulBeacon, CSteamID steamIDUser );
+    void CancelReservation( PartyBeaconID_t ulBeacon, CSteamID steamIDUser ) override;
 
 
     // Change the number of open beacon reservation slots.
     // Call this if, for example, someone without a reservation joins your party (eg a friend, or via your own matchmaking system).
     STEAM_CALL_RESULT( ChangeNumOpenSlotsCallback_t )
-    SteamAPICall_t ChangeNumOpenSlots( PartyBeaconID_t ulBeacon, uint32 unOpenSlots );
+    SteamAPICall_t ChangeNumOpenSlots( PartyBeaconID_t ulBeacon, uint32 unOpenSlots ) override;
 
 
     // Turn off the beacon. 
-    bool DestroyBeacon( PartyBeaconID_t ulBeacon );
+    bool DestroyBeacon( PartyBeaconID_t ulBeacon ) override;
 
 
     // Utils
-    bool GetBeaconLocationData( SteamPartyBeaconLocation_t BeaconLocation, ESteamPartyBeaconLocationData eData, STEAM_OUT_STRING_COUNT(cchDataStringOut) char *pchDataStringOut, int cchDataStringOut );
+    bool GetBeaconLocationData( SteamPartyBeaconLocation_t BeaconLocation, ESteamPartyBeaconLocationData eData, STEAM_OUT_STRING_COUNT(cchDataStringOut) char *pchDataStringOut, int cchDataStringOut ) override;
 
 
     void RunCallbacks();

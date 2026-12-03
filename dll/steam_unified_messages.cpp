@@ -105,7 +105,7 @@ void Steam_Unified_Messages::RunCallbacks()
 {
 }
 
-void Steam_Unified_Messages::Callback(Common_Message *msg)
+void Steam_Unified_Messages::Callback(const Common_Message *msg)
 {
     if (msg->has_low_level()) {
         if (msg->low_level().type() == Low_Level::CONNECT) {

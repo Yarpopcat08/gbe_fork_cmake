@@ -89,7 +89,7 @@ public:
     //  k_EResultLimitExceeded - ERROR: operation would exceed per-user inventory limits
     //  k_EResultFail - ERROR: unknown / generic error
     STEAM_METHOD_DESC(Find out the status of an asynchronous inventory result handle.)
-    EResult GetResultStatus( SteamInventoryResult_t resultHandle );
+    EResult GetResultStatus( SteamInventoryResult_t resultHandle ) override;
 
 
     // Copies the contents of a result set into a flat array. The specific
@@ -97,7 +97,7 @@ public:
     STEAM_METHOD_DESC(Copies the contents of a result set into a flat array. The specific contents of the result set depend on which query which was used.)
     bool GetResultItems( SteamInventoryResult_t resultHandle,
                                 STEAM_OUT_ARRAY_COUNT( punOutItemsArraySize,Output array) SteamItemDetails_t *pOutItemsArray,
-                                uint32 *punOutItemsArraySize );
+                                uint32 *punOutItemsArraySize ) override;
 
 
     // In combination with GetResultItems, you can use GetResultItemProperty to retrieve
@@ -115,25 +115,25 @@ public:
     bool GetResultItemProperty( SteamInventoryResult_t resultHandle, 
                                         uint32 unItemIndex, 
                                         const char *pchPropertyName,
-                                        STEAM_OUT_STRING_COUNT( punValueBufferSizeOut ) char *pchValueBuffer, uint32 *punValueBufferSizeOut );
+                                        STEAM_OUT_STRING_COUNT( punValueBufferSizeOut ) char *pchValueBuffer, uint32 *punValueBufferSizeOut ) override;
 
 
     // Returns the server time at which the result was generated. Compare against
     // the value of IClientUtils::GetServerRealTime() to determine age.
     STEAM_METHOD_DESC(Returns the server time at which the result was generated. Compare against the value of IClientUtils::GetServerRealTime() to determine age.)
-    uint32 GetResultTimestamp( SteamInventoryResult_t resultHandle );
+    uint32 GetResultTimestamp( SteamInventoryResult_t resultHandle ) override;
 
 
     // Returns true if the result belongs to the target steam ID, false if the
     // result does not. This is important when using DeserializeResult, to verify
     // that a remote player is not pretending to have a different user's inventory.
     STEAM_METHOD_DESC(Returns true if the result belongs to the target steam ID or false if the result does not. This is important when using DeserializeResult to verify that a remote player is not pretending to have a different users inventory.)
-    bool CheckResultSteamID( SteamInventoryResult_t resultHandle, CSteamID steamIDExpected );
+    bool CheckResultSteamID( SteamInventoryResult_t resultHandle, CSteamID steamIDExpected ) override;
 
 
     // Destroys a result handle and frees all associated memory.
     STEAM_METHOD_DESC(Destroys a result handle and frees all associated memory.)
-    void DestroyResult( SteamInventoryResult_t resultHandle );
+    void DestroyResult( SteamInventoryResult_t resultHandle ) override;
 
 
 
@@ -148,7 +148,7 @@ public:
     // this function only when you are about to display the user's full inventory,
     // or if you expect that the inventory may have changed.
     STEAM_METHOD_DESC(Captures the entire state of the current users Steam inventory.)
-    bool GetAllItems( SteamInventoryResult_t *pResultHandle );
+    bool GetAllItems( SteamInventoryResult_t *pResultHandle ) override;
 
 
 
@@ -160,7 +160,7 @@ public:
     // currently equipped cosmetic items and serialize this to a buffer, and
     // then transmit this buffer to other players upon joining a game.
     STEAM_METHOD_DESC(Captures the state of a subset of the current users Steam inventory identified by an array of item instance IDs.)
-    bool GetItemsByID( SteamInventoryResult_t *pResultHandle, STEAM_ARRAY_COUNT( unCountInstanceIDs ) const SteamItemInstanceID_t *pInstanceIDs, uint32 unCountInstanceIDs );
+    bool GetItemsByID( SteamInventoryResult_t *pResultHandle, STEAM_ARRAY_COUNT( unCountInstanceIDs ) const SteamItemInstanceID_t *pInstanceIDs, uint32 unCountInstanceIDs ) override;
 
 
 
@@ -179,7 +179,7 @@ public:
     // recommended to use "GetItemsByID" first to create a minimal result set.
     // Results have a built-in timestamp which will be considered "expired" after
     // an hour has elapsed. See DeserializeResult for expiration handling.
-    bool SerializeResult( SteamInventoryResult_t resultHandle, STEAM_OUT_BUFFER_COUNT(punOutBufferSize) void *pOutBuffer, uint32 *punOutBufferSize );
+    bool SerializeResult( SteamInventoryResult_t resultHandle, STEAM_OUT_BUFFER_COUNT(punOutBufferSize) void *pOutBuffer, uint32 *punOutBufferSize ) override;
 
 
     // Deserializes a result set and verifies the signature bytes. Returns false
@@ -198,7 +198,7 @@ public:
     // ISteamUtils::GetServerRealTime() to determine how old the data is. You could
     // simply ignore the "expired" result code and continue as normal, or you
     // could challenge the player with expired data to send an updated result set.
-    bool DeserializeResult( SteamInventoryResult_t *pOutResultHandle, STEAM_BUFFER_COUNT(punOutBufferSize) const void *pBuffer, uint32 unBufferSize, bool bRESERVED_MUST_BE_FALSE);
+    bool DeserializeResult( SteamInventoryResult_t *pOutResultHandle, STEAM_BUFFER_COUNT(punOutBufferSize) const void *pBuffer, uint32 unBufferSize, bool bRESERVED_MUST_BE_FALSE) override;
 
 
 
@@ -211,7 +211,7 @@ public:
     // for your game.
     // If punArrayQuantity is not NULL, it should be the same length as pArrayItems and should
     // describe the quantity of each item to generate.
-    bool GenerateItems( SteamInventoryResult_t *pResultHandle, STEAM_ARRAY_COUNT(unArrayLength) const SteamItemDef_t *pArrayItemDefs, STEAM_ARRAY_COUNT(unArrayLength) const uint32 *punArrayQuantity, uint32 unArrayLength );
+    bool GenerateItems( SteamInventoryResult_t *pResultHandle, STEAM_ARRAY_COUNT(unArrayLength) const SteamItemDef_t *pArrayItemDefs, STEAM_ARRAY_COUNT(unArrayLength) const uint32 *punArrayQuantity, uint32 unArrayLength ) override;
 
 
     // GrantPromoItems() checks the list of promotional items for which the user may be eligible
@@ -219,23 +219,23 @@ public:
     // were granted, if any. If no items were granted because the user isn't eligible for any
     // promotions, this is still considered a success.
     STEAM_METHOD_DESC(GrantPromoItems() checks the list of promotional items for which the user may be eligible and grants the items (one time only).)
-    bool GrantPromoItems( SteamInventoryResult_t *pResultHandle );
+    bool GrantPromoItems( SteamInventoryResult_t *pResultHandle ) override;
 
 
     // AddPromoItem() / AddPromoItems() are restricted versions of GrantPromoItems(). Instead of
     // scanning for all eligible promotional items, the check is restricted to a single item
     // definition or set of item definitions. This can be useful if your game has custom UI for
     // showing a specific promo item to the user.
-    bool AddPromoItem( SteamInventoryResult_t *pResultHandle, SteamItemDef_t itemDef );
+    bool AddPromoItem( SteamInventoryResult_t *pResultHandle, SteamItemDef_t itemDef ) override;
 
-    bool AddPromoItems( SteamInventoryResult_t *pResultHandle, STEAM_ARRAY_COUNT(unArrayLength) const SteamItemDef_t *pArrayItemDefs, uint32 unArrayLength );
+    bool AddPromoItems( SteamInventoryResult_t *pResultHandle, STEAM_ARRAY_COUNT(unArrayLength) const SteamItemDef_t *pArrayItemDefs, uint32 unArrayLength ) override;
 
 
     // ConsumeItem() removes items from the inventory, permanently. They cannot be recovered.
     // Not for the faint of heart - if your game implements item removal at all, a high-friction
     // UI confirmation process is highly recommended.
     STEAM_METHOD_DESC(ConsumeItem() removes items from the inventory permanently.)
-    bool ConsumeItem( SteamInventoryResult_t *pResultHandle, SteamItemInstanceID_t itemConsume, uint32 unQuantity );
+    bool ConsumeItem( SteamInventoryResult_t *pResultHandle, SteamItemInstanceID_t itemConsume, uint32 unQuantity ) override;
 
 
     // ExchangeItems() is an atomic combination of item generation and consumption. 
@@ -248,7 +248,7 @@ public:
     // exchange will fail.
     bool ExchangeItems( SteamInventoryResult_t *pResultHandle,
                                 STEAM_ARRAY_COUNT(unArrayGenerateLength) const SteamItemDef_t *pArrayGenerate, STEAM_ARRAY_COUNT(unArrayGenerateLength) const uint32 *punArrayGenerateQuantity, uint32 unArrayGenerateLength,
-                                STEAM_ARRAY_COUNT(unArrayDestroyLength) const SteamItemInstanceID_t *pArrayDestroy, STEAM_ARRAY_COUNT(unArrayDestroyLength) const uint32 *punArrayDestroyQuantity, uint32 unArrayDestroyLength );
+                                STEAM_ARRAY_COUNT(unArrayDestroyLength) const SteamItemInstanceID_t *pArrayDestroy, STEAM_ARRAY_COUNT(unArrayDestroyLength) const uint32 *punArrayDestroyQuantity, uint32 unArrayDestroyLength ) override;
 
 
 
@@ -256,7 +256,7 @@ public:
     // quantity greater than one). It can be used to split a stack into two, or to transfer
     // quantity from one stack into another stack of identical items. To split one stack into
     // two, pass k_SteamItemInstanceIDInvalid for itemIdDest and a new item will be generated.
-    bool TransferItemQuantity( SteamInventoryResult_t *pResultHandle, SteamItemInstanceID_t itemIdSource, uint32 unQuantity, SteamItemInstanceID_t itemIdDest );
+    bool TransferItemQuantity( SteamInventoryResult_t *pResultHandle, SteamItemInstanceID_t itemIdSource, uint32 unQuantity, SteamItemInstanceID_t itemIdDest ) override;
 
 
 
@@ -265,7 +265,7 @@ public:
 
     // Deprecated. Calling this method is not required for proper playtime accounting.
     STEAM_METHOD_DESC( Deprecated method. Playtime accounting is performed on the Steam servers. )
-    void SendItemDropHeartbeat();
+    void SendItemDropHeartbeat() override;
 
 
     // Playtime credit must be consumed and turned into item drops by your game. Only item
@@ -278,14 +278,14 @@ public:
     // See your Steamworks configuration to set playtime drop rates for individual itemdefs.
     // The client library will suppress too-frequent calls to this method.
     STEAM_METHOD_DESC(Playtime credit must be consumed and turned into item drops by your game.)
-    bool TriggerItemDrop( SteamInventoryResult_t *pResultHandle, SteamItemDef_t dropListDefinition );
+    bool TriggerItemDrop( SteamInventoryResult_t *pResultHandle, SteamItemDef_t dropListDefinition ) override;
 
 
 
     // Deprecated. This method is not supported.
     bool TradeItems( SteamInventoryResult_t *pResultHandle, CSteamID steamIDTradePartner,
                                 STEAM_ARRAY_COUNT(nArrayGiveLength) const SteamItemInstanceID_t *pArrayGive, STEAM_ARRAY_COUNT(nArrayGiveLength) const uint32 *pArrayGiveQuantity, uint32 nArrayGiveLength,
-                                STEAM_ARRAY_COUNT(nArrayGetLength) const SteamItemInstanceID_t *pArrayGet, STEAM_ARRAY_COUNT(nArrayGetLength) const uint32 *pArrayGetQuantity, uint32 nArrayGetLength );
+                                STEAM_ARRAY_COUNT(nArrayGetLength) const SteamItemInstanceID_t *pArrayGet, STEAM_ARRAY_COUNT(nArrayGetLength) const uint32 *pArrayGetQuantity, uint32 nArrayGetLength ) override;
 
 
 
@@ -304,7 +304,7 @@ public:
     // item types while players are still in-game), a SteamInventoryDefinitionUpdate_t
     // callback will be fired.
     STEAM_METHOD_DESC(LoadItemDefinitions triggers the automatic load and refresh of item definitions.)
-    bool LoadItemDefinitions();
+    bool LoadItemDefinitions() override;
 
 
     // GetItemDefinitionIDs returns the set of all defined item definition IDs (which are
@@ -314,7 +314,7 @@ public:
     // return false if and only if there is not enough space in the output array.
     bool GetItemDefinitionIDs(
                 STEAM_OUT_ARRAY_COUNT(punItemDefIDsArraySize,List of item definition IDs) SteamItemDef_t *pItemDefIDs,
-                STEAM_DESC(Size of array is passed in and actual size used is returned in this param) uint32 *punItemDefIDsArraySize );
+                STEAM_DESC(Size of array is passed in and actual size used is returned in this param) uint32 *punItemDefIDsArraySize ) override;
 
 
     // GetItemDefinitionProperty returns a string property from a given item definition.
@@ -327,14 +327,14 @@ public:
     // to pchValueBuffer. If the results do not fit in the given buffer, partial 
     // results may be copied.
     bool GetItemDefinitionProperty( SteamItemDef_t iDefinition, const char *pchPropertyName,
-        STEAM_OUT_STRING_COUNT(punValueBufferSizeOut) char *pchValueBuffer, uint32 *punValueBufferSizeOut );
+        STEAM_OUT_STRING_COUNT(punValueBufferSizeOut) char *pchValueBuffer, uint32 *punValueBufferSizeOut ) override;
 
 
     // Request the list of "eligible" promo items that can be manually granted to the given
     // user.  These are promo items of type "manual" that won't be granted automatically.
     // An example usage of this is an item that becomes available every week.
     STEAM_CALL_RESULT( SteamInventoryEligiblePromoItemDefIDs_t )
-    SteamAPICall_t RequestEligiblePromoItemDefinitionsIDs( CSteamID steamID );
+    SteamAPICall_t RequestEligiblePromoItemDefinitionsIDs( CSteamID steamID ) override;
 
 
     // After handling a SteamInventoryEligiblePromoItemDefIDs_t call result, use this
@@ -343,7 +343,7 @@ public:
     bool GetEligiblePromoItemDefinitionIDs(
         CSteamID steamID,
         STEAM_OUT_ARRAY_COUNT(punItemDefIDsArraySize,List of item definition IDs) SteamItemDef_t *pItemDefIDs,
-        STEAM_DESC(Size of array is passed in and actual size used is returned in this param) uint32 *punItemDefIDsArraySize );
+        STEAM_DESC(Size of array is passed in and actual size used is returned in this param) uint32 *punItemDefIDsArraySize ) override;
 
 
     // Starts the purchase process for the given item definitions.  The callback SteamInventoryStartPurchaseResult_t
@@ -352,54 +352,54 @@ public:
     // Once the purchase has been authorized and completed by the user, the callback SteamInventoryResultReady_t 
     // will be posted.
     STEAM_CALL_RESULT( SteamInventoryStartPurchaseResult_t )
-    SteamAPICall_t StartPurchase( STEAM_ARRAY_COUNT(unArrayLength) const SteamItemDef_t *pArrayItemDefs, STEAM_ARRAY_COUNT(unArrayLength) const uint32 *punArrayQuantity, uint32 unArrayLength );
+    SteamAPICall_t StartPurchase( STEAM_ARRAY_COUNT(unArrayLength) const SteamItemDef_t *pArrayItemDefs, STEAM_ARRAY_COUNT(unArrayLength) const uint32 *punArrayQuantity, uint32 unArrayLength ) override;
 
 
     // Request current prices for all applicable item definitions
     STEAM_CALL_RESULT( SteamInventoryRequestPricesResult_t )
-    SteamAPICall_t RequestPrices();
+    SteamAPICall_t RequestPrices() override;
 
 
     // Returns the number of items with prices.  Need to call RequestPrices() first.
-    uint32 GetNumItemsWithPrices();
+    uint32 GetNumItemsWithPrices() override;
 
     bool GetItemsWithPrices( STEAM_ARRAY_COUNT(unArrayLength) STEAM_OUT_ARRAY_COUNT(pArrayItemDefs, Items with prices) SteamItemDef_t *pArrayItemDefs,
                                         STEAM_ARRAY_COUNT(unArrayLength) STEAM_OUT_ARRAY_COUNT(pPrices, List of prices for the given item defs) uint64 *pCurrentPrices,
                                         STEAM_ARRAY_COUNT(unArrayLength) STEAM_OUT_ARRAY_COUNT(pPrices, List of prices for the given item defs) uint64 *pBasePrices,
-                                        uint32 unArrayLength );
+                                        uint32 unArrayLength ) override;
 
     // Returns item definition ids and their prices in the user's local currency.
     // Need to call RequestPrices() first.
     bool GetItemsWithPrices( STEAM_ARRAY_COUNT(unArrayLength) STEAM_OUT_ARRAY_COUNT(pArrayItemDefs, Items with prices) SteamItemDef_t *pArrayItemDefs,
                                         STEAM_ARRAY_COUNT(unArrayLength) STEAM_OUT_ARRAY_COUNT(pPrices, List of prices for the given item defs) uint64 *pPrices,
-                                        uint32 unArrayLength );
+                                        uint32 unArrayLength ) override;
 
-    bool GetItemPrice( SteamItemDef_t iDefinition, uint64 *pCurrentPrice, uint64 *pBasePrice );
+    bool GetItemPrice( SteamItemDef_t iDefinition, uint64 *pCurrentPrice, uint64 *pBasePrice ) override;
 
     // Retrieves the price for the item definition id
     // Returns false if there is no price stored for the item definition.
-    bool GetItemPrice( SteamItemDef_t iDefinition, uint64 *pPrice );
+    bool GetItemPrice( SteamItemDef_t iDefinition, uint64 *pPrice ) override;
 
 
     // Create a request to update properties on items
-    SteamInventoryUpdateHandle_t StartUpdateProperties();
+    SteamInventoryUpdateHandle_t StartUpdateProperties() override;
 
     // Remove the property on the item
-    bool RemoveProperty( SteamInventoryUpdateHandle_t handle, SteamItemInstanceID_t nItemID, const char *pchPropertyName );
+    bool RemoveProperty( SteamInventoryUpdateHandle_t handle, SteamItemInstanceID_t nItemID, const char *pchPropertyName ) override;
 
     // Accessor methods to set properties on items
-    bool SetProperty( SteamInventoryUpdateHandle_t handle, SteamItemInstanceID_t nItemID, const char *pchPropertyName, const char *pchPropertyValue );
+    bool SetProperty( SteamInventoryUpdateHandle_t handle, SteamItemInstanceID_t nItemID, const char *pchPropertyName, const char *pchPropertyValue ) override;
 
-    bool SetProperty( SteamInventoryUpdateHandle_t handle, SteamItemInstanceID_t nItemID, const char *pchPropertyName, bool bValue );
+    bool SetProperty( SteamInventoryUpdateHandle_t handle, SteamItemInstanceID_t nItemID, const char *pchPropertyName, bool bValue ) override;
 
-    bool SetProperty( SteamInventoryUpdateHandle_t handle, SteamItemInstanceID_t nItemID, const char *pchPropertyName, int64 nValue );
+    bool SetProperty( SteamInventoryUpdateHandle_t handle, SteamItemInstanceID_t nItemID, const char *pchPropertyName, int64 nValue ) override;
 
-    bool SetProperty( SteamInventoryUpdateHandle_t handle, SteamItemInstanceID_t nItemID, const char *pchPropertyName, float flValue );
+    bool SetProperty( SteamInventoryUpdateHandle_t handle, SteamItemInstanceID_t nItemID, const char *pchPropertyName, float flValue ) override;
 
     // Submit the update request by handle
-    bool SubmitUpdateProperties( SteamInventoryUpdateHandle_t handle, SteamInventoryResult_t * pResultHandle );
+    bool SubmitUpdateProperties( SteamInventoryUpdateHandle_t handle, SteamInventoryResult_t * pResultHandle ) override;
 
-    bool InspectItem( SteamInventoryResult_t *pResultHandle, const char *pchItemToken );
+    bool InspectItem( SteamInventoryResult_t *pResultHandle, const char *pchItemToken ) override;
 
     void RunCallbacks();
 

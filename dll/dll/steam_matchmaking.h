@@ -131,7 +131,7 @@ public:
     // saves basic details about a multiplayer game server locally
 
     // returns the number of favorites servers the user has stored
-    int GetFavoriteGameCount();
+    int GetFavoriteGameCount() override;
 
 
     // returns the details of the game server
@@ -139,15 +139,15 @@ public:
     // *pnIP, *pnConnPort are filled in the with IP:port of the game server
     // *punFlags specify whether the game server was stored as an explicit favorite or in the history of connections
     // *pRTime32LastPlayedOnServer is filled in the with the Unix time the favorite was added
-    bool GetFavoriteGame( int iGame, AppId_t *pnAppID, uint32 *pnIP, uint16 *pnConnPort, uint16 *pnQueryPort, uint32 *punFlags, uint32 *pRTime32LastPlayedOnServer );
+    bool GetFavoriteGame( int iGame, AppId_t *pnAppID, uint32 *pnIP, uint16 *pnConnPort, uint16 *pnQueryPort, uint32 *punFlags, uint32 *pRTime32LastPlayedOnServer ) override;
 
 
     // adds the game server to the local list; updates the time played of the server if it already exists in the list
-    int AddFavoriteGame( AppId_t nAppID, uint32 nIP, uint16 nConnPort, uint16 nQueryPort, uint32 unFlags, uint32 rTime32LastPlayedOnServer );
+    int AddFavoriteGame( AppId_t nAppID, uint32 nIP, uint16 nConnPort, uint16 nQueryPort, uint32 unFlags, uint32 rTime32LastPlayedOnServer ) override;
 
 
     // removes the game server from the local storage; returns true if one was removed
-    bool RemoveFavoriteGame( AppId_t nAppID, uint32 nIP, uint16 nConnPort, uint16 nQueryPort, uint32 unFlags );
+    bool RemoveFavoriteGame( AppId_t nAppID, uint32 nIP, uint16 nConnPort, uint16 nQueryPort, uint32 unFlags ) override;
 
 
     ///////
@@ -179,44 +179,44 @@ public:
     */
     // 
     STEAM_CALL_RESULT( LobbyMatchList_t )
-    SteamAPICall_t RequestLobbyList();
+    SteamAPICall_t RequestLobbyList() override;
 
-    void RequestLobbyList_OLD();
+    void RequestLobbyList_OLD() override;
 
     // filters for lobbies
     // this needs to be called before RequestLobbyList() to take effect
     // these are cleared on each call to RequestLobbyList()
-    void AddRequestLobbyListStringFilter( const char *pchKeyToMatch, const char *pchValueToMatch, ELobbyComparison eComparisonType );
+    void AddRequestLobbyListStringFilter( const char *pchKeyToMatch, const char *pchValueToMatch, ELobbyComparison eComparisonType ) override;
 
     // numerical comparison
-    void AddRequestLobbyListNumericalFilter( const char *pchKeyToMatch, int nValueToMatch, ELobbyComparison eComparisonType );
+    void AddRequestLobbyListNumericalFilter( const char *pchKeyToMatch, int nValueToMatch, ELobbyComparison eComparisonType ) override;
 
     // returns results closest to the specified value. Multiple near filters can be added, with early filters taking precedence
-    void AddRequestLobbyListNearValueFilter( const char *pchKeyToMatch, int nValueToBeCloseTo );
+    void AddRequestLobbyListNearValueFilter( const char *pchKeyToMatch, int nValueToBeCloseTo ) override;
 
     // returns only lobbies with the specified number of slots available
-    void AddRequestLobbyListFilterSlotsAvailable( int nSlotsAvailable );
+    void AddRequestLobbyListFilterSlotsAvailable( int nSlotsAvailable ) override;
 
     // sets the distance for which we should search for lobbies (based on users IP address to location map on the Steam backed)
-    void AddRequestLobbyListDistanceFilter( ELobbyDistanceFilter eLobbyDistanceFilter );
+    void AddRequestLobbyListDistanceFilter( ELobbyDistanceFilter eLobbyDistanceFilter ) override;
 
     // sets how many results to return, the lower the count the faster it is to download the lobby results & details to the client
-    void AddRequestLobbyListResultCountFilter( int cMaxResults );
+    void AddRequestLobbyListResultCountFilter( int cMaxResults ) override;
 
 
-    void AddRequestLobbyListCompatibleMembersFilter( CSteamID steamIDLobby );
+    void AddRequestLobbyListCompatibleMembersFilter( CSteamID steamIDLobby ) override;
 
-    void AddRequestLobbyListFilter( const char *pchKeyToMatch, const char *pchValueToMatch );
+    void AddRequestLobbyListFilter( const char *pchKeyToMatch, const char *pchValueToMatch ) override;
 
-    void AddRequestLobbyListNumericalFilter( const char *pchKeyToMatch, int nValueToMatch, int nComparisonType );
+    void AddRequestLobbyListNumericalFilter( const char *pchKeyToMatch, int nValueToMatch, int nComparisonType ) override;
 
-    void AddRequestLobbyListSlotsAvailableFilter();
+    void AddRequestLobbyListSlotsAvailableFilter() override;
 
     // returns the CSteamID of a lobby, as retrieved by a RequestLobbyList call
     // should only be called after a LobbyMatchList_t callback is received
     // iLobby is of the range [0, LobbyMatchList_t::m_nLobbiesMatching)
     // the returned CSteamID::IsValid() will be false if iLobby is out of range
-    CSteamID GetLobbyByIndex( int iLobby );
+    CSteamID GetLobbyByIndex( int iLobby ) override;
 
     void GetLobbyByIndex(CSteamID& res, int iLobby );
 
@@ -228,26 +228,26 @@ public:
     // results will be returned by LobbyCreated_t callback and call result; lobby is joined & ready to use at this point
     // a LobbyEnter_t callback will also be received (since the local user is joining their own lobby)
     STEAM_CALL_RESULT( LobbyCreated_t )
-    SteamAPICall_t CreateLobby( ELobbyType eLobbyType, int cMaxMembers );
+    SteamAPICall_t CreateLobby( ELobbyType eLobbyType, int cMaxMembers ) override;
 
-    SteamAPICall_t CreateLobby( ELobbyType eLobbyType );
+    SteamAPICall_t CreateLobby( ELobbyType eLobbyType ) override;
 
-    void CreateLobby_OLD( ELobbyType eLobbyType );
+    void CreateLobby_OLD( ELobbyType eLobbyType ) override;
 
-    void CreateLobby( bool bPrivate );
+    void CreateLobby( bool bPrivate ) override;
 
     // Joins an existing lobby
     // this is an asynchronous request
     // results will be returned by LobbyEnter_t callback & call result, check m_EChatRoomEnterResponse to see if was successful
     // lobby metadata is available to use immediately on this call completing
     STEAM_CALL_RESULT( LobbyEnter_t )
-    SteamAPICall_t JoinLobby( CSteamID steamIDLobby );
+    SteamAPICall_t JoinLobby( CSteamID steamIDLobby ) override;
 
-    void JoinLobby_OLD( CSteamID steamIDLobby );
+    void JoinLobby_OLD( CSteamID steamIDLobby ) override;
 
     // Leave a lobby; this will take effect immediately on the client side
     // other users in the lobby will be notified by a LobbyChatUpdate_t callback
-    void LeaveLobby( CSteamID steamIDLobby );
+    void LeaveLobby( CSteamID steamIDLobby ) override;
 
 
     // Invite another user to the lobby
@@ -256,7 +256,7 @@ public:
     // returns false if the local user is not connected to the Steam servers
     // if the other user clicks the join link, a GameLobbyJoinRequested_t will be posted if the user is in-game,
     // or if the game isn't running yet the game will be launched with the parameter +connect_lobby <64-bit lobby id>
-    bool InviteUserToLobby( CSteamID steamIDLobby, CSteamID steamIDInvitee );
+    bool InviteUserToLobby( CSteamID steamIDLobby, CSteamID steamIDInvitee ) override;
 
 
     // Lobby iteration, for viewing details of users in a lobby
@@ -265,12 +265,12 @@ public:
     // and accessible via ISteamFriends interface
 
     // returns the number of users in the specified lobby
-    int GetNumLobbyMembers( CSteamID steamIDLobby );
+    int GetNumLobbyMembers( CSteamID steamIDLobby ) override;
 
     // returns the CSteamID of a user in the lobby
     // iMember is of range [0,GetNumLobbyMembers())
     // note that the current user must be in a lobby to retrieve CSteamIDs of other users in that lobby
-    CSteamID GetLobbyMemberByIndex( CSteamID steamIDLobby, int iMember );
+    CSteamID GetLobbyMemberByIndex( CSteamID steamIDLobby, int iMember ) override;
 
     void GetLobbyMemberByIndex(CSteamID& res, CSteamID steamIDLobby, int iMember );
 
@@ -278,33 +278,33 @@ public:
     // Get data associated with this lobby
     // takes a simple key, and returns the string associated with it
     // "" will be returned if no value is set, or if steamIDLobby is invalid
-    const char *GetLobbyData( CSteamID steamIDLobby, const char *pchKey );
+    const char *GetLobbyData( CSteamID steamIDLobby, const char *pchKey ) override;
 
     // Sets a key/value pair in the lobby metadata
     // each user in the lobby will be broadcast this new value, and any new users joining will receive any existing data
     // this can be used to set lobby names, map, etc.
     // to reset a key, just set it to ""
     // other users in the lobby will receive notification of the lobby data change via a LobbyDataUpdate_t callback
-    bool SetLobbyData( CSteamID steamIDLobby, const char *pchKey, const char *pchValue );
+    bool SetLobbyData( CSteamID steamIDLobby, const char *pchKey, const char *pchValue ) override;
 
 
     // returns the number of metadata keys set on the specified lobby
-    int GetLobbyDataCount( CSteamID steamIDLobby );
+    int GetLobbyDataCount( CSteamID steamIDLobby ) override;
 
 
     // returns a lobby metadata key/values pair by index, of range [0, GetLobbyDataCount())
-    bool GetLobbyDataByIndex( CSteamID steamIDLobby, int iLobbyData, char *pchKey, int cchKeyBufferSize, char *pchValue, int cchValueBufferSize );
+    bool GetLobbyDataByIndex( CSteamID steamIDLobby, int iLobbyData, char *pchKey, int cchKeyBufferSize, char *pchValue, int cchValueBufferSize ) override;
 
 
     // removes a metadata key from the lobby
-    bool DeleteLobbyData( CSteamID steamIDLobby, const char *pchKey );
+    bool DeleteLobbyData( CSteamID steamIDLobby, const char *pchKey ) override;
 
 
     // Gets per-user metadata for someone in this lobby
-    const char *GetLobbyMemberData( CSteamID steamIDLobby, CSteamID steamIDUser, const char *pchKey );
+    const char *GetLobbyMemberData( CSteamID steamIDLobby, CSteamID steamIDUser, const char *pchKey ) override;
 
     // Sets per-user metadata (for the local user implicitly)
-    void SetLobbyMemberData( CSteamID steamIDLobby, const char *pchKey, const char *pchValue );
+    void SetLobbyMemberData( CSteamID steamIDLobby, const char *pchKey, const char *pchValue ) override;
 
 
     // Broadcasts a chat message to the all the users in the lobby
@@ -312,14 +312,14 @@ public:
     // returns true if the message is successfully sent
     // pvMsgBody can be binary or text data, up to 4k
     // if pvMsgBody is text, cubMsgBody should be strlen( text ) + 1, to include the null terminator
-    bool SendLobbyChatMsg( CSteamID steamIDLobby, const void *pvMsgBody, int cubMsgBody );
+    bool SendLobbyChatMsg( CSteamID steamIDLobby, const void *pvMsgBody, int cubMsgBody ) override;
 
     // Get a chat message as specified in a LobbyChatMsg_t callback
     // iChatID is the LobbyChatMsg_t::m_iChatID value in the callback
     // *pSteamIDUser is filled in with the CSteamID of the member
     // *pvData is filled in with the message itself
     // return value is the number of bytes written into the buffer
-    int GetLobbyChatEntry( CSteamID steamIDLobby, int iChatID, STEAM_OUT_STRUCT() CSteamID *pSteamIDUser, void *pvData, int cubData, EChatEntryType *peChatEntryType );
+    int GetLobbyChatEntry( CSteamID steamIDLobby, int iChatID, STEAM_OUT_STRUCT() CSteamID *pSteamIDUser, void *pvData, int cubData, EChatEntryType *peChatEntryType ) override;
 
 
     // Refreshes metadata for a lobby you're not necessarily in right now
@@ -329,40 +329,40 @@ public:
     // returns false if the local user is not connected to the Steam servers
     // results will be returned by a LobbyDataUpdate_t callback
     // if the specified lobby doesn't exist, LobbyDataUpdate_t::m_bSuccess will be set to false
-    bool RequestLobbyData( CSteamID steamIDLobby );
+    bool RequestLobbyData( CSteamID steamIDLobby ) override;
 
     // sets the game server associated with the lobby
     // usually at this point, the users will join the specified game server
     // either the IP/Port or the steamID of the game server has to be valid, depending on how you want the clients to be able to connect
-    void SetLobbyGameServer( CSteamID steamIDLobby, uint32 unGameServerIP, uint16 unGameServerPort, CSteamID steamIDGameServer );
+    void SetLobbyGameServer( CSteamID steamIDLobby, uint32 unGameServerIP, uint16 unGameServerPort, CSteamID steamIDGameServer ) override;
 
     // returns the details of a game server set in a lobby - returns false if there is no game server set, or that lobby doesn't exist
-    bool GetLobbyGameServer( CSteamID steamIDLobby, uint32 *punGameServerIP, uint16 *punGameServerPort, STEAM_OUT_STRUCT() CSteamID *psteamIDGameServer );
+    bool GetLobbyGameServer( CSteamID steamIDLobby, uint32 *punGameServerIP, uint16 *punGameServerPort, STEAM_OUT_STRUCT() CSteamID *psteamIDGameServer ) override;
 
 
     // set the limit on the # of users who can join the lobby
-    bool SetLobbyMemberLimit( CSteamID steamIDLobby, int cMaxMembers );
+    bool SetLobbyMemberLimit( CSteamID steamIDLobby, int cMaxMembers ) override;
 
     // returns the current limit on the # of users who can join the lobby; returns 0 if no limit is defined
-    int GetLobbyMemberLimit( CSteamID steamIDLobby );
+    int GetLobbyMemberLimit( CSteamID steamIDLobby ) override;
 
-    void SetLobbyVoiceEnabled( CSteamID steamIDLobby, bool bVoiceEnabled );
+    void SetLobbyVoiceEnabled( CSteamID steamIDLobby, bool bVoiceEnabled ) override;
 
     // updates which type of lobby it is
     // only lobbies that are k_ELobbyTypePublic or k_ELobbyTypeInvisible, and are set to joinable, will be returned by RequestLobbyList() calls
-    bool SetLobbyType( CSteamID steamIDLobby, ELobbyType eLobbyType );
+    bool SetLobbyType( CSteamID steamIDLobby, ELobbyType eLobbyType ) override;
 
 
     // sets whether or not a lobby is joinable - defaults to true for a new lobby
     // if set to false, no user can join, even if they are a friend or have been invited
-    bool SetLobbyJoinable( CSteamID steamIDLobby, bool bLobbyJoinable );
+    bool SetLobbyJoinable( CSteamID steamIDLobby, bool bLobbyJoinable ) override;
 
 
     // returns the current lobby owner
     // you must be a member of the lobby to access this (Mr_Goldberg note: This is a lie)
     // there always one lobby owner - if the current owner leaves, another user will become the owner
     // it is possible (bur rare) to join a lobby just as the owner is leaving, thus entering a lobby with self as the owner
-    CSteamID GetLobbyOwner( CSteamID steamIDLobby );
+    CSteamID GetLobbyOwner( CSteamID steamIDLobby ) override;
 
     void GetLobbyOwner(CSteamID& res, CSteamID steamIDLobby );
 
@@ -370,19 +370,19 @@ public:
     // returns results by posting one RequestFriendsLobbiesResponse_t callback per friend/lobby pair
     // if no friends are in lobbies, RequestFriendsLobbiesResponse_t will be posted but with 0 results
     // filters don't apply to lobbies (currently)
-    bool RequestFriendsLobbies();
+    bool RequestFriendsLobbies() override;
 
-    float GetLobbyDistance( CSteamID steamIDLobby );
+    float GetLobbyDistance( CSteamID steamIDLobby ) override;
 
     // changes who the lobby owner is
     // you must be the lobby owner for this to succeed, and steamIDNewOwner must be in the lobby
     // after completion, the local user will no longer be the owner
-    bool SetLobbyOwner( CSteamID steamIDLobby, CSteamID steamIDNewOwner );
+    bool SetLobbyOwner( CSteamID steamIDLobby, CSteamID steamIDNewOwner ) override;
 
 
     // link two lobbies for the purposes of checking player compatibility
     // you must be the lobby owner of both lobbies
-    bool SetLinkedLobby( CSteamID steamIDLobby, CSteamID steamIDLobbyDependent );
+    bool SetLinkedLobby( CSteamID steamIDLobby, CSteamID steamIDLobbyDependent ) override;
 
 
     // older sdk -------------------------------------------------------------------
@@ -392,19 +392,19 @@ public:
     // *pnIP, *pnConnPort are filled in the with IP:port of the game server
     // *punFlags specify whether the game server was stored as an explicit favorite or in the history of connections
     // *pRTime32LastPlayedOnServer is filled in the with the Unix time the favorite was added
-    bool GetFavoriteGame( int iGame, uint32 *pnAppID, uint32 *pnIP, uint16 *pnConnPort, uint32 *punFlags, uint32 *pRTime32LastPlayedOnServer );
+    bool GetFavoriteGame( int iGame, uint32 *pnAppID, uint32 *pnIP, uint16 *pnConnPort, uint32 *punFlags, uint32 *pRTime32LastPlayedOnServer ) override;
 
     // adds the game server to the local list; updates the time played of the server if it already exists in the list
-    int AddFavoriteGame( uint32 nAppID, uint32 nIP, uint16 nConnPort, uint32 unFlags, uint32 rTime32LastPlayedOnServer );
+    int AddFavoriteGame( uint32 nAppID, uint32 nIP, uint16 nConnPort, uint32 unFlags, uint32 rTime32LastPlayedOnServer ) override;
     
     // removes the game server from the local storage; returns true if one was removed
-    bool RemoveFavoriteGame( uint32 nAppID, uint32 nIP, uint16 nConnPort, uint32 unFlags );
-    bool GetFavoriteGame2( int iGame, uint32 *pnAppID, uint32 *pnIP, uint16 *pnConnPort, uint16 *pnQueryPort, uint32 *punFlags, uint32 *pRTime32LastPlayedOnServer );
-    int AddFavoriteGame2( uint32 nAppID, uint32 nIP, uint16 nConnPort, uint16 nQueryPort, uint32 unFlags, uint32 rTime32LastPlayedOnServer );
-    bool RemoveFavoriteGame2( uint32 nAppID, uint32 nIP, uint16 nConnPort, uint16 nQueryPort, uint32 unFlags );
-    void RequestLobbyList( uint64 ulGameID, MatchMakingKeyValuePair_t *pFilters, uint32 nFilters );
-    void CreateLobby( uint64 ulGameID, bool bPrivate );
-    bool SetLobbyMemberData_OLD( CSteamID steamIDLobby, const char *pchKey, const char *pchValue );
+    bool RemoveFavoriteGame( uint32 nAppID, uint32 nIP, uint16 nConnPort, uint32 unFlags ) override;
+    bool GetFavoriteGame2( int iGame, uint32 *pnAppID, uint32 *pnIP, uint16 *pnConnPort, uint16 *pnQueryPort, uint32 *punFlags, uint32 *pRTime32LastPlayedOnServer ) override;
+    int AddFavoriteGame2( uint32 nAppID, uint32 nIP, uint16 nConnPort, uint16 nQueryPort, uint32 unFlags, uint32 rTime32LastPlayedOnServer ) override;
+    bool RemoveFavoriteGame2( uint32 nAppID, uint32 nIP, uint16 nConnPort, uint16 nQueryPort, uint32 unFlags ) override;
+    void RequestLobbyList( uint64 ulGameID, MatchMakingKeyValuePair_t *pFilters, uint32 nFilters ) override;
+    void CreateLobby( uint64 ulGameID, bool bPrivate ) override;
+    bool SetLobbyMemberData_OLD( CSteamID steamIDLobby, const char *pchKey, const char *pchValue ) override;
 
     // older sdk -------------------------------------------------------------------
     

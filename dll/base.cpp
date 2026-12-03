@@ -197,7 +197,7 @@ std::string get_full_exe_path()
     // https://man7.org/linux/man-pages/man2/readlink.2.html
     // https://linux.die.net/man/3/readlink
     static char path[8192]{};
-    auto read = ::readlink("/proc/self/exe", path, sizeof(path) - 1);
+    auto read = readlink("/proc/self/exe", path, sizeof(path) - 1);
     if (-1 == read) {
         path[0] = '.';
         read = 1;

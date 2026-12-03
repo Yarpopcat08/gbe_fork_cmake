@@ -101,7 +101,7 @@ void Steam_TV::RunCallbacks()
 
 }
 
-void Steam_TV::Callback(Common_Message *msg)
+void Steam_TV::Callback(const Common_Message *msg)
 {
     if (msg->has_low_level()) {
         if (msg->low_level().type() == Low_Level::CONNECT) {

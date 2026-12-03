@@ -125,7 +125,7 @@ struct Overlay_Appearance {
         bot_left, bot_center, bot_right,
     };
 
-    constexpr const static NotificationPosition default_pos = NotificationPosition::top_right;
+    constexpr const static NotificationPosition default_pos = top_right;
 
     std::string font_override{}; // path to a custom user-provided TTF font
     std::string font_override_ach_title{}; // path to custom font for achievement title
@@ -195,9 +195,9 @@ struct Overlay_Appearance {
     float stats_text_b = 0.0f;
     float stats_text_a = 1.0f;
 
-    NotificationPosition ach_earned_pos = NotificationPosition::bot_right; // achievement earned
+    NotificationPosition ach_earned_pos = bot_right; // achievement earned
     NotificationPosition invite_pos = default_pos; // lobby/game invitation
-    NotificationPosition chat_msg_pos = NotificationPosition::top_center; // chat message from a friend
+    NotificationPosition chat_msg_pos = top_center; // chat message from a friend
 
     static NotificationPosition translate_notification_position(const std::string &str);
 };
@@ -206,9 +206,10 @@ struct Branch_Info {
     std::string name{};
     std::string description{};
     bool branch_protected = false;
-    EBetaBranchFlags flags = EBetaBranchFlags::k_EBetaBranch_None;
+    EBetaBranchFlags flags = k_EBetaBranch_None;
     uint32 build_id = 10; // not sure if 0 as an initial value is a good idea
-    uint32 time_updated_epoch = (uint32)std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch()).count();
+    uint32 time_updated_epoch = static_cast<uint32>(std::chrono::duration_cast<std::chrono::seconds>(
+        std::chrono::system_clock::now().time_since_epoch()).count());
     
     // may be changed by the game, I assume only 1 branch should be active
     // added in sdk 1.60 and currently unused
@@ -450,8 +451,8 @@ public:
     void set_overlay_language(const char *language);
 
     void set_supported_languages(const std::set<std::string> &langs);
-    const std::set<std::string>& get_supported_languages_set() const;
-    const std::string& get_supported_languages() const;
+    [[nodiscard]] const std::set<std::string>& get_supported_languages_set() const;
+    [[nodiscard]] const std::string& get_supported_languages() const;
 
     void set_game_id(CGameID game_id);
 
@@ -467,14 +468,14 @@ public:
     //DLC stuff
     void unlockAllDLC(bool value);
     void addDLC(AppId_t appID, std::string name, bool available);
-    unsigned int DLCCount() const;
+    [[nodiscard]] unsigned int DLCCount() const;
     bool hasDLC(AppId_t appID);
     bool getDLC(unsigned int index, AppId_t &appID, bool &available, std::string &name);
 
     //installed apps, used by Steam_Apps::BIsAppInstalled()
     void assumeAnyAppInstalled(bool val);
     void addInstalledApp(AppId_t appID);
-    bool isAppInstalled(AppId_t appID) const;
+    [[nodiscard]] bool isAppInstalled(AppId_t appID) const;
 
     //App Install paths
     void setAppInstallPath(AppId_t appID, const std::string &path);
@@ -493,10 +494,10 @@ public:
 
     //leaderboards
     void setLeaderboard(const std::string &leaderboard, enum ELeaderboardSortMethod sort_method, enum ELeaderboardDisplayType display_type);
-    const std::map<std::string, Leaderboard_config>& getLeaderboards() const;
+    [[nodiscard]] const std::map<std::string, Leaderboard_config>& getLeaderboards() const;
 
     //stats
-    const std::map<std::string, Stat_config>& getStats() const;
+    [[nodiscard]] const std::map<std::string, Stat_config>& getStats() const;
     std::map<std::string, Stat_config>::const_iterator setStatDefiniton(const std::string &name, const struct Stat_config &stat_config);
 
     //images
@@ -506,14 +507,14 @@ public:
     // overlay auto accept stuff
     void acceptAnyOverlayInvites(bool value);
     void addFriendToOverlayAutoAccept(uint64_t friend_id);
-    bool hasOverlayAutoAcceptInviteFromFriend(uint64_t friend_id) const;
-    size_t overlayAutoAcceptInvitesCount() const;
+    [[nodiscard]] bool hasOverlayAutoAcceptInviteFromFriend(uint64_t friend_id) const;
+    [[nodiscard]] size_t overlayAutoAcceptInvitesCount() const;
 
     // overlay auto send stuff
     void autoSendAnyOverlayInvites(bool value);
     void addFriendToOverlayAutoSend(uint64_t friend_id);
-    bool hasOverlayAutoSendToFriend(uint64_t friend_id) const;
-    size_t overlayAutoSendInvitesCount() const;
+    [[nodiscard]] bool hasOverlayAutoSendToFriend(uint64_t friend_id) const;
+    [[nodiscard]] size_t overlayAutoSendInvitesCount() const;
 };
 
 #endif // SETTINGS_INCLUDE_H

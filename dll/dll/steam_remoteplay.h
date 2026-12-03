@@ -43,68 +43,68 @@ public:
     ~Steam_RemotePlay();
 
     // Get the number of currently connected Steam Remote Play sessions
-    uint32 GetSessionCount();
+    uint32 GetSessionCount() override;
 
     // Get the currently connected Steam Remote Play session ID at the specified index. Returns zero if index is out of bounds.
-    uint32 GetSessionID( int iSessionIndex );
+    uint32 GetSessionID( int iSessionIndex ) override;
 
     // Return true if the session has joined using a Remote Play Together invitation
-    bool BSessionRemotePlayTogether(RemotePlaySessionID_t unSessionID);
+    bool BSessionRemotePlayTogether(RemotePlaySessionID_t unSessionID) override;
 
     // Get the SteamID of the connected user
-    CSteamID GetSessionSteamID( uint32 unSessionID );
+    CSteamID GetSessionSteamID( uint32 unSessionID ) override;
 
     // Get the guest ID of the connected user if they are a Remote Play Together guest
     // This returns 0 if the sessionID isn't valid or the session isn't a Remote Play Together guest
-    uint32 GetSessionGuestID(RemotePlaySessionID_t unSessionID);
+    uint32 GetSessionGuestID(RemotePlaySessionID_t unSessionID) override;
 
     // gets the small (32x32) avatar of the connected user, which is a handle to be used in IClientUtils::GetImageRGBA(), or 0 if the sessionID isn't valid
     // returns -1 if this image has yet to be loaded, in this case wait for a RemotePlaySessionAvatarLoaded_t callback and then call this again
-    int GetSmallSessionAvatar(RemotePlaySessionID_t unSessionID);
+    int GetSmallSessionAvatar(RemotePlaySessionID_t unSessionID) override;
 
     // gets the medium (64x64) avatar of the connected user, which is a handle to be used in IClientUtils::GetImageRGBA(), or 0 if the sessionID isn't valid
     // returns -1 if this image has yet to be loaded, in this case wait for a RemotePlaySessionAvatarLoaded_t callback and then call this again
-    int GetMediumSessionAvatar(RemotePlaySessionID_t unSessionID);
+    int GetMediumSessionAvatar(RemotePlaySessionID_t unSessionID) override;
 
     // gets the large (184x184) avatar of the connected user, which is a handle to be used in IClientUtils::GetImageRGBA(), or 0 if the sessionID isn't valid
     // returns -1 if this image has yet to be loaded, in this case wait for a RemotePlaySessionAvatarLoaded_t callback and then call this again
-    int GetLargeSessionAvatar(RemotePlaySessionID_t unSessionID);
+    int GetLargeSessionAvatar(RemotePlaySessionID_t unSessionID) override;
 
     // Get the name of the session client device
     // This returns NULL if the sessionID is not valid
-    const char *GetSessionClientName( uint32 unSessionID );
+    const char *GetSessionClientName( uint32 unSessionID ) override;
 
     // Get the form factor of the session client device
-    ESteamDeviceFormFactor GetSessionClientFormFactor( uint32 unSessionID );
+    ESteamDeviceFormFactor GetSessionClientFormFactor( uint32 unSessionID ) override;
 
     // Get the resolution, in pixels, of the session client device
     // This is set to 0x0 if the resolution is not available
-    bool BGetSessionClientResolution( uint32 unSessionID, int *pnResolutionX, int *pnResolutionY );
+    bool BGetSessionClientResolution( uint32 unSessionID, int *pnResolutionX, int *pnResolutionY ) override;
 
-    bool BStartRemotePlayTogether( bool bShowOverlay );
+    bool BStartRemotePlayTogether( bool bShowOverlay ) override;
 
-    bool ShowRemotePlayTogetherUI();
+    bool ShowRemotePlayTogetherUI() override;
 
     // Invite a friend to Remote Play Together
     // This returns false if the invite can't be sent
-    bool BSendRemotePlayTogetherInvite( CSteamID steamIDFriend );
+    bool BSendRemotePlayTogetherInvite( CSteamID steamIDFriend ) override;
 
     // Make mouse and keyboard input for Remote Play Together sessions available via GetInput() instead of being merged with local input
-    bool BEnableRemotePlayTogetherDirectInput();
+    bool BEnableRemotePlayTogetherDirectInput() override;
 
     // Merge Remote Play Together mouse and keyboard input with local input
-    void DisableRemotePlayTogetherDirectInput();
+    void DisableRemotePlayTogetherDirectInput() override;
 
     // Get input events from Remote Play Together sessions
     // This is available after calling BEnableRemotePlayTogetherDirectInput()
     //
     // pInput is an array of input events that will be filled in by this function, up to unMaxEvents.
     // This returns the number of events copied to pInput, or the number of events available if pInput is nullptr.
-    uint32 GetInput( RemotePlayInput_t *pInput, uint32 unMaxEvents );
+    uint32 GetInput( RemotePlayInput_t *pInput, uint32 unMaxEvents ) override;
 
     // Set the mouse cursor visibility for a remote player
     // This is available after calling BEnableRemotePlayTogetherDirectInput()
-    void SetMouseVisibility( RemotePlaySessionID_t unSessionID, bool bVisible );
+    void SetMouseVisibility( RemotePlaySessionID_t unSessionID, bool bVisible ) override;
 
     // Set the mouse cursor position for a remote player
     // This is available after calling BEnableRemotePlayTogetherDirectInput()
@@ -112,7 +112,7 @@ public:
     // This is used to warp the cursor to a specific location and isn't needed during normal event processing.
     //
     // The position is normalized relative to the window, where 0,0 is the upper left, and 1,1 is the lower right.
-    void SetMousePosition( RemotePlaySessionID_t unSessionID, float flNormalizedX, float flNormalizedY );
+    void SetMousePosition( RemotePlaySessionID_t unSessionID, float flNormalizedX, float flNormalizedY ) override;
 
     // Create a cursor that can be used with SetMouseCursor()
     // This is available after calling BEnableRemotePlayTogetherDirectInput()
@@ -124,13 +124,13 @@ public:
     // nHotY - The Y coordinate of the cursor hot spot in pixels, offset from the top of the cursor
     // pBGRA - A pointer to the cursor pixels, with the color channels in red, green, blue, alpha order
     // nPitch - The distance between pixel rows in bytes, defaults to nWidth * 4
-    RemotePlayCursorID_t CreateMouseCursor( int nWidth, int nHeight, int nHotX, int nHotY, const void *pBGRA, int nPitch );
+    RemotePlayCursorID_t CreateMouseCursor( int nWidth, int nHeight, int nHotX, int nHotY, const void *pBGRA, int nPitch ) override;
 
     // Set the mouse cursor for a remote player
     // This is available after calling BEnableRemotePlayTogetherDirectInput()
     //
     // The cursor ID is a value returned by CreateMouseCursor()
-    void SetMouseCursor( RemotePlaySessionID_t unSessionID, RemotePlayCursorID_t unCursorID );
+    void SetMouseCursor( RemotePlaySessionID_t unSessionID, RemotePlayCursorID_t unCursorID ) override;
 
     void RunCallbacks();
 
