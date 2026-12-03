@@ -278,7 +278,6 @@ Useful CMake options:
 * `GBE_WITH_VOICE=ON|OFF`: build voice chat and its Opus/PortAudio dependencies
 * `GBE_WITH_GAMEPAD=ON|OFF`: build the Linux gamepad backend and controller support
 * `GBE_WITH_OVERLAY=ON|OFF`: build overlay sources, the overlay renderer, and overlay dependencies
-* `GBE_LIBUNWIND=ON|OFF`: build and link the bundled libunwind dependency (requires Meson on Linux)
 * `GBE_BUILD_TARGET_PROTOC=ON|OFF`: build `protoc` for the target (disable when cross-compiling with a host protoc)
 * `GBE_WIN_RESOURCES=ON|OFF`: embed Windows resource files
 * `GBE_WIN_DOS_STUB=ON|OFF`: patch Windows executables with the DOS stub helper
@@ -288,7 +287,6 @@ Useful CMake options:
 * `GBE_PROTOC_EXECUTABLE=<path>`: host protobuf compiler when using prebuilt dependencies
 * `GBE_HOST_DEPS_ROOT=<path>`: host dependency/tool tree used by cross builds
 * `GBE_DEPS_TOOLCHAIN_FILE=<path>`: toolchain file for dependency sub-builds
-* `GBE_MESON_CROSS_FILE=<path>`: Meson cross file for Meson-based dependencies
 
 Protobuf sources are generated automatically into the CMake build tree; there
 is no separate `--genproto` step.

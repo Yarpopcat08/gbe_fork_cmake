@@ -12,14 +12,6 @@
 # ---------------------------------------------------------------------------
 include(ExternalProject)
 
-if(GBE_LIBUNWIND)
-    find_program(GBE_MESON_EXECUTABLE NAMES meson)
-    if(NOT GBE_MESON_EXECUTABLE)
-        message(FATAL_ERROR
-            "Meson was not found in PATH, but GBE_LIBUNWIND requires it to build libunwind.")
-    endif()
-endif()
-
 set(_gbe_third_party_dir "${CMAKE_SOURCE_DIR}/third-party")
 set(_gbe_deps_common_dir "${_gbe_third_party_dir}/deps/common")
 set(_gbe_install_suffix "install${GBE_DEP_SUFFIX}")
@@ -61,9 +53,6 @@ endif()
 if(GBE_WITH_OVERLAY AND GBE_BUILD_EXPERIMENTAL)
     list(APPEND _gbe_required_deps ingame_overlay)
 endif()
-if(GBE_LIBUNWIND)
-    list(APPEND _gbe_required_deps libunwind)
-endif()
 
 foreach(_dep IN LISTS _gbe_required_deps)
     gbe_extract_dependency(${_dep})
@@ -87,6 +76,13 @@ set(GBE_DEP_CMAKE_ARGS
 if(GBE_DEPS_TOOLCHAIN_FILE)
     list(APPEND GBE_DEP_CMAKE_ARGS
         "-DCMAKE_TOOLCHAIN_FILE=${GBE_DEPS_TOOLCHAIN_FILE}")
+endif()
+
+if(ANDROID)
+    list(APPEND GBE_DEP_CMAKE_ARGS
+        "-DANDROID_ABI=${ANDROID_ABI}"
+        "-DANDROID_PLATFORM=${ANDROID_PLATFORM}"
+        "-DANDROID_STL=${ANDROID_STL}")
 endif()
 
 if(MSVC)
@@ -120,52 +116,6 @@ if(CMAKE_GENERATOR_INSTANCE)
     list(APPEND _gbe_ep_generator_args
         CMAKE_GENERATOR_INSTANCE "${CMAKE_GENERATOR_INSTANCE}")
 endif()
-
-function(gbe_external_meson name)
-    cmake_parse_arguments(ARG "" ""
-        "SOURCE_DIR;BINARY_DIR;INSTALL_DIR;MESON_ARGS;DEPENDS" ${ARGN})
-
-    if(NOT GBE_MESON_EXECUTABLE)
-        message(FATAL_ERROR
-            "gbe_external_meson(${name}): meson was not found in PATH")
-    endif()
-
-    set(_meson_setup_args
-        setup
-        "${ARG_BINARY_DIR}"
-        "${ARG_SOURCE_DIR}"
-        "--prefix=${ARG_INSTALL_DIR}"
-        ${ARG_MESON_ARGS}
-    )
-
-    if(GBE_MESON_CROSS_FILE)
-        list(APPEND _meson_setup_args
-            "--cross-file=${GBE_MESON_CROSS_FILE}")
-    elseif(CMAKE_CROSSCOMPILING)
-        message(FATAL_ERROR
-            "gbe_external_meson(${name}) cannot cross-compile without "
-            "GBE_MESON_CROSS_FILE. Provide a Meson cross file or disable "
-            "the dependency for this preset.")
-    endif()
-
-    ExternalProject_Add(${name}
-        SOURCE_DIR "${ARG_SOURCE_DIR}"
-        BINARY_DIR "${ARG_BINARY_DIR}"
-        CONFIGURE_COMMAND
-            "${GBE_MESON_EXECUTABLE}" ${_meson_setup_args}
-        BUILD_COMMAND
-            "${GBE_MESON_EXECUTABLE}" compile -C "<BINARY_DIR>"
-        INSTALL_COMMAND
-            "${GBE_MESON_EXECUTABLE}" install -C "<BINARY_DIR>" --no-rebuild
-        UPDATE_COMMAND ""
-        TEST_COMMAND ""
-        BUILD_ALWAYS FALSE
-        USES_TERMINAL_CONFIGURE TRUE
-        USES_TERMINAL_BUILD TRUE
-        USES_TERMINAL_INSTALL TRUE
-        DEPENDS ${ARG_DEPENDS}
-    )
-endfunction()
 
 function(gbe_external_cmake name)
     cmake_parse_arguments(ARG "NO_INSTALL" ""
@@ -230,7 +180,6 @@ set(_gbe_protobuf_install "${GBE_DEPS_ROOT}/protobuf/${_gbe_install_suffix}")
 set(_gbe_opus_install "${GBE_DEPS_ROOT}/opus/${_gbe_install_suffix}")
 set(_gbe_portaudio_install "${GBE_DEPS_ROOT}/portaudio/${_gbe_install_suffix}")
 set(_gbe_sdl_install "${GBE_DEPS_ROOT}/sdl/${_gbe_install_suffix}")
-set(_gbe_libunwind_install "${GBE_DEPS_ROOT}/libunwind/${_gbe_install_suffix}")
 
 # ---------------------------------------------------------------------------
 # libssq (does not install its static archive)
@@ -364,34 +313,6 @@ gbe_external_cmake(gbe_protobuf
 )
 
 # ---------------------------------------------------------------------------
-# libunwind (Meson)
-# ---------------------------------------------------------------------------
-if(GBE_LIBUNWIND)
-    set(_gbe_libunwind_args
-        "--buildtype=release"
-        "--default-library=static"
-        "--libdir=lib"
-        "--includedir=include"
-        "-Dcoredump=disabled"
-        "-Dptrace=disabled"
-        "-Dsetjmp=disabled"
-        "-Ddocumentation=disabled"
-        "-Dminidebuginfo=disabled"
-        "-Dzlibdebuginfo=disabled"
-    )
-    if(MSVC)
-        list(APPEND _gbe_libunwind_args "-Db_vscrt=mt")
-    endif()
-
-    gbe_external_meson(gbe_libunwind
-        SOURCE_DIR "${GBE_DEPS_ROOT}/libunwind"
-        BINARY_DIR "${GBE_DEPS_BUILD_DIR}/libunwind"
-        INSTALL_DIR "${_gbe_libunwind_install}"
-        MESON_ARGS ${_gbe_libunwind_args}
-    )
-endif()
-
-# ---------------------------------------------------------------------------
 # opus
 # ---------------------------------------------------------------------------
 if(GBE_WITH_VOICE)
@@ -522,9 +443,6 @@ endif()
 # ---------------------------------------------------------------------------
 add_custom_target(gbe_deps)
 add_dependencies(gbe_deps gbe_ssq gbe_zlib gbe_mbedtls gbe_curl gbe_protobuf)
-if(GBE_LIBUNWIND)
-    add_dependencies(gbe_deps gbe_libunwind)
-endif()
 if(GBE_WITH_VOICE)
     add_dependencies(gbe_deps gbe_opus gbe_portaudio)
 endif()

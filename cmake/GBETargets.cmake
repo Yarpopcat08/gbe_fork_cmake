@@ -47,6 +47,11 @@ set(GBE_COMMON_SOURCES
     ${GBE_PROTO_GENERATED_SOURCES}
 )
 
+if(ANDROID)
+    list(APPEND GBE_COMMON_SOURCES
+        "${CMAKE_SOURCE_DIR}/crash_printer/libexecinfo_stub.c")
+endif()
+
 set(GBE_COMMON_SOURCES_NO_DETOURS ${GBE_COMMON_SOURCES})
 list(FILTER GBE_COMMON_SOURCES_NO_DETOURS EXCLUDE REGEX "/libs/detours/")
 
@@ -108,7 +113,7 @@ endfunction()
 # api_regular
 # ---------------------------------------------------------------------------
 set(_gbe_sources ${GBE_COMMON_SOURCES_NO_DETOURS})
-if(WIN32)
+if(WIN32 OR ANDROID)
     list(FILTER _gbe_sources EXCLUDE REGEX "/dll/wrap\\.cpp$")
 endif()
 
@@ -398,6 +403,9 @@ if(NOT WIN32)
     # steamclient_regular
     set(_gbe_sources ${GBE_COMMON_SOURCES_NO_DETOURS})
     list(FILTER _gbe_sources EXCLUDE REGEX "/dll/flat\\.cpp$")
+    if(ANDROID)
+        list(FILTER _gbe_sources EXCLUDE REGEX "/dll/wrap\\.cpp$")
+    endif()
 
     add_library(steamclient_regular SHARED ${_gbe_sources})
     gbe_prepare_target(steamclient_regular WITH_CONTROLLER)
@@ -407,10 +415,6 @@ if(NOT WIN32)
 
     gbe_link_dependencies(steamclient_regular)
     gbe_add_linux_system_libs(steamclient_regular)
-
-    if(ANDROID)
-        list(FILTER _gbe_sources EXCLUDE REGEX "/dll/wrap\\.cpp$")
-    endif()
 
     if(GBE_BUILD_TESTS)
         add_executable(test_crash_printer_sa_handler

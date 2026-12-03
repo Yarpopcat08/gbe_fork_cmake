@@ -53,7 +53,7 @@ static void exception_handler(int signal, siginfo_t *info, void *context, struct
     // Feel free to PR if you have a better solution?
     {
         std::printf("Unhandled exception:\n");
-        std::sprintf("  code: ( %s )\n", std::to_string(signal).c_str());
+        std::printf("  code: ( %s )\n", std::to_string(signal).c_str());
     }
     void* stack_frames[max_stack_frames];
     int stack_size = unwstub_backtrace(stack_frames, max_stack_frames);

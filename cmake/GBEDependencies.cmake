@@ -31,11 +31,6 @@ if(GBE_WITH_SDL)
         "${GBE_DEPS_ROOT}/sdl/${_gbe_install_suffix}/include")
 endif()
 
-if(GBE_LIBUNWIND)
-    list(APPEND GBE_DEP_INCLUDE_DIRS
-        "${GBE_DEPS_ROOT}/libunwind/${_gbe_install_suffix}/include")
-endif()
-
 if(GBE_WITH_OVERLAY AND GBE_BUILD_EXPERIMENTAL)
     list(APPEND GBE_DEP_INCLUDE_DIRS
         "${GBE_DEPS_ROOT}/ingame_overlay/${_gbe_install_suffix}/include"
@@ -113,7 +108,6 @@ if(WIN32 AND MSVC)
     set(_gbe_opus_names       "opus.lib" "libopus.a")
     set(_gbe_portaudio_names  "portaudio.lib" "libportaudio.a")
     set(_gbe_sdl_names        "SDL3-static.lib" "SDL3.lib" "libSDL3-static.a" "libSDL3.a")
-    set(_gbe_unwind_names     "unwind.lib" "libunwind.lib" "libunwind.a")
     set(_gbe_ssq_names        "ssq.lib" "libssq.a")
     set(_gbe_overlay_names    "ingame_overlay.lib" "libingame_overlay.a")
     set(_gbe_system_names     "system.lib" "libsystem.a")
@@ -132,7 +126,6 @@ elseif(WIN32)
     set(_gbe_opus_names       "libopus.a")
     set(_gbe_portaudio_names  "libportaudio.a")
     set(_gbe_sdl_names        "libSDL3.a" "libSDL3-static.a")
-    set(_gbe_unwind_names     "libunwind.a")
     set(_gbe_ssq_names        "libssq.a")
     set(_gbe_overlay_names    "libingame_overlay.a")
     set(_gbe_system_names     "libsystem.a")
@@ -151,7 +144,6 @@ else()
     set(_gbe_opus_names       "libopus.a")
     set(_gbe_portaudio_names  "libportaudio.a")
     set(_gbe_sdl_names        "libSDL3.a")
-    set(_gbe_unwind_names     "libunwind.a")
     set(_gbe_ssq_names        "libssq.a")
     set(_gbe_overlay_names    "libingame_overlay.a")
     set(_gbe_system_names     "libsystem.a")
@@ -214,13 +206,6 @@ if(GBE_WITH_SDL)
     gbe_import_static_library(gbe_dep_sdl
         SEARCH_DIRS ${_gbe_sdl_dirs}
         NAMES ${_gbe_sdl_names})
-endif()
-
-if(GBE_LIBUNWIND)
-    gbe_dep_search_dirs(_gbe_libunwind_dirs libunwind)
-    gbe_import_static_library(gbe_dep_unwind
-        SEARCH_DIRS ${_gbe_libunwind_dirs}
-        NAMES ${_gbe_unwind_names})
 endif()
 
 gbe_dep_search_dirs(_gbe_protobuf_dirs protobuf)
@@ -327,9 +312,6 @@ set(GBE_DEP_LIBS
     gbe_dep_mbedtls
     gbe_dep_mbedx509
 )
-if(GBE_LIBUNWIND)
-    list(APPEND GBE_DEP_LIBS gbe_dep_unwind)
-endif()
 if(GBE_WITH_VOICE)
     list(APPEND GBE_DEP_LIBS gbe_dep_opus gbe_dep_portaudio)
 endif()

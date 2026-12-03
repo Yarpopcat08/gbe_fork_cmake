@@ -142,7 +142,11 @@ endfunction()
 # ---------------------------------------------------------------------------
 function(gbe_add_linux_system_libs target)
     cmake_parse_arguments(ARG "WITH_X11" "" "" ${ARGN})
-    target_link_libraries(${target} PRIVATE pthread dl m)
+    if(ANDROID)
+        target_link_libraries(${target} PRIVATE dl m log)
+    else()
+        target_link_libraries(${target} PRIVATE pthread dl m)
+    endif()
 
     # PortAudio's static archive may reference several host APIs. PortAudio
     # only enables the ones that were found at its configure time, so link the
