@@ -1,23 +1,25 @@
-## :large_orange_diamond: **This is a fork**
-Fork of https://gitlab.com/Mr_Goldberg/goldberg_emulator
 
-### Feel free to make a PR.
+Fork of https://github.com/Detanup01/gbe_fork
 
----
-
-:red_circle:
-
-**This fork is not a takeover, not a resurrection of the original project, and not a replacement.**
-**This is just a fork, don't take it seriously.**
-**You are highly encouraged to fork/clone it and do whatever you want with it.**
-
-:red_circle:
 
 ---
 
-## **Compatibility**
-This fork is incompatible with the original repo, lots of things has changed and might be even broken.
-If something doesn't work, feel free to create a pull request with the appropriate fix, otherwise ignore this fork and use the original emu.
+## Changes in this fork compared to original
+* CMake build system (heavily clanked)
+* Independency from glibc specific extentions unless you don't exclude `dll/wrap.cpp` when building
+* Broken Windows 32 bit building and broken crosscompilation to Windows
+* A separate crash printer adapted for Android, using libunwind
+* Building for Android aarch64 (needs NDK installed)
+* Clang-tidy was runned over the codebase
+
+---
+
+## TODO:
+*Unlikely to ever be done*
+- [ ] Fix Windows builds
+- [ ] Verify Android build works
+- [ ] MacOS support?
+- [ ] Get rid of dead code
 
 ---
 
